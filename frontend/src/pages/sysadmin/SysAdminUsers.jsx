@@ -182,6 +182,9 @@ export default function SysAdminUsers() {
     padding: 24, backdropFilter: 'blur(8px)'
   }
 
+  // Dialog konfirmasi (nonaktifkan/aktifkan): tanpa latar redup
+  const confirmOverlay = { ...modalOverlay, background: 'transparent', backdropFilter: 'none' }
+
   const modalBox = {
     background: 'var(--bg-card)',
     border: '1px solid var(--border-default)',
@@ -212,9 +215,12 @@ export default function SysAdminUsers() {
           .sysusers-search-row { flex-direction: column !important; align-items: stretch !important; gap: 8px !important; }
           .sysusers-search-row > div:first-child { max-width: 100% !important; }
           .sysusers-modal-overlay { padding: 0 !important; align-items: flex-end !important; }
+          .sysusers-table-wrap { overflow: visible !important; }
+          .sysusers-table-wrap table { min-width: 0 !important; }
           .sysusers-modal-box {
             max-width: 100% !important; padding: 20px !important;
-            max-height: 92vh; overflow-y: auto;
+            max-height: 92vh; max-height: 92dvh; overflow-y: auto;
+            padding-bottom: max(20px, env(safe-area-inset-bottom)) !important;
             border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important;
           }
         }
@@ -576,8 +582,8 @@ export default function SysAdminUsers() {
 
       {/* Modal Toggle Status (Re-auth) */}
       {showToggleModal && (
-        <div className="sysusers-modal-overlay" style={modalOverlay}>
-          <div className="sysusers-modal-box" style={{ ...modalBox, maxWidth: 400, textAlign: 'center' }}>
+        <div className="sysusers-modal-overlay" style={confirmOverlay}>
+          <div className="sysusers-modal-box" style={{ ...modalBox, maxWidth: 400, textAlign: 'center', background: 'var(--bg-modal)', border: '1px solid var(--border-hover)', boxShadow: 'var(--shadow-lg)' }}>
             <div style={{
               width: 52, height: 52, borderRadius: '50%',
               background: toggleTarget?.is_active ? 'rgba(239,68,68,0.1)' : 'rgba(34,197,94,0.1)',

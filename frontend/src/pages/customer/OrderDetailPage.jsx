@@ -569,13 +569,14 @@ export default function OrderDetailPage() {
       {showCancelModal && (
         <div style={{
           position: 'fixed', inset: 0, zIndex: 1000,
-          background: 'rgba(0,0,0,0.85)',
+          background: 'transparent',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          padding: 24, backdropFilter: 'blur(8px)'
+          padding: 24
         }}>
           <div style={{
-            background: 'var(--bg-card)',
-            border: '1px solid var(--border-default)',
+            background: 'var(--bg-modal)',
+            border: '1px solid var(--border-hover)',
+            boxShadow: 'var(--shadow-lg)',
             borderRadius: 'var(--radius-lg)',
             padding: 36, maxWidth: 400, width: '100%',
             textAlign: 'center', animation: 'scaleIn 0.2s ease'
