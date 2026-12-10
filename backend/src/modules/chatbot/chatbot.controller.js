@@ -315,7 +315,7 @@ const chat = async (req, res) => {
           if (history.length > 20) history.splice(0, history.length - 20);
           sessionHistory.set(key, { history, lastActive: Date.now() });
 
-          return res.status(200).json({ reply, products, source: 'ai-team' });
+          return res.status(200).json({ reply, products, suggestions: out.suggestions, source: 'ai-team' });
         } catch (aiErr) {
           console.warn(`Chatbot tim AI gagal (${aiErr?.status || aiErr?.code || aiErr?.message}), memakai Gemini`);
         }

@@ -36,7 +36,14 @@ const callAiTeamChat = async ({ url, apiKey, sessionId, message, timeoutMs = AI_
     if (!resp.ok) throw Object.assign(new Error(`Chatbot API HTTP ${resp.status}`), { status: resp.status });
     const data = await resp.json();
     if (typeof data?.reply !== 'string') throw new Error('Format balasan chatbot API tidak dikenali');
-    return { reply: data.reply, recommendations: Array.isArray(data.recommendations) ? data.recommendations : [] };
+    return {
+      reply: data.reply,
+      recommendations: Array.isArray(data.recommendations) ? data.recommendations : [],
+      // opsi cepat (quick reply) dari chatbot, maksimal 6 teks pendek
+      suggestions: Array.isArray(data.suggestions)
+        ? data.suggestions.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim().slice(0, 40)).slice(0, 6)
+        : []
+    };
   } catch (err) {
     if (err?.name === 'AbortError') throw Object.assign(new Error('Chatbot API timeout'), { code: 'AI_TEAM_TIMEOUT' });
     throw err;
@@ -71,7 +78,13 @@ const enrichRecommendations = async (recommendations, ProductModel) => {
     const p = byId.get(Number(r.product_id));
     if (!p) return null;
     const percent = Number(r.match_percent);
-    return { ...p, match_percent: Number.isFinite(percent) ? Math.round(percent) : null };
+    return {
+      ...p,
+      match_percent: Number.isFinite(percent) ? Math.round(percent) : null,
+      // alasan singkat dari chatbot ("Notes yang sama: ...") dan penanda stok; angka stok sengaja tidak dikirim
+      reason: typeof r.reason === 'string' ? r.reason.slice(0, 200) : null,
+      in_stock: typeof r.stok_tersedia === 'boolean' ? r.stok_tersedia : null
+    };
   }).filter(Boolean);
 };
 

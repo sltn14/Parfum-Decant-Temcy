@@ -33,7 +33,7 @@ describe('callAiTeamChat', () => {
   test('mengirim POST /api/chat dengan X-API-Key dan membaca reply + recommendations', async () => {
     const fetchImpl = jest.fn(async () => okResp({ reply: 'hai', recommendations: [{ product_id: 1 }] }));
     const out = await callAiTeamChat({ ...base, fetchImpl });
-    expect(out).toEqual({ reply: 'hai', recommendations: [{ product_id: 1 }] });
+    expect(out).toEqual({ reply: 'hai', recommendations: [{ product_id: 1 }], suggestions: [] });
     const [url, init] = fetchImpl.mock.calls[0];
     expect(url).toBe('http://h:8000/api/chat');
     expect(init.headers['X-API-Key']).toBe('k');
