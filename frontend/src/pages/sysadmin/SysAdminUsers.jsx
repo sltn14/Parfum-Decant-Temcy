@@ -186,8 +186,10 @@ export default function SysAdminUsers() {
   const confirmOverlay = { ...modalOverlay, background: 'transparent', backdropFilter: 'none' }
 
   const modalBox = {
-    background: 'var(--bg-card)',
-    border: '1px solid var(--border-default)',
+    background: 'var(--bg-modal)',
+    border: '1px solid var(--border-hover)',
+    boxShadow: 'var(--shadow-lg)',
+    backdropFilter: 'none',
     borderRadius: 'var(--radius-lg)',
     width: '100%', maxWidth: 460,
     padding: 32, animation: 'scaleIn 0.2s ease'
@@ -517,7 +519,7 @@ export default function SysAdminUsers() {
 
       {/* Modal Reset Password */}
       {showResetModal && (
-        <div className="sysusers-modal-overlay" style={modalOverlay}>
+        <div className="sysusers-modal-overlay" style={confirmOverlay}>
           <div className="sysusers-modal-box" style={modalBox}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
               <h2 style={{ fontWeight: 900, fontSize: '1rem', textTransform: 'uppercase' }}>
@@ -632,7 +634,7 @@ export default function SysAdminUsers() {
 
       {/* Modal Set Role (Re-auth) */}
       {showRoleModal && (
-        <div className="sysusers-modal-overlay" style={modalOverlay}>
+        <div className="sysusers-modal-overlay" style={confirmOverlay}>
           <div className="sysusers-modal-box" style={modalBox}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
               <h2 style={{ fontWeight: 900, fontSize: '1rem', textTransform: 'uppercase' }}>UBAH ROLE</h2>

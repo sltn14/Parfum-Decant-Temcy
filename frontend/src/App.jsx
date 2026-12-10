@@ -21,7 +21,6 @@ import ProfilePage from './pages/customer/ProfilePage'
 import ChatbotPage from './pages/customer/ChatbotPage'
 import SuccessPage from './pages/customer/SuccessPage'
 import FavoritePage from './pages/customer/FavoritePage'
-import AddressPage from './pages/customer/AddressPage'
 
 // Admin Pages
 import AdminDashboard from './pages/admin/AdminDashboard'
@@ -108,7 +107,7 @@ function App() {
         <Route path="profile" element={<ProtectedRoute><CustomerOnlyRoute><ProfilePage /></CustomerOnlyRoute></ProtectedRoute>} />
         <Route path="success" element={<ProtectedRoute><CustomerOnlyRoute><SuccessPage /></CustomerOnlyRoute></ProtectedRoute>} />
         <Route path="favorites" element={<ProtectedRoute><CustomerOnlyRoute><FavoritePage /></CustomerOnlyRoute></ProtectedRoute>} />
-        <Route path="addresses" element={<ProtectedRoute><CustomerOnlyRoute><AddressPage /></CustomerOnlyRoute></ProtectedRoute>} />
+        <Route path="addresses" element={<Navigate to="/profile?tab=address" replace />} />
       </Route>
 
       {/* Admin Toko */}

@@ -321,7 +321,7 @@ export default function LoginPage() {
             color: 'var(--text-muted)', fontSize: '0.85rem',
             lineHeight: 1.9, maxWidth: 280, margin: '0 auto 40px', fontWeight: 400
           }}>
-            Temukan signature scent kamu dengan mencoba parfum premium dalam ukuran decant. Anti blind buy.
+            Masuk untuk menyimpan favorit, melacak pesanan, dan mendapat rekomendasi sesuai preferensimu.
           </p>
 
           <div style={{ display: 'flex', gap: 0 }}>

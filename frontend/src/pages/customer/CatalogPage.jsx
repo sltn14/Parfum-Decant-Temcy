@@ -255,7 +255,7 @@ export default function CatalogPage() {
 
   const [filters, setFilters] = useState({
     search: searchParams.get('search') || query || '',
-    gender: '', concentration: '', main_accords: '',
+    gender: '', concentration: '', main_accords: searchParams.get('main_accords') || '',
     sort: searchParams.get('sort') || ''
   })
   const [accords, setAccords] = useState([])

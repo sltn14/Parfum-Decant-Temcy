@@ -118,8 +118,8 @@ export default function AdminCouriers() {
         .kr-code { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 2px; }
         .kr-badge { padding: 3px 10px; border-radius: var(--radius-xs); font-size: 0.6rem; font-weight: 800; white-space: nowrap; }
         .kr-btn { display: flex; align-items: center; gap: 5px; padding: 6px 12px; cursor: pointer; border-radius: var(--radius-xs); font-size: 0.68rem; font-weight: 800; }
-        .kr-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; padding: 24px; backdrop-filter: blur(8px); }
-        .kr-modal { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-lg); width: 100%; max-width: 420px; padding: 24px; }
+        .kr-overlay { position: fixed; inset: 0; z-index: 1000; background: transparent; display: flex; align-items: center; justify-content: center; padding: 24px; }
+        .kr-modal { background: var(--bg-modal); border: 1px solid var(--border-hover); box-shadow: var(--shadow-lg); backdrop-filter: none !important; border-radius: var(--radius-lg); width: 100%; max-width: 420px; padding: 24px; }
         @media (max-width: 768px) {
           .kr-h1 { font-size: 1.3rem; }
           .kr-form { grid-template-columns: 1fr; }

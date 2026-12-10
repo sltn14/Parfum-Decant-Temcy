@@ -319,8 +319,7 @@ export default function Navbar() {
                     {[
                       { to: '/profile', icon: <User size={13} />, label: 'Profil Saya' },
                       { to: '/orders', icon: <ShoppingCart size={13} />, label: 'Pesanan Saya' },
-                      { to: '/favorites', icon: <Heart size={13} />, label: 'Favorit Saya' },
-                      { to: '/addresses', icon: <MapPin size={13} />, label: 'Alamat Saya' }
+                      { to: '/favorites', icon: <Heart size={13} />, label: 'Favorit Saya' }
                     ].map(({ to, icon, label }) => (
                       <Link key={to} to={to} onClick={() => setDropdownOpen(false)}
                         style={{
@@ -528,8 +527,7 @@ export default function Navbar() {
                 {[
                   { to: '/profile', icon: <User size={16} />, label: 'Profil Saya' },
                   { to: '/orders', icon: <ShoppingCart size={16} />, label: 'Pesanan Saya' },
-                  { to: '/favorites', icon: <Heart size={16} />, label: 'Favorit Saya' },
-                  { to: '/addresses', icon: <MapPin size={16} />, label: 'Alamat Saya' }
+                  { to: '/favorites', icon: <Heart size={16} />, label: 'Favorit Saya' }
                 ].map(({ to, icon, label }) => (
                   <Link key={to} to={to} onClick={() => setMobileMenuOpen(false)}
                     style={{

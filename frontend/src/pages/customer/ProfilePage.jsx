@@ -1,9 +1,11 @@
 import { useState, useEffect, useRef } from 'react'
-import { User, Lock, Save, Eye, EyeOff, Check, Camera } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
+import { User, Lock, Save, Eye, EyeOff, Check, Camera, MapPin, SlidersHorizontal } from 'lucide-react'
 import api from '../../api/axios'
 import { API_URL } from '../../config/env'
 import useAuthStore from '../../store/authStore'
 import toast from 'react-hot-toast'
+import AddressPage from './AddressPage'
 
 const AROMA_OPTIONS = [
   { value: 'Floral', label: 'FLORAL' },
@@ -19,12 +21,15 @@ const AROMA_OPTIONS = [
 const TABS = [
   { key: 'profile', icon: <User size={14} />, label: 'PROFIL' },
   { key: 'password', icon: <Lock size={14} />, label: 'PASSWORD' },
-  { key: 'preference', icon: '✨', label: 'PREFERENSI' }
+  { key: 'preference', icon: <SlidersHorizontal size={14} />, label: 'PREFERENSI' },
+  { key: 'address', icon: <MapPin size={14} />, label: 'ALAMAT' }
 ]
 
 export default function ProfilePage() {
   const { user, updateUser } = useAuthStore()
-  const [activeTab, setActiveTab] = useState('profile')
+  const [searchParams] = useSearchParams()
+  const initialTab = TABS.some(t => t.key === searchParams.get('tab')) ? searchParams.get('tab') : 'profile'
+  const [activeTab, setActiveTab] = useState(initialTab)
   const [loading, setLoading] = useState(false)
   const [avatarPreview, setAvatarPreview] = useState(null)
   const [avatarFile, setAvatarFile] = useState(null)
@@ -263,7 +268,7 @@ export default function ProfilePage() {
                 fontSize: '0.58rem', fontWeight: 800,
                 letterSpacing: '0.15em', color: 'var(--accent-red)'
               }}>
-                {user?.role === 'admin' ? '👑 ADMIN' : 'CUSTOMER'}
+                {user?.role === 'admin' ? 'ADMIN' : 'CUSTOMER'}
               </div>
             </div>
 
@@ -455,6 +460,8 @@ export default function ProfilePage() {
             )}
 
             {/* Preference Tab */}
+            {activeTab === 'address' && <AddressPage embedded />}
+
             {activeTab === 'preference' && (
               <form onSubmit={handleUpdateProfile}>
                 <div style={{

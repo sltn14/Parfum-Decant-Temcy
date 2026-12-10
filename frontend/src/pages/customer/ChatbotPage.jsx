@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Send, Bot, User, RotateCcw } from 'lucide-react'
+import { Send, Bot, User, RotateCcw, Droplets, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import api from '../../api/axios'
 import { API_URL } from '../../config/env'
@@ -8,16 +8,16 @@ import toast from 'react-hot-toast'
 
 const SUGGESTIONS = [
   'Rekomendasikan parfum untuk pria suka wangi kayu',
-  'Parfum cocok untuk acara formal?',
-  'Saya suka wangi citrus, ada rekomendasi?',
-  'Bedanya EDP dan EDT apa?',
-  'Parfum terlaris di Decant Temcy?',
-  'Parfum untuk cuaca panas Indonesia?'
+  'Parfum mirip Monaco Royale',
+  'Parfum yang paling laris',
+  'Parfum fresh di bawah 30rb',
+  'Parfum buat kuliah atau kerja',
+  'Bedanya EDP dan EDT apa?'
 ]
 
 const INITIAL_MESSAGE = {
   role: 'assistant',
-  content: 'Halo! Saya Mincy AI — konsultan parfum personal kamu.\n\nCeritakan selera wangi kamu, dan saya akan rekomendasikan parfum yang tepat!'
+  content: 'Halo kak, aku Mincy, asisten parfum Decant Temcy.\n\nCeritakan wangi yang kamu suka, atau sebut parfum yang ingin dicari yang mirip. Mincy carikan dari katalog kami, lengkap dengan harga dan stok.'
 }
 
 const MAX_CHARS = 1000 // sama dengan batas backend untuk customer
@@ -27,59 +27,68 @@ const rupiah = (n) => `Rp${Number(n).toLocaleString('id-ID')}`
 // Kartu produk rekomendasi: seluruh kartu bisa diklik menuju halaman produk
 function ProductCard({ p }) {
   const hasImage = p.image_filename && p.image_filename !== 'default.png'
-  const notes = [['Top', p.top_notes], ['Middle', p.middle_notes], ['Base', p.base_notes]].filter(([, v]) => v)
   const hasMatch = Number.isFinite(p.match_percent)
+  const similar = /^(Notes yang sama|Terinspirasi)/i.test(p.reason || '')
+  const accords = String(p.main_accords || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 3)
+  const habis = p.in_stock === false
+  const meta = [p.concentration, p.gender, p.longevity_display && `Tahan ${p.longevity_display}`].filter(Boolean).join(' · ')
   return (
-    <Link to={`/product/${p.product_id}`} style={{
-      display: 'flex', gap: 12, padding: 12, textDecoration: 'none', color: 'inherit',
+    <Link to={`/product/${p.product_id}`} className="chat-pcard" style={{
+      display: 'flex', gap: 14, padding: 12, textDecoration: 'none', color: 'inherit',
       background: 'var(--bg-card)', border: '1px solid var(--border-default)',
-      borderRadius: 'var(--radius-md)'
-    }}>
+      borderRadius: 'var(--radius-md)', opacity: habis ? 0.7 : 1, transition: 'border-color .2s ease, transform .2s ease'
+    }}
+      onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--border-hover)'; e.currentTarget.style.transform = 'translateY(-1px)' }}
+      onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border-default)'; e.currentTarget.style.transform = 'none' }}>
       <div style={{
-        width: 84, height: 84, flexShrink: 0, borderRadius: 'var(--radius-sm)', overflow: 'hidden',
+        width: 92, height: 92, flexShrink: 0, borderRadius: 'var(--radius-sm)', overflow: 'hidden',
         background: 'var(--bg-elevated)', display: 'flex', alignItems: 'center', justifyContent: 'center'
       }}>
         {hasImage
-          ? <img src={`${API_URL}/uploads/products/${p.image_filename}`} alt={p.product_name}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-          : <Bot size={24} style={{ color: 'var(--text-muted)' }} />}
+          ? <img src={`${API_URL}/uploads/products/${p.image_filename}`} alt={p.product_name} loading="lazy"
+              onError={e => { e.currentTarget.style.display = 'none' }}
+              style={{ width: '100%', height: '100%', objectFit: 'contain', padding: 6, boxSizing: 'border-box' }} />
+          : <Droplets size={26} style={{ color: 'var(--text-muted)' }} />}
       </div>
-      <div style={{ minWidth: 0, flex: 1 }}>
-        <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
-          {p.brand}
+      <div style={{ minWidth: 0, flex: 1, display: 'flex', flexDirection: 'column', gap: 3 }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
+          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {p.brand}
+          </span>
+          {hasMatch && (
+            <span style={{
+              flexShrink: 0, fontSize: '0.68rem', fontWeight: 700, padding: '2px 8px', borderRadius: 999,
+              color: 'var(--accent-red)', background: 'rgba(240,46,41,0.08)', border: '1px solid rgba(240,46,41,0.22)'
+            }}>{similar ? 'Kemiripan' : 'Kecocokan'} {p.match_percent}%</span>
+          )}
         </div>
-        <div style={{ fontSize: '0.9rem', fontWeight: 800, lineHeight: 1.3 }}>{p.product_name}</div>
-        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: 6 }}>
-          {[p.concentration, p.gender, p.longevity_display && `Tahan ${p.longevity_display}`].filter(Boolean).join(' · ')}
-        </div>
-        {hasMatch && (
-          <div style={{ marginBottom: 6 }}>
-            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--accent-red)' }}>Kemiripan {p.match_percent}%</div>
-            <div style={{ height: 4, borderRadius: 2, background: 'var(--bg-elevated)', marginTop: 3 }}>
-              <div style={{ width: `${Math.max(0, Math.min(100, p.match_percent))}%`, height: '100%', borderRadius: 2, background: 'var(--accent-red)' }} />
-            </div>
+        <div style={{ fontSize: '0.95rem', fontWeight: 800, lineHeight: 1.25 }}>{p.product_name}</div>
+        {meta && <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{meta}</div>}
+        {accords.length > 0 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 2 }}>
+            {accords.map(a => (
+              <span key={a} style={{
+                fontSize: '0.68rem', padding: '2px 8px', borderRadius: 999,
+                border: '1px solid var(--border-default)', color: 'var(--text-secondary, var(--text-muted))'
+              }}>{a}</span>
+            ))}
           </div>
         )}
-        {p.main_accords && (
-          <div style={{ fontSize: '0.74rem', marginBottom: 4 }}><strong>Aroma:</strong> {p.main_accords}</div>
-        )}
-        {notes.map(([label, value]) => (
-          <div key={label} style={{ fontSize: '0.72rem', color: 'var(--text-secondary, var(--text-muted))' }}>
-            <strong>{label}:</strong> {value}
-          </div>
-        ))}
-        {p.characteristic && (
+        {p.reason && (
           <div style={{
-            fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4,
+            fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.45, marginTop: 2,
             display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden'
-          }}>{p.characteristic}</div>
+          }}>{p.reason}</div>
         )}
-        {p.price_1ml > 0 && (
-          <div style={{ fontSize: '0.76rem', fontWeight: 700, marginTop: 6 }}>
-            Mulai {rupiah(p.price_1ml)}/1ml
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 'auto', paddingTop: 6 }}>
+          <div style={{ fontSize: '0.78rem', fontWeight: 700 }}>
+            {p.price_1ml > 0 ? <>Mulai {rupiah(p.price_1ml)}<span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>/ml</span></> : 'Lihat harga'}
             {p.price_5ml > 0 && <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}> · 5ml {rupiah(p.price_5ml)}</span>}
           </div>
-        )}
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2, fontSize: '0.74rem', fontWeight: 700, color: habis ? 'var(--text-muted)' : 'var(--accent-red)', whiteSpace: 'nowrap' }}>
+            {habis ? 'Stok habis' : 'Lihat produk'} <ChevronRight size={14} />
+          </span>
+        </div>
       </div>
     </Link>
   )
@@ -123,13 +132,14 @@ export default function ChatbotPage() {
       setMessages(prev => [...prev, {
         role: 'assistant',
         content: res.data.reply || 'Maaf, saya tidak bisa memproses permintaan kamu.',
-        products: Array.isArray(res.data.products) ? res.data.products : []
+        products: Array.isArray(res.data.products) ? res.data.products : [],
+        suggestions: Array.isArray(res.data.suggestions) ? res.data.suggestions : []
       }])
     } catch (err) {
       // 503 membawa `reply`; 400 (mis. pesan terlalu panjang) membawa `message`
       const errMsg = err?.response?.data?.reply
         || err?.response?.data?.message
-        || 'Maaf, Mincy AI sedang tidak tersedia. Silakan coba lagi nanti.'
+        || 'Maaf, Mincy sedang tidak tersedia. Silakan coba lagi nanti.'
       setMessages(prev => [...prev, {
         role: 'assistant',
         content: errMsg
@@ -302,6 +312,17 @@ export default function ChatbotPage() {
                   {msg.products.map(p => <ProductCard key={p.product_id} p={p} />)}
                 </div>
               )}
+              {i === messages.length - 1 && !loading && msg.role === 'assistant' && msg.suggestions?.length > 0 && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  {msg.suggestions.map(sg => (
+                    <button key={sg} onClick={() => sendMessage(sg)} style={{
+                      padding: '6px 12px', border: '1px solid var(--border-default)', borderRadius: 999,
+                      background: 'var(--bg-card)', color: 'var(--text-secondary, var(--text-muted))',
+                      fontSize: '0.76rem', fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-sans)'
+                    }}>{sg}</button>
+                  ))}
+                </div>
+              )}
               </div>
             </div>
           ))}
@@ -466,13 +487,15 @@ export default function ChatbotPage() {
       {showResetConfirm && (
         <div style={{
           position: 'fixed', inset: 0, zIndex: 1000,
-          background: 'rgba(0,0,0,0.8)',
+          background: 'transparent',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          padding: 24, backdropFilter: 'blur(8px)'
+          padding: 24
         }}>
           <div style={{
-            background: 'var(--bg-card)',
-            border: '1px solid var(--border-default)',
+            background: 'var(--bg-modal)',
+            border: '1px solid var(--border-hover)',
+            boxShadow: 'var(--shadow-lg)',
+            backdropFilter: 'none',
             borderRadius: 'var(--radius-lg)',
             padding: 32, maxWidth: 380, width: '100%',
             textAlign: 'center', animation: 'scaleIn 0.2s ease'
@@ -494,7 +517,7 @@ export default function ChatbotPage() {
               color: 'var(--text-muted)', fontSize: '0.82rem',
               lineHeight: 1.7, marginBottom: 24, fontWeight: 400
             }}>
-              Seluruh riwayat percakapan akan dihapus dan Mincy AI akan memulai dari awal.
+              Seluruh riwayat percakapan akan dihapus dan Mincy akan memulai dari awal.
             </p>
             <div style={{ display: 'flex', gap: 10 }}>
               <button

@@ -109,11 +109,12 @@ export default function AdminStores() {
           border-radius: var(--radius-xs); font-size: 0.68rem; font-weight: 800;
         }
         .st-modal-overlay {
-          position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.8);
-          display: flex; align-items: center; justify-content: center; padding: 24px; backdrop-filter: blur(8px);
+          position: fixed; inset: 0; z-index: 1000; background: transparent;
+          display: flex; align-items: center; justify-content: center; padding: 24px;
         }
         .st-modal {
-          background: var(--bg-card); border: 1px solid var(--border-default);
+          background: var(--bg-modal); border: 1px solid var(--border-hover);
+          box-shadow: var(--shadow-lg); backdrop-filter: none !important;
           border-radius: var(--radius-lg); width: 100%; max-width: 480px; padding: 28px;
           max-height: 92vh; overflow-y: auto; animation: scaleIn 0.25s ease;
         }

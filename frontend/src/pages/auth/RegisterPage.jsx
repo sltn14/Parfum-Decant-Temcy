@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Eye, EyeOff, ArrowRight, ArrowLeft, Check } from 'lucide-react'
+import { Eye, EyeOff, ArrowRight, ArrowLeft, Check, Droplets, SlidersHorizontal } from 'lucide-react'
 import api from '../../api/axios'
 import toast from 'react-hot-toast'
 
@@ -357,7 +357,7 @@ export default function RegisterPage() {
 
         <div style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
           <div style={{ fontSize: '3.5rem', marginBottom: 24, animation: 'float 4s ease-in-out infinite' }}>
-            {step === 1 ? '🧴' : '✨'}
+            {step === 1 ? <Droplets size={56} strokeWidth={1.5} style={{ color: 'var(--accent-red)' }} /> : <SlidersHorizontal size={56} strokeWidth={1.5} style={{ color: 'var(--accent-red)' }} />}
           </div>
           <h2 style={{
             fontSize: '1.5rem', fontWeight: 900,

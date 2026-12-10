@@ -6,7 +6,7 @@ import ConfirmModal from '../../components/common/ConfirmModal'
 
 const LABELS = ['Rumah', 'Kantor', 'Kost', 'Lainnya']
 
-export default function AddressPage() {
+export default function AddressPage({ embedded = false }) {
   const [addresses, setAddresses] = useState([])
   const [loading, setLoading] = useState(true)
   const [showModal, setShowModal] = useState(false)
@@ -171,7 +171,7 @@ export default function AddressPage() {
   }
 
   return (
-    <div style={{ paddingTop: 'var(--navbar-height)', minHeight: '100vh' }}>
+    <div style={embedded ? {} : { paddingTop: 'var(--navbar-height)', minHeight: '100vh' }}>
       <style>{`
         @media (max-width: 768px) {
           .addr-outer-pad { padding: 20px 16px !important; }
@@ -189,11 +189,11 @@ export default function AddressPage() {
           .addr-form-input { font-size: 0.82rem !important; padding: 10px 12px !important; }
         }
       `}</style>
-      <div className="addr-outer-pad" style={{ maxWidth: 900, margin: '0 auto', padding: '48px 32px' }}>
+      <div className={embedded ? '' : 'addr-outer-pad'} style={embedded ? {} : { maxWidth: 900, margin: '0 auto', padding: '48px 32px' }}>
 
         <div className="addr-header-row" style={{
           display: 'flex', justifyContent: 'space-between',
-          alignItems: 'flex-end', marginBottom: 40
+          alignItems: 'flex-end', marginBottom: embedded ? 24 : 40
         }}>
           <div>
             <div style={{
@@ -202,7 +202,7 @@ export default function AddressPage() {
               color: 'var(--accent-red)', marginBottom: 10
             }}>Pengiriman</div>
             <h1 className="addr-h1" style={{
-              fontSize: 'clamp(1.8rem, 4vw, 2.5rem)',
+              fontSize: embedded ? '1.3rem' : 'clamp(1.8rem, 4vw, 2.5rem)',
               fontWeight: 900, letterSpacing: '-0.03em', textTransform: 'uppercase'
             }}>ALAMAT SAYA</h1>
           </div>

@@ -35,98 +35,126 @@ export default function AdminAIInsight() {
     }
   }
 
-  const generateInsight = async () => {
+  // Analisis dihitung langsung dari data penjualan (tanpa layanan AI luar, tanpa token):
+  // tren 7 hari terakhir vs 7 hari sebelumnya, produk dan merek terlaris, pelanggan berulang, status pesanan.
+  // Keluarannya memakai 4 judul yang sama agar tetap terbaca oleh parseInsight di bawah.
+  const buildInsight = ({ dashboard, report }) => {
+    const orders = Array.isArray(report?.orders) ? report.orders : []
+    const DAY = 24 * 60 * 60 * 1000
+    const now = Date.now()
+    const between = (o, fromDays, toDays) => {
+      const t = new Date(o.createdAt).getTime()
+      return t >= now - fromDays * DAY && t < now - toDays * DAY
+    }
+    const sumPrice = (list) => list.reduce((sum, o) => sum + Number(o.total_price || 0), 0)
+    const pct = (now_, before) => (before > 0 ? Math.round(((now_ - before) / before) * 100) : null)
+    const signed = (n) => `${n > 0 ? '+' : ''}${n}%`
+
+    const n30 = orders.length
+    const rev30 = sumPrice(orders)
+    const aov = n30 > 0 ? Math.floor(rev30 / n30) : 0
+
+    const last7 = orders.filter(o => between(o, 7, 0))
+    const prev7 = orders.filter(o => between(o, 14, 7))
+    const revLast7 = sumPrice(last7)
+    const revPrev7 = sumPrice(prev7)
+    const hasTrend = prev7.length >= 3
+    const trendRev = hasTrend ? pct(revLast7, revPrev7) : null
+    const trendQty = hasTrend ? pct(last7.length, prev7.length) : null
+
+    // Produk dan merek
+    const byProduct = {}
+    const byBrand = {}
+    orders.forEach(o => (o.items || []).forEach(it => {
+      const key = `${it.brand || ''} ${it.product_name || ''}`.trim() || 'Produk tanpa nama'
+      const qty = Number(it.quantity || 0)
+      const rev = Number(it.price || 0) * qty
+      byProduct[key] = byProduct[key] || { name: key, qty: 0, revenue: 0 }
+      byProduct[key].qty += qty
+      byProduct[key].revenue += rev
+      if (it.brand) {
+        byBrand[it.brand] = byBrand[it.brand] || { name: it.brand, qty: 0 }
+        byBrand[it.brand].qty += qty
+      }
+    }))
+    const topProducts = Object.values(byProduct).sort((a, b) => b.revenue - a.revenue).slice(0, 3)
+    const topBrand = Object.values(byBrand).sort((a, b) => b.qty - a.qty)[0]
+    const topShare = rev30 > 0 && topProducts[0] ? Math.round((topProducts[0].revenue / rev30) * 100) : 0
+
+    // Pelanggan berulang (30 hari terakhir)
+    const perUser = {}
+    orders.forEach(o => { if (o.user_id != null) perUser[o.user_id] = (perUser[o.user_id] || 0) + 1 })
+    const buyers = Object.keys(perUser).length
+    const repeatBuyers = Object.values(perUser).filter(c => c >= 2).length
+    const repeatRate = buyers > 0 ? Math.round((repeatBuyers / buyers) * 100) : 0
+
+    // Status semua pesanan (dari dashboard)
+    const totalOrders = dashboard?.stats?.totalOrders || 0
+    const totalRevenue = dashboard?.stats?.totalRevenue || 0
+    const byStatus = dashboard?.ordersByStatus || []
+    const countOf = (st) => Number(byStatus.find(x => x.status === st)?.count || 0)
+    const cancelled = countOf('cancelled')
+    const pending = countOf('pending')
+    const cancelRate = totalOrders > 0 ? Math.round((cancelled / totalOrders) * 100) : 0
+
+    const qtyText = trendQty === 0 ? 'jumlah pesanan tetap' : `jumlah pesanan ${trendQty > 0 ? 'naik' : 'turun'} ${Math.abs(trendQty || 0)}%`
+    const trendText = (label, value) => (value === null ? '' : ` (${signed(value)} ${label} dibanding 7 hari sebelumnya)`)
+
+    // ----- Ringkasan -----
+    let ringkasan
+    if (n30 === 0) {
+      ringkasan = `Belum ada pesanan selesai dalam 30 hari terakhir. Secara keseluruhan tercatat ${totalOrders} pesanan dengan pendapatan selesai ${formatRupiah(totalRevenue)}.`
+    } else {
+      ringkasan = `Dalam 30 hari terakhir ada ${n30} pesanan selesai dengan pendapatan ${formatRupiah(rev30)}, rata-rata ${formatRupiah(aov)} per pesanan. Tujuh hari terakhir mencatat ${last7.length} pesanan senilai ${formatRupiah(revLast7)}${trendText('pendapatan', trendRev)}.`
+    }
+
+    // ----- Insight utama -----
+    const insights = []
+    if (topProducts.length) {
+      insights.push(`Produk terlaris menurut pendapatan: ${topProducts.map((p, i) => `${i + 1}. ${p.name} (${p.qty} terjual, ${formatRupiah(p.revenue)})`).join('; ')}.`)
+      if (topShare >= 40) insights.push(`Satu produk (${topProducts[0].name}) menyumbang ${topShare}% pendapatan 30 hari terakhir, jadi penjualan cukup bergantung pada satu produk.`)
+    }
+    if (topBrand) insights.push(`Merek yang paling banyak terjual adalah ${topBrand.name} (${topBrand.qty} unit).`)
+    if (hasTrend) {
+      if (trendRev <= -20) insights.push(`Pendapatan 7 hari terakhir turun ${Math.abs(trendRev)}% dan ${qtyText} dibanding 7 hari sebelumnya.`)
+      else if (trendRev >= 20) insights.push(`Pendapatan 7 hari terakhir naik ${trendRev}% dan ${qtyText} dibanding 7 hari sebelumnya.`)
+      else insights.push(`Pendapatan 7 hari terakhir relatif stabil (${signed(trendRev)}) dibanding 7 hari sebelumnya.`)
+    }
+    if (buyers > 0) insights.push(`${repeatBuyers} dari ${buyers} pelanggan (${repeatRate}%) membeli lebih dari sekali dalam 30 hari terakhir.`)
+    if (!insights.length) insights.push('Belum cukup data penjualan untuk membuat insight.')
+
+    // ----- Rekomendasi -----
+    const actions = []
+    if (pending > 0) actions.push(`Ada ${pending} pesanan menunggu pembayaran. Kirim pengingat kepada pelanggan yang sudah menunggu lebih dari 24 jam.`)
+    if (topProducts.length) actions.push(`Pastikan stok ${topProducts.slice(0, 2).map(p => p.name).join(' dan ')} aman, karena keduanya paling banyak menghasilkan pendapatan.`)
+    if (hasTrend && trendRev <= -20) actions.push('Pertimbangkan promo atau voucher singkat untuk mengangkat penjualan minggu ini.')
+    if (topShare >= 40) actions.push('Dorong produk lain lewat rekomendasi atau paket, supaya penjualan tidak bertumpu pada satu produk.')
+    if (buyers >= 5 && repeatRate < 20) actions.push('Beri voucher khusus pembeli yang sudah pernah bertransaksi untuk meningkatkan pembelian ulang.')
+    if (!actions.length) actions.push('Pantau terus penjualan harian; belum ada tindakan khusus yang mendesak.')
+
+    // ----- Peringatan -----
+    const warnings = []
+    if (n30 < 10) warnings.push(`Data 30 hari terakhir baru ${n30} pesanan, sehingga tren dan persentase di atas belum bisa dijadikan patokan yang kuat.`)
+    else if (!hasTrend) warnings.push('Pesanan pada 7 hari sebelumnya terlalu sedikit untuk dijadikan pembanding tren.')
+    if (cancelRate > 20) warnings.push(`Tingkat pembatalan ${cancelRate}% dari seluruh pesanan cukup tinggi dan perlu dicari penyebabnya.`)
+    if (!warnings.length) warnings.push('Tidak ada hal yang perlu diwaspadai pada data saat ini.')
+
+    const list = (items) => items.map(t => `- ${t}`).join('\n')
+    return `**RINGKASAN PERFORMA**\n${ringkasan}\n\n**INSIGHT UTAMA**\n${list(insights)}\n\n**REKOMENDASI AKSI**\n${list(actions)}\n\n**PERINGATAN/PERHATIAN**\n${list(warnings)}`
+  }
+
+  const generateInsight = () => {
     if (!stats) return
     setGenerating(true)
     try {
-      // Kirim data ke chatbot AI untuk analisis
-      const { dashboard, report } = stats
-
-      const topProducts = []
-      if (report?.orders) {
-        const map = {}
-        report.orders.forEach(order => {
-          order.items?.forEach(item => {
-            if (!map[item.product_name]) {
-              map[item.product_name] = { name: item.product_name, brand: item.brand, qty: 0, revenue: 0 }
-            }
-            map[item.product_name].qty += item.quantity
-            map[item.product_name].revenue += item.price * item.quantity
-          })
-        })
-        Object.values(map).sort((a, b) => b.revenue - a.revenue).slice(0, 5).forEach(p => topProducts.push(p))
-      }
-
-      const prompt = `Kamu adalah AI business analyst untuk toko parfum decant bernama Decant Temcy.
-
-Berikan analisis bisnis singkat dan rekomendasi actionable berdasarkan data berikut:
-
-DATA PENJUALAN:
-- Total Revenue: ${formatRupiah(dashboard?.stats?.totalRevenue || 0)}
-- Total Pesanan: ${dashboard?.stats?.totalOrders || 0}
-- Total User: ${dashboard?.stats?.totalUsers || 0}
-- Total Produk: ${dashboard?.stats?.totalProducts || 0}
-
-STATUS PESANAN:
-${dashboard?.ordersByStatus?.map(s => `- ${s.status}: ${s.count} pesanan`).join('\n') || 'Tidak ada data'}
-
-PRODUK TERLARIS (30 hari terakhir):
-${topProducts.map((p, i) => `${i + 1}. ${p.brand} ${p.name} - ${p.qty} terjual - ${formatRupiah(p.revenue)}`).join('\n') || 'Tidak ada data'}
-
-Berikan dalam format:
-1. RINGKASAN PERFORMA (2-3 kalimat)
-2. INSIGHT UTAMA (3 poin)
-3. REKOMENDASI AKSI (3 poin konkret)
-4. PERINGATAN/PERHATIAN (jika ada)
-
-Gunakan bahasa Indonesia yang profesional namun mudah dipahami. Fokus pada insight yang actionable untuk pemilik toko kecil.`
-
-      const res = await api.post('/chatbot', {
-        message: prompt,
-        session_id: `admin-insight-${Date.now()}`
-      })
-
-      setInsight(res.data.reply)
+      setInsight(buildInsight(stats))
       setLastGenerated(new Date())
-      toast.success('AI Insight berhasil digenerate!')
-    } catch (err) {
-      // Kalau chatbot AI tidak tersedia, tampilkan insight manual
-      generateManualInsight()
+      toast.success('Insight berhasil dibuat')
+    } catch {
+      toast.error('Gagal membuat insight')
     } finally {
       setGenerating(false)
     }
-  }
-
-  const generateManualInsight = () => {
-    const { dashboard } = stats
-    const totalOrders = dashboard?.stats?.totalOrders || 0
-    const totalRevenue = dashboard?.stats?.totalRevenue || 0
-    const totalUsers = dashboard?.stats?.totalUsers || 0
-    const ordersByStatus = dashboard?.ordersByStatus || []
-
-    const cancelledOrders = ordersByStatus.find(s => s.status === 'cancelled')?.count || 0
-    const cancelRate = totalOrders > 0 ? Math.round((cancelledOrders / totalOrders) * 100) : 0
-    const avgOrderValue = totalOrders > 0 ? Math.floor(totalRevenue / totalOrders) : 0
-    const pendingOrders = ordersByStatus.find(s => s.status === 'pending')?.count || 0
-
-    setInsight(`**RINGKASAN PERFORMA**
-Decant Temcy telah berhasil melayani ${totalUsers} pengguna dengan total ${totalOrders} pesanan dan revenue sebesar ${formatRupiah(totalRevenue)}. Rata-rata nilai per transaksi adalah ${formatRupiah(avgOrderValue)}.
-
-**INSIGHT UTAMA**
-- Tingkat pembatalan pesanan saat ini ${cancelRate}% dari total pesanan${cancelRate > 20 ? ' — perlu perhatian lebih' : ' — dalam batas wajar'}.
-- Terdapat ${pendingOrders} pesanan yang menunggu pembayaran. Follow up ke pelanggan untuk meningkatkan konversi.
-- Basis pengguna ${totalUsers} orang adalah aset penting — manfaatkan dengan program loyalitas dan notifikasi promo.
-
-**REKOMENDASI AKSI**
-- Kirimkan reminder pembayaran ke pelanggan dengan pesanan pending lebih dari 24 jam.
-- Buat voucher diskon khusus untuk pelanggan yang sudah pernah bertransaksi (repeat buyer).
-- Tambahkan lebih banyak varian produk berdasarkan preferensi aroma pengguna yang terdaftar.
-
-**PERINGATAN/PERHATIAN**
-${cancelRate > 20 ? `⚠️ Tingkat pembatalan ${cancelRate}% cukup tinggi. Pertimbangkan untuk menambahkan reminder pembayaran otomatis.` : '✓ Semua metrik dalam kondisi normal. Pertahankan kualitas layanan!'}`)
-
-    setLastGenerated(new Date())
-    toast.success('Insight berhasil digenerate!')
   }
 
   // Parse insight text jadi sections. Toleran terhadap format balasan AI:
@@ -164,7 +192,7 @@ ${cancelRate > 20 ? `⚠️ Tingkat pembatalan ${cancelRate}% cukup tinggi. Pert
     })
     if (current) sections.push(current)
     // Format tidak dikenali sama sekali: tampilkan teksnya apa adanya, jangan kosong
-    if (!sections.length && rawPoints.length) return [{ title: 'HASIL ANALISIS AI', points: rawPoints }]
+    if (!sections.length && rawPoints.length) return [{ title: 'HASIL ANALISIS', points: rawPoints }]
     return sections
   }
 
@@ -244,7 +272,7 @@ ${cancelRate > 20 ? `⚠️ Tingkat pembatalan ${cancelRate}% cukup tinggi. Pert
             letterSpacing: '0.22em', textTransform: 'uppercase',
             color: 'var(--accent-red)', marginBottom: 8
           }}>Analitik Cerdas</div>
-          <h1 className="ai-h1">AI INSIGHT</h1>
+          <h1 className="ai-h1">INSIGHT PENJUALAN</h1>
           {lastGenerated && (
             <div style={{
               fontSize: '0.72rem', color: 'var(--text-muted)',
@@ -333,7 +361,7 @@ ${cancelRate > 20 ? `⚠️ Tingkat pembatalan ${cancelRate}% cukup tinggi. Pert
             color: 'var(--text-muted)', fontSize: '0.85rem',
             lineHeight: 1.8, marginBottom: 28, fontWeight: 400, maxWidth: 400, margin: '0 auto 28px'
           }}>
-            Klik tombol <strong>Generate Insight</strong> untuk mendapatkan analisis bisnis berbasis AI dari data penjualan kamu.
+            Klik tombol <strong>Generate Insight</strong> untuk mendapatkan analisis otomatis dari data penjualan 30 hari terakhir.
           </p>
           <button onClick={generateInsight} disabled={generating}
             style={{

@@ -124,8 +124,8 @@ export default function Footer() {
                 fontSize: '0.85rem', lineHeight: 1.9,
                 maxWidth: 320, fontWeight: 400
               }}>
-                Marketplace parfum decant premium. Temukan signature scent kamu tanpa risiko blind buy.
-                Tersedia dalam ukuran 1ml, 2ml, 3ml, dan 5ml.
+                Marketplace parfum decant. Coba dulu wanginya dalam ukuran 1 sampai 10 ml,
+                sebelum memutuskan membeli botol penuh.
               </p>
             </div>
 
@@ -208,8 +208,7 @@ export default function Footer() {
               { to: '/register', label: 'Daftar' },
               { to: '/orders', label: 'Pesanan Saya' },
               { to: '/profile', label: 'Profil' },
-              { to: '/favorites', label: 'Favorit' },
-              { to: '/addresses', label: 'Alamat' }
+              { to: '/favorites', label: 'Favorit' }
             ].map(({ to, label }) => (
               <Link key={to} to={to} className="footer-col-link" style={{
                 display: 'block', color: 'var(--text-muted)',
@@ -255,9 +254,9 @@ export default function Footer() {
                 fontSize: '0.65rem', fontWeight: 800,
                 letterSpacing: '0.15em', color: 'var(--accent-red)',
                 textTransform: 'uppercase', marginBottom: 4
-              }}>Original 100%</div>
+              }}>Parfum original</div>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 400 }}>
-                Semua produk terjamin keasliannya
+                Dituang langsung dari botol asli
               </div>
             </div>
           </div>
