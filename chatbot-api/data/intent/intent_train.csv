@@ -1,0 +1,344 @@
+text,intent
+halo,sapaan
+hai,sapaan
+hai kak,sapaan
+halo min,sapaan
+hallo kak,sapaan
+hi mincy,sapaan
+hello,sapaan
+selamat pagi,sapaan
+selamat siang kak,sapaan
+selamat sore min,sapaan
+selamat malam,sapaan
+assalamualaikum,sapaan
+permisi kak,sapaan
+p,sapaan
+tes,sapaan
+test,sapaan
+hey,sapaan
+hei mincy,sapaan
+"halo kak, mau tanya dong",sapaan
+"hai min, ada orang?",sapaan
+pagi kak,sapaan
+siang min,sapaan
+malam kak,sapaan
+woi min,sapaan
+halo mincy apa kabar,sapaan
+hai kakak,sapaan
+yo min,sapaan
+halooo,sapaan
+hallo min mau nanya,sapaan
+hi kak,sapaan
+rekomendasiin parfum dong,rekomendasi
+mau cari parfum yang manis,rekomendasi
+cariin parfum buat kuliah,rekomendasi
+ada parfum yang fresh gak,rekomendasi
+aku pengen parfum yang wangi vanilla,rekomendasi
+kasih saran parfum buat cowok,rekomendasi
+parfum yang cocok buat malam apa ya,rekomendasi
+butuh parfum woody yang tahan lama,rekomendasi
+tolong carikan parfum yang tidak terlalu menyengat,rekomendasi
+yang seger seger ada gak kak,rekomendasi
+pengen yang wangi buah buahan,rekomendasi
+cari parfum buat kerja di kantor ber ac,rekomendasi
+ada parfum floral yang lembut,rekomendasi
+minta rekomendasi parfum buat date,rekomendasi
+aku suka wangi yang manis tapi gak enek,rekomendasi
+parfum cewek yang kalem dong,rekomendasi
+mau yang buat outdoor,rekomendasi
+parfum buat dipakai sehari hari yang ringan,rekomendasi
+ada yang wanginya kayak permen,rekomendasi
+carikan yang aromanya hangat dan elegan,rekomendasi
+pilihin parfum unisex dong,rekomendasi
+yang strong tapi gak bikin pusing,rekomendasi
+parfum buat jalan jalan ke pantai,rekomendasi
+ada rekomendasi yang citrus,rekomendasi
+mau yang musky dan clean,rekomendasi
+"cowok suka wangi yang maskulin, ada gak",rekomendasi
+lagi nyari parfum buat hadiah pacar,rekomendasi
+pengen yang wanginya mewah,rekomendasi
+yang tahan lama dan wangi kuat ada kak,rekomendasi
+saran parfum buat nongkrong malam,rekomendasi
+ada yang mirip bleu de chanel gak,mirip
+cariin yang kayak dior sauvage,mirip
+yang mirip creed aventus ada gak kak,mirip
+"aku suka baccarat rouge 540, ada yang serupa",mirip
+ada dupe untuk sauvage,mirip
+parfum yang setara dengan invictus,mirip
+alternatif yang mirip la nuit de l'homme,mirip
+"yang kayak yang dipakai temenku, namanya bleu de chanel",mirip
+mirip miss dior ada ga,mirip
+ada clone dari aventus,mirip
+"pengganti parfum favoritku, jo malone english pear",mirip
+yang semacam acqua di gio ada gak,mirip
+sejenis tom ford black orchid dong,mirip
+kayak versace eros ada yang mirip,mirip
+carikan yang serupa one million,mirip
+yang mirip sama yang ini tapi lebih murah,mirip
+ada yang mirip lacoste l12.12,mirip
+parfum kayak sauvage tapi lokal,mirip
+dupe baccarat rouge ada,mirip
+mirip kayak chanel no 5,mirip
+yang wanginya seperti light blue,mirip
+ada alternatif buat y edp,mirip
+miripin dong parfum bvlgari man in black,mirip
+yang kayak ck one ada nggak,mirip
+aku mau yang sejenis terre d'hermes,mirip
+yang mirip jazz club,mirip
+ada yang kayak libre ysl,mirip
+pengen yang sama kayak flowerbomb,mirip
+carikan yang kayak good girl,mirip
+ada yang setara dengan stronger with you,mirip
+brand apa aja yang ada,brand
+list merk dong,brand
+ada brand apa saja di sini,brand
+merk parfum apa yang tersedia,brand
+tampilkan semua brand,brand
+brand yang ada apa aja kak,brand
+ada parfum dari mykonos gak,brand
+produk dari brand mykonos apa aja,brand
+mau lihat parfum merk lain,brand
+brand lain apa lagi,brand
+daftar merek parfumnya dong,brand
+kakak jualan brand apa aja,brand
+ada brand lokal gak,brand
+tunjukin semua merk yang ada,brand
+yang dari brand itu ada apa aja,brand
+mau liat koleksi dari satu brand,brand
+brand mana yang paling banyak pilihannya,brand
+merk lain selain itu apa,brand
+ada brand apa selain tadi,brand
+apa saja merek yang kamu punya,brand
+punya parfum dari brand tertentu gak,brand
+ada produk brand myknos,brand
+pengen lihat semua parfum dari brand yang sama,brand
+merk apa yang tersedia di katalog,brand
+list brand yang ada dong min,brand
+brand lain dong,brand
+ada merk apa aja,brand
+kasih tau brand yang ada,brand
+brand yang tersedia apa aja ya,brand
+semua brand tampilkan,brand
+"eh ganti deh, yang woody aja",ganti
+"gak jadi, mending yang segar",ganti
+maksudku yang buat malam,ganti
+"salah, aku maunya yang manis",ganti
+ubah jadi yang lebih ringan,ganti
+"tidak jadi, ganti ke floral",ganti
+"eh bukan, aku mau yang vanilla",ganti
+mending yang citrus aja deh,ganti
+"batal, cari yang buat siang hari",ganti
+ganti yang buat outdoor aja,ganti
+"oh salah, maksudnya yang musky",ganti
+"ralat, aku mau yang unisex",ganti
+"eh ngga jadi yang manis, yang pedas aja",ganti
+ubah ke yang lebih kuat,ganti
+"tadi salah, harusnya yang fresh",ganti
+ganti dong jadi yang gak terlalu manis,ganti
+"bukan yang itu, aku mau yang woody",ganti
+mending yang buat kerja deh,ganti
+eh ganti ke cewek aja,ganti
+"gausah yang manis, yang segar aja",ganti
+maksud aku bukan yang tadi,ganti
+oke ganti jadi yang aquatic,ganti
+"ngga deh, yang lain aja",ganti
+"salah ketik, maksudnya yang spicy",ganti
+ubah preferensiku jadi yang hangat,ganti
+ganti aroma jadi yang buah,ganti
+"tidak jadi yang malam, buat siang aja",ganti
+"eh tunggu, aku mau yang lebih lembut",ganti
+ganti ke yang lebih mewah,ganti
+mending ke yang powdery,ganti
+mulai ulang,reset
+reset,reset
+dari awal aja,reset
+lupakan semua yang tadi,reset
+ulangi dari awal ya,reset
+hapus semua preferensiku,reset
+reset dong kak,reset
+mulai dari awal lagi,reset
+aku mau mulai lagi dari nol,reset
+lupain semua yang udah aku bilang,reset
+ulang dari awal,reset
+coba mulai ulang percakapan ini,reset
+clear semua pilihanku,reset
+bersihkan preferensi dari tadi,reset
+kita mulai dari awal ya,reset
+mulai lagi dari awal kak,reset
+reset semua pilihan,reset
+"hapus yang tadi, mulai baru",reset
+ulangi aja dari awal,reset
+reset pencarian,reset
+mulai baru ya min,reset
+lupakan semuanya,reset
+dari nol lagi deh,reset
+ulang semuanya dari awal,reset
+aku mau reset,reset
+hapus riwayat pilihan tadi,reset
+mari mulai ulang,reset
+tolong reset dari awal,reset
+mulai pencarian baru,reset
+kosongkan semua preferensi,reset
+makasih kak,terima_kasih
+terima kasih ya,terima_kasih
+thanks min,terima_kasih
+makasih banyak mincy,terima_kasih
+oke makasih,terima_kasih
+"sip udah jelas, makasih",terima_kasih
+"oke deh cukup, makasih ya",terima_kasih
+thx,terima_kasih
+makasih ya rekomendasinya,terima_kasih
+terima kasih banyak kak,terima_kasih
+"udah cukup kak, makasih",terima_kasih
+oke sip,terima_kasih
+"mantap, makasih",terima_kasih
+sip makasih mincy,terima_kasih
+bye kak,terima_kasih
+dadah min,terima_kasih
+sampai jumpa,terima_kasih
+makasih infonya,terima_kasih
+"oke aku pikir pikir dulu ya, makasih",terima_kasih
+"nanti aku balik lagi ya, makasih",terima_kasih
+"sudah cukup, terima kasih",terima_kasih
+thank you kak,terima_kasih
+tengkyu min,terima_kasih
+makasih bantuannya,terima_kasih
+"oke noted, makasih",terima_kasih
+siap makasih kak,terima_kasih
+"puas banget, makasih ya",terima_kasih
+"oke fix aku ambil yang itu, makasih",terima_kasih
+"udah dapet yang aku cari, makasih",terima_kasih
+"oke makasih, sampai nanti",terima_kasih
+cuaca hari ini gimana,di_luar_topik
+siapa presiden indonesia,di_luar_topik
+berapa 12 dikali 15,di_luar_topik
+cara bikin nasi goreng,di_luar_topik
+jam berapa sekarang,di_luar_topik
+tolong bantu kerjain tugas kuliahku,di_luar_topik
+kamu bisa coding python gak,di_luar_topik
+skor bola semalam berapa,di_luar_topik
+ceritain lelucon dong,di_luar_topik
+rekomendasi film yang bagus,di_luar_topik
+lagu apa yang lagi hits,di_luar_topik
+ibu kota prancis apa,di_luar_topik
+cara menghilangkan jerawat,di_luar_topik
+harga emas hari ini berapa,di_luar_topik
+apa itu machine learning,di_luar_topik
+aku lagi sedih nih,di_luar_topik
+bisa bantu buat skripsi gak,di_luar_topik
+cara daftar cpns,di_luar_topik
+tolong terjemahkan kalimat ini ke inggris,di_luar_topik
+resep kopi susu,di_luar_topik
+kamu siapa yang bikin,di_luar_topik
+berapa harga iphone terbaru,di_luar_topik
+cara memperbaiki laptop yang lemot,di_luar_topik
+rekomendasi tempat makan enak,di_luar_topik
+apa kabar dunia,di_luar_topik
+tolong buatin puisi cinta,di_luar_topik
+bagaimana cara investasi saham,di_luar_topik
+cuaca besok hujan gak,di_luar_topik
+ceritakan sejarah majapahit,di_luar_topik
+kamu bisa nyanyi gak,di_luar_topik
+"aku lagi cari parfum, ada saran gak",rekomendasi
+"bingung milih parfum nih, bantuin dong",rekomendasi
+parfum apa ya yang enak buat dipakai ke kampus,rekomendasi
+pengen parfum baru yang wanginya gak pasaran,rekomendasi
+ada gak parfum yang wanginya manis tapi gak bikin eneg,rekomendasi
+cariin parfum cowok yang wangi segar buat sehari hari,rekomendasi
+mau parfum yang tahan seharian buat kerja,rekomendasi
+yang wanginya lembut dan gak nyengat ada gak,rekomendasi
+tolong rekomendasiin parfum buat hadiah ulang tahun,rekomendasi
+"aku suka wangi bunga, ada yang cocok gak",rekomendasi
+ada parfum yang cocok buat cuaca panas,rekomendasi
+parfum yang bikin orang betah deket ada gak,rekomendasi
+kasih rekomendasi parfum woody dong,rekomendasi
+cari parfum cewek yang manis dan elegan,rekomendasi
+mau parfum buat acara formal,rekomendasi
+ada yang wanginya kayak habis mandi,rekomendasi
+yang aromanya fresh banget buat olahraga ada kak,rekomendasi
+aku butuh parfum buat first date,rekomendasi
+pengen wangi yang beda dari biasanya,rekomendasi
+ada parfum vanilla yang gak terlalu manis,rekomendasi
+tolong pilihin yang paling cocok buat anak kuliah,rekomendasi
+parfum unisex yang aman buat semua orang apa ya,rekomendasi
+cari yang wangi buah tropis dong,rekomendasi
+yang wangi kopi atau cokelat ada gak,rekomendasi
+mau parfum yang warm spicy buat malam,rekomendasi
+ada parfum yang cocok dipakai ke pantai,rekomendasi
+rekomendasi parfum yang harganya terjangkau dong,rekomendasi
+parfum yang pas buat dipakai di ruangan ber ac apa,rekomendasi
+yang gak bikin pusing orang di sekitar ada kak,rekomendasi
+tolong cariin wangi yang kalem dan bersih,rekomendasi
+oke makasih ya min,terima_kasih
+sip makasih banyak,terima_kasih
+oke siap kak,terima_kasih
+"oke deh kak, thanks",terima_kasih
+makasih kakak,terima_kasih
+oke noted ya,terima_kasih
+iya kak makasih,terima_kasih
+"mantap kak, terima kasih",terima_kasih
+oke aku lihat lihat dulu ya makasih,terima_kasih
+makasih udah dibantuin,terima_kasih
+"sip deh, makasih ya mincy",terima_kasih
+oke udah dapet jawabannya,terima_kasih
+thanks ya kak,terima_kasih
+terima kasih mincy,terima_kasih
+"oke aku pertimbangkan dulu, makasih",terima_kasih
+makasih rekomendasinya mincy,terima_kasih
+"udah cukup kak, makasih banyak",terima_kasih
+"oke good, makasih",terima_kasih
+nuhun kak,terima_kasih
+"makasih ya, aku pikirin dulu",terima_kasih
+"oke fix, makasih",terima_kasih
+"sip, cukup segitu aja",terima_kasih
+yaudah oke makasih,terima_kasih
+"mantul, makasih kak",terima_kasih
+oke dadah kak,terima_kasih
+"halo mincy, mau nanya nih",sapaan
+"hai kak, salam kenal",sapaan
+selamat pagi mincy,sapaan
+"halo kakak, boleh tanya",sapaan
+"hai min, lagi online gak",sapaan
+hello kak,sapaan
+hai hai,sapaan
+halo selamat sore,sapaan
+permisi min mau tanya,sapaan
+ada parfum yang mirip sauvage tapi lebih terjangkau,mirip
+yang kayak aventus ada gak,mirip
+cariin yang wanginya mirip sama bleu de chanel,mirip
+alternatif parfum mewah yang mirip punya dior,mirip
+"ada yang serupa sama yang aku pakai sekarang, namanya eros",mirip
+yang kayak parfum designer tapi versi lokal,mirip
+dupe parfum mahal yang ada di sini apa aja,mirip
+mau yang mirip sama la vie est belle,mirip
+ada yang setipe sama one million,mirip
+yang mirip armani code dong,mirip
+kamu lagi apa,di_luar_topik
+jelasin cara kerja blockchain,di_luar_topik
+tolong buatin cerita pendek,di_luar_topik
+siapa pemain bola terbaik dunia,di_luar_topik
+aku butuh tips diet,di_luar_topik
+gimana cara bikin skripsi yang bagus,di_luar_topik
+ada lowongan kerja gak,di_luar_topik
+harga bensin hari ini berapa,di_luar_topik
+rekomendasiin hp yang bagus dong,di_luar_topik
+cara menghilangkan bau badan,di_luar_topik
+tolong hitungin 250 dibagi 5,di_luar_topik
+kapan hari kemerdekaan indonesia,di_luar_topik
+aku mau curhat dong,di_luar_topik
+apa arti kata ephemeral,di_luar_topik
+ceritain tentang planet mars,di_luar_topik
+resep nasi goreng,di_luar_topik
+cuaca besok gimana,di_luar_topik
+siapa presiden indonesia,di_luar_topik
+bantuin tugas matematika,di_luar_topik
+harga bitcoin hari ini,di_luar_topik
+jelasin fotosintesis,di_luar_topik
+cara bikin website,di_luar_topik
+translate ke bahasa inggris,di_luar_topik
+skor bola tadi malam,di_luar_topik
+rekomendasi film bagus,di_luar_topik
+ceritain lelucon,di_luar_topik
+buatin puisi dong,di_luar_topik
+cara belajar python,di_luar_topik
+obat sakit kepala,di_luar_topik
