@@ -11,7 +11,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY package.json ./
 COPY src ./src
 # Folder unggahan gambar produk/avatar; di-mount sebagai volume agar tidak hilang saat container diganti
-RUN mkdir -p uploads/products uploads/avatars && chown -R node:node /app
+RUN mkdir -p uploads/products uploads/avatars uploads/payments && chown -R node:node /app
 USER node
 EXPOSE 5000
 CMD ["node", "src/app.js"]

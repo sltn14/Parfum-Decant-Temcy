@@ -52,7 +52,7 @@ export default function SuccessPage() {
         openSnap(token)
       } else {
         const script = document.createElement('script')
-        script.src = 'https://app.sandbox.midtrans.com/snap/snap.js'
+        script.src = import.meta.env.VITE_MIDTRANS_SNAP_URL || 'https://app.sandbox.midtrans.com/snap/snap.js'
         script.setAttribute('data-client-key', import.meta.env.VITE_MIDTRANS_CLIENT_KEY || '')
         script.onload = () => openSnap(token)
         document.head.appendChild(script)

@@ -57,7 +57,7 @@ export default function OrderDetailPage() {
 
       if (!window.snap) {
         const script = document.createElement('script')
-        script.src = 'https://app.sandbox.midtrans.com/snap/snap.js'
+        script.src = import.meta.env.VITE_MIDTRANS_SNAP_URL || 'https://app.sandbox.midtrans.com/snap/snap.js'
         script.setAttribute('data-client-key', import.meta.env.VITE_MIDTRANS_CLIENT_KEY || '')
         document.head.appendChild(script)
         await new Promise(resolve => { script.onload = resolve })
