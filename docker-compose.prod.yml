@@ -1,0 +1,88 @@
+# Decant Temcy untuk SERVER: db + backend + chatbot + web (Nginx, HTTPS).
+# Berkas lokal laptop (port 8080/8443) TIDAK dipakai di server.
+#
+# Persiapan di server:
+#   1. cp backend/.env.example backend/.env   (isi semua rahasia BARU, chmod 600)
+#   2. Sertifikat Let's Encrypt ada di /etc/letsencrypt (certbot di host)
+#   3. Ganti DOMAIN_KAMU di deploy/nginx.conf
+#
+# Menjalankan:
+#   docker compose -f docker-compose.prod.yml --env-file backend/.env up -d --build
+#
+# Variabel yang dibaca compose dari backend/.env:
+#   DB_NAME, DB_USER, DB_PASSWORD, CHATBOT_API_KEY, VITE_API_URL, VITE_MIDTRANS_CLIENT_KEY
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./deploy/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # Tanpa "ports": database hanya bisa diakses dari jaringan compose
+
+  backend:
+    build: ./backend
+    init: true
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: ./backend/.env
+    environment:
+      # Nilai di bawah menimpa backend/.env agar backend menemukan service di jaringan compose
+      DB_HOST: db
+      DB_PORT: "5432"
+      NODE_ENV: production
+      PORT: "5000"
+      TRUST_PROXY: "1"        # satu proxy (Nginx) di depan: req.ip diambil dari X-Forwarded-For
+      CHATBOT_API_URL: http://chatbot:8000
+    volumes:
+      - uploads:/app/uploads
+    expose:
+      - "5000"
+
+  chatbot:
+    build: ./chatbot-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      API_KEY: ${CHATBOT_API_KEY}
+      DATA_SOURCE: postgres
+      DATABASE_URL: postgresql+psycopg2://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+      DB_TABLE: products
+      RELOAD_MINUTES: "5"
+    expose:
+      - "8000"
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL}
+        VITE_MIDTRANS_CLIENT_KEY: ${VITE_MIDTRANS_CLIENT_KEY}
+        VITE_MIDTRANS_SNAP_URL: ${VITE_MIDTRANS_SNAP_URL:-}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+
+volumes:
+  pgdata:
+  uploads:
