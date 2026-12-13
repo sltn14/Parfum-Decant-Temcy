@@ -2,16 +2,21 @@ import { useState, useRef } from 'react'
 import { Outlet, Link, useLocation } from 'react-router-dom'
 import { useResponsiveTables, RESPONSIVE_TABLE_CSS } from './responsiveTables'
 import { Toaster } from 'react-hot-toast'
-import { LayoutDashboard, Users, Settings, Activity, LogOut, Shield, Menu, X } from 'lucide-react'
+import { LayoutDashboard, Users, Settings, Activity, LogOut, Menu, X } from 'lucide-react'
 import useAuthStore from '../../store/authStore'
 import api from '../../api/axios'
 import ThemeToggle from '../common/ThemeToggle'
+import { ConsoleBrand, ConsoleNav } from './ConsoleNav'
 
-const navLinks = [
-  { to: '/sysadmin', icon: <LayoutDashboard size={16} />, label: 'DASHBOARD', exact: true },
-  { to: '/sysadmin/users', icon: <Users size={16} />, label: 'MANAJEMEN AKUN' },
-  { to: '/sysadmin/config', icon: <Settings size={16} />, label: 'KONFIGURASI' },
-  { to: '/sysadmin/monitoring', icon: <Activity size={16} />, label: 'MONITORING' },
+const navGroups = [
+  { title: 'Ringkasan', items: [
+    { to: '/sysadmin', icon: <LayoutDashboard size={16} />, label: 'Dashboard', exact: true },
+  ] },
+  { title: 'Sistem', items: [
+    { to: '/sysadmin/users', icon: <Users size={16} />, label: 'Manajemen akun' },
+    { to: '/sysadmin/config', icon: <Settings size={16} />, label: 'Konfigurasi' },
+    { to: '/sysadmin/monitoring', icon: <Activity size={16} />, label: 'Monitoring' },
+  ] },
 ]
 
 export default function SysAdminLayout() {
@@ -44,43 +49,8 @@ export default function SysAdminLayout() {
 
   const SidebarContent = () => (
     <>
-      {/* Logo */}
-      <div style={{ padding: '24px 20px', borderBottom: '1px solid var(--border-default)' }}>
-        <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10 }}
-          onClick={() => setSidebarOpen(false)}>
-          <div style={{ width: 32, height: 32, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <img src="/logo.png" alt="DT" style={{ width: 100, height: 100, filter: 'brightness(0) invert(1)', transform: 'scale(2.2)', objectFit: 'contain' }} />
-          </div>
-          <div style={{ fontWeight: 900, fontSize: '0.78rem', letterSpacing: '0.1em', textTransform: 'uppercase', lineHeight: 1.2 }}>
-            <span style={{ color: 'var(--text-primary)' }}>DECANT </span>
-            <span style={{ color: 'var(--accent-red)' }}>TEMCY</span>
-          </div>
-        </Link>
-        <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#8b5cf6' }}>
-          <Shield size={11} /> ADMINISTRATOR SISTEM
-        </div>
-      </div>
-
-      {/* Nav */}
-      <nav style={{ flex: 1, padding: '12px 0', overflowY: 'auto' }}>
-        {navLinks.map(({ to, icon, label, exact }) => {
-          const active = isActive(to, exact)
-          return (
-            <Link key={to} to={to} onClick={() => setSidebarOpen(false)} style={{
-              display: 'flex', alignItems: 'center', gap: 12,
-              padding: '11px 20px',
-              color: active ? '#8b5cf6' : 'var(--text-muted)',
-              background: active ? 'rgba(139,92,246,0.08)' : 'transparent',
-              borderLeft: `3px solid ${active ? '#8b5cf6' : 'transparent'}`,
-              fontWeight: 800, fontSize: '0.68rem',
-              letterSpacing: '0.15em', textTransform: 'uppercase',
-              transition: 'all 0.2s ease', textDecoration: 'none'
-            }}>
-              {icon} {label}
-            </Link>
-          )
-        })}
-      </nav>
+      <ConsoleBrand role="Administrator sistem" onNavigate={() => setSidebarOpen(false)} />
+      <ConsoleNav groups={navGroups} isActive={isActive} onNavigate={() => setSidebarOpen(false)} />
 
       {/* User Info + Logout */}
       <div style={{ padding: '16px 20px', borderTop: '1px solid var(--border-default)' }}>
@@ -154,7 +124,7 @@ export default function SysAdminLayout() {
       />
 
       {/* Desktop Sidebar */}
-      <aside className="sysadmin-sidebar-desktop" style={{
+      <aside className="sysadmin-sidebar-desktop" style={{ '--cn-accent': '#8b5cf6',
         width: 240, flexShrink: 0,
         background: 'var(--bg-card)',
         borderRight: '1px solid var(--border-default)',
@@ -199,7 +169,7 @@ export default function SysAdminLayout() {
       )}
 
       {/* Mobile Drawer */}
-      <aside className="sysadmin-sidebar-mobile-drawer" style={{
+      <aside className="sysadmin-sidebar-mobile-drawer" style={{ '--cn-accent': '#8b5cf6',
         position: 'fixed', top: 0, left: 0, bottom: 0, zIndex: 56,
         width: 240,
         background: 'var(--bg-card)',
@@ -217,7 +187,9 @@ export default function SysAdminLayout() {
         padding: '36px 36px',
         minHeight: '100vh', overflowX: 'hidden'
       }}>
-        <Outlet />
+        <div className="cn-page" key={location.pathname}>
+          <Outlet />
+        </div>
       </main>
     </div>
   )

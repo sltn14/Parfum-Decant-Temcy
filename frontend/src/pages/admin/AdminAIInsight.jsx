@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Sparkles, TrendingUp, Package, Users, ShoppingBag, RefreshCw } from 'lucide-react'
+import { Lightbulb, TrendingUp, Package, Users, ShoppingBag, RefreshCw } from 'lucide-react'
 import api from '../../api/axios'
 import toast from 'react-hot-toast'
 
@@ -157,7 +157,7 @@ export default function AdminAIInsight() {
     }
   }
 
-  // Parse insight text jadi sections. Toleran terhadap format balasan AI:
+  // Parse insight text jadi sections. Toleran terhadap format teks:
   // "**JUDUL**", "1. JUDUL", "## JUDUL", "**1. JUDUL** (keterangan)" dianggap judul yang sama.
   const INSIGHT_HEADINGS = ['RINGKASAN PERFORMA', 'INSIGHT UTAMA', 'REKOMENDASI AKSI', 'PERINGATAN/PERHATIAN']
 
@@ -198,7 +198,7 @@ export default function AdminAIInsight() {
 
   const sectionIcons = {
     'RINGKASAN PERFORMA': <TrendingUp size={16} />,
-    'INSIGHT UTAMA': <Sparkles size={16} />,
+    'INSIGHT UTAMA': <Lightbulb size={16} />,
     'REKOMENDASI AKSI': <Package size={16} />,
     'PERINGATAN/PERHATIAN': <ShoppingBag size={16} />
   }
@@ -269,10 +269,10 @@ export default function AdminAIInsight() {
         <div>
           <div style={{
             fontSize: '0.62rem', fontWeight: 800,
-            letterSpacing: '0.22em', textTransform: 'uppercase',
+            letterSpacing: '0.01em', textTransform: 'none',
             color: 'var(--accent-red)', marginBottom: 8
-          }}>Analitik Cerdas</div>
-          <h1 className="ai-h1">INSIGHT PENJUALAN</h1>
+          }}>Analitik penjualan</div>
+          <h1 className="ai-h1">Insight penjualan</h1>
           {lastGenerated && (
             <div style={{
               fontSize: '0.72rem', color: 'var(--text-muted)',
@@ -292,7 +292,7 @@ export default function AdminAIInsight() {
           }}>
           {generating
             ? <><RefreshCw size={14} style={{ animation: 'rotate-slow 1s linear infinite' }} /> GENERATING...</>
-            : <><Sparkles size={14} /> GENERATE INSIGHT</>
+            : <><Lightbulb size={14} /> GENERATE INSIGHT</>
           }
         </button>
       </div>
@@ -300,10 +300,10 @@ export default function AdminAIInsight() {
       {/* Stats summary cards */}
       <div className="ai-stats-grid">
         {[
-          { label: 'TOTAL REVENUE', value: formatRupiah(stats?.dashboard?.stats?.totalRevenue || 0), color: '#22c55e', icon: <TrendingUp size={18} /> },
-          { label: 'TOTAL PESANAN', value: `${stats?.dashboard?.stats?.totalOrders || 0} order`, color: '#3b82f6', icon: <ShoppingBag size={18} /> },
-          { label: 'TOTAL USER', value: `${stats?.dashboard?.stats?.totalUsers || 0} user`, color: '#8b5cf6', icon: <Users size={18} /> },
-          { label: 'TOTAL PRODUK', value: `${stats?.dashboard?.stats?.totalProducts || 0} produk`, color: '#f59e0b', icon: <Package size={18} /> }
+          { label: 'Total revenue', value: formatRupiah(stats?.dashboard?.stats?.totalRevenue || 0), color: '#22c55e', icon: <TrendingUp size={18} /> },
+          { label: 'Total pesanan', value: `${stats?.dashboard?.stats?.totalOrders || 0} order`, color: '#3b82f6', icon: <ShoppingBag size={18} /> },
+          { label: 'Total user', value: `${stats?.dashboard?.stats?.totalUsers || 0} user`, color: '#8b5cf6', icon: <Users size={18} /> },
+          { label: 'Total produk', value: `${stats?.dashboard?.stats?.totalProducts || 0} produk`, color: '#f59e0b', icon: <Package size={18} /> }
         ].map(({ label, value, color, icon }) => (
           <div key={label} style={{
             background: 'var(--bg-card)',
@@ -319,7 +319,7 @@ export default function AdminAIInsight() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
               <div style={{
                 fontSize: '0.58rem', fontWeight: 800,
-                letterSpacing: '0.15em', color: 'var(--text-muted)', textTransform: 'uppercase'
+                letterSpacing: '0.01em', color: 'var(--text-muted)', textTransform: 'none'
               }}>{label}</div>
               <div style={{
                 width: 32, height: 32, borderRadius: 'var(--radius-sm)',
@@ -336,7 +336,7 @@ export default function AdminAIInsight() {
         ))}
       </div>
 
-      {/* AI Insight Result */}
+      {/* Hasil insight */}
       {!insight ? (
         <div style={{
           background: 'var(--bg-card)',
@@ -351,12 +351,12 @@ export default function AdminAIInsight() {
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             margin: '0 auto 20px'
           }}>
-            <Sparkles size={28} style={{ color: 'var(--accent-red)' }} />
+            <Lightbulb size={28} style={{ color: 'var(--accent-red)' }} />
           </div>
           <h3 style={{
             fontWeight: 900, fontSize: '1rem',
-            textTransform: 'uppercase', letterSpacing: '-0.01em', marginBottom: 10
-          }}>BELUM ADA INSIGHT</h3>
+            textTransform: 'none', letterSpacing: '-0.01em', marginBottom: 10
+          }}>Belum ada insight</h3>
           <p style={{
             color: 'var(--text-muted)', fontSize: '0.85rem',
             lineHeight: 1.8, marginBottom: 28, fontWeight: 400, maxWidth: 400, margin: '0 auto 28px'
@@ -369,18 +369,18 @@ export default function AdminAIInsight() {
               padding: '12px 28px',
               background: 'var(--accent-red)', color: 'white',
               fontWeight: 800, fontSize: '0.75rem',
-              letterSpacing: '0.12em', textTransform: 'uppercase',
+              letterSpacing: '0.01em', textTransform: 'none',
               borderRadius: 'var(--radius-sm)', border: 'none', cursor: 'pointer',
               boxShadow: '0 4px 14px rgba(240,46,41,0.3)'
             }}>
-            <Sparkles size={15} /> GENERATE INSIGHT SEKARANG
+            <Lightbulb size={15} /> GENERATE INSIGHT SEKARANG
           </button>
         </div>
       ) : (
         <div className="ai-insight-grid">
           {sections.map((section, i) => {
             const color = sectionColors[section.title] || 'var(--accent-red)'
-            const icon = sectionIcons[section.title] || <Sparkles size={16} />
+            const icon = sectionIcons[section.title] || <Lightbulb size={16} />
             return (
               <div key={i} style={{
                 background: 'var(--bg-card)',
@@ -401,7 +401,7 @@ export default function AdminAIInsight() {
                   }}>{icon}</div>
                   <div style={{
                     fontSize: '0.68rem', fontWeight: 800,
-                    letterSpacing: '0.15em', textTransform: 'uppercase', color
+                    letterSpacing: '0.01em', textTransform: 'none', color
                   }}>{section.title}</div>
                 </div>
 

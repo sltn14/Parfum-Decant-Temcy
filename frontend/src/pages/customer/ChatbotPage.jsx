@@ -201,7 +201,7 @@ export default function ChatbotPage() {
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           flexShrink: 0
         }}>
-          <span aria-hidden="true" style={{ fontFamily: "'Bodoni Moda','Didot',serif", fontSize: '1.2rem', lineHeight: 1, color: 'white' }}>M</span>
+          <span aria-hidden="true" style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: '1.2rem', lineHeight: 1, color: 'white' }}>M</span>
         </div>
 
         {/* Info */}
@@ -282,7 +282,7 @@ export default function ChatbotPage() {
               }}>
                 {msg.role === 'user'
                   ? <User size={14} style={{ color: 'white' }} />
-                  : <span aria-hidden="true" style={{ fontFamily: "'Bodoni Moda','Didot',serif", fontSize: '0.95rem', lineHeight: 1, color: 'var(--accent-red)' }}>M</span>
+                  : <span aria-hidden="true" style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: '0.95rem', lineHeight: 1, color: 'var(--accent-red)' }}>M</span>
                 }
               </div>
 
@@ -340,7 +340,7 @@ export default function ChatbotPage() {
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 flexShrink: 0
               }}>
-                <span aria-hidden="true" style={{ fontFamily: "'Bodoni Moda','Didot',serif", fontSize: '0.95rem', lineHeight: 1, color: 'var(--accent-red)' }}>M</span>
+                <span aria-hidden="true" style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: '0.95rem', lineHeight: 1, color: 'var(--accent-red)' }}>M</span>
               </div>
               <div style={{
                 padding: '14px 18px',

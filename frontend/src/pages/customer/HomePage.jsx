@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import LoopVideo from '../../components/common/LoopVideo'
 import { ArrowRight, ChevronRight, ChevronLeft, Heart, Droplets } from 'lucide-react'
 import api from '../../api/axios'
 import toast from 'react-hot-toast'
@@ -286,7 +287,7 @@ const HOME_CSS = `
   .hc-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 600;
     color: var(--hm-fg); padding: 6px 13px; border: 1px solid rgba(var(--g), 0.55); border-radius: 999px; margin-bottom: 22px; }
   .hc-tag i { width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--g)); }
-  .hc-title { font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500;
+  .hc-title { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em;
     font-size: clamp(2rem, 3.9vw, 3.4rem); line-height: 1.06; letter-spacing: -0.025em; margin: 0 0 14px; color: var(--hm-fg); }
   .hc-meta { font-size: 0.95rem; line-height: 1.65; color: var(--hm-fg2); margin: 0; max-width: 44ch; }
   .hc-price { font-size: 1rem; font-weight: 600; margin: 18px 0 28px; }
@@ -307,7 +308,7 @@ const HOME_CSS = `
     filter: drop-shadow(0 28px 36px var(--hm-shadow)); }
   .hc-promo { box-sizing: border-box; position: relative; z-index: 1; width: min(420px, 100%); padding: 36px 32px; border-radius: 20px;
     border: 1px dashed rgba(var(--g), 0.7); background: rgba(var(--g), 0.08); text-align: center; }
-  .hc-promo-big { font-family: 'Bodoni Moda', 'Didot', serif; font-size: clamp(3rem, 6vw, 4.6rem); line-height: 1; margin-bottom: 14px; }
+  .hc-promo-big { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(3rem, 6vw, 4.6rem); line-height: 1; margin-bottom: 14px; }
   .hc-promo-code { display: inline-block; padding: 8px 16px; border-radius: 8px; background: var(--hm-nav-bg);
     font-weight: 700; letter-spacing: 0.12em; font-size: 1rem; color: var(--accent-red); }
   .hc-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 44px; height: 44px;
@@ -333,7 +334,7 @@ const HOME_CSS = `
     padding: 22px 18px 8px; perspective: 900px; }
   .pc-img { width: 100%; height: 100%; max-height: 100%; object-fit: contain; pointer-events: none;
     transition: transform .3s ease-out; filter: drop-shadow(0 14px 18px var(--hm-shadow)); }
-  .pc-rank { position: absolute; top: 12px; left: 18px; font-family: 'Bodoni Moda', 'Didot', serif;
+  .pc-rank { position: absolute; top: 12px; left: 18px; font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em;
     font-size: 1.5rem; line-height: 1; color: var(--accent-red); }
   .pc-info { padding: 4px 18px 16px; }
   .pc-name { font-weight: 700; font-size: 0.95rem; line-height: 1.3; margin-bottom: 2px; }
@@ -343,7 +344,7 @@ const HOME_CSS = `
   /* judul bagian: dipakai Untukmu, Paling dicari, Katalog */
   .pd { max-width: 1360px; margin: 0 auto; padding: 24px 32px 64px; }
   .pd-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
-  .pd-title { font-family: 'Bodoni Moda', 'Didot', serif; font-weight: 500; font-size: clamp(1.7rem, 3vw, 2.4rem);
+  .pd-title { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.7rem, 3vw, 2.4rem);
     letter-spacing: -0.02em; margin: 0 0 6px; color: var(--text-primary); }
   .pd-sub { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
   .pd-all { font-size: 0.88rem; font-weight: 600; color: var(--accent-red); text-decoration: none; white-space: nowrap; }
@@ -361,7 +362,7 @@ const HOME_CSS = `
   .sf-img { position: relative; z-index: 1; width: 82%; height: 78%; object-fit: contain; pointer-events: none;
     transition: transform .3s ease-out; filter: drop-shadow(0 10px 14px var(--hm-shadow)); }
   .sf-ph { position: relative; z-index: 1; color: var(--text-muted); opacity: .5; }
-  .sf-rank { position: absolute; z-index: 2; top: 10px; left: 14px; font-family: 'Bodoni Moda', 'Didot', serif;
+  .sf-rank { position: absolute; z-index: 2; top: 10px; left: 14px; font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em;
     font-size: 1.15rem; line-height: 1; color: var(--text-muted); }
   .sf-art.top .sf-rank { color: var(--accent-red); }
   .sf-name { margin-top: 12px; font-size: 0.92rem; font-weight: 700; line-height: 1.3; }
@@ -370,17 +371,20 @@ const HOME_CSS = `
 
   /* indeks aroma: teks saja, garis tipis */
   .ai { max-width: 1360px; margin: 0 auto; padding: 8px 32px 72px; }
-  .ai-title { font-family: 'Bodoni Moda', 'Didot', serif; font-weight: 500; font-size: clamp(1.5rem, 2.6vw, 2rem);
+  .ai-title { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.5rem, 2.6vw, 2rem);
     letter-spacing: -0.02em; margin: 0 0 8px; color: var(--text-primary); }
   .ai-sub { margin: 0 0 22px; font-size: 0.92rem; color: var(--text-muted); }
-  .ai-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 36px; }
-  .ai-item { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 16px 0 18px; border-top: 1px solid var(--border-default); color: var(--text-primary); text-decoration: none; }
-  .ai-item::before { content: ''; position: absolute; top: -1px; left: 0; width: 28px; height: 2px; background: var(--dot);
-    transition: width .35s ease; }
-  .ai-item:hover::before, .ai-item:focus-visible::before { width: 100%; }
-  .ai-name { display: block; font-family: 'Bodoni Moda', 'Didot', serif; font-size: 1.2rem; letter-spacing: -0.01em; }
-  .ai-desc { display: block; margin-top: 3px; font-size: 0.78rem; color: var(--text-muted); }
+  .ai-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .ai-item { position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+    min-height: 118px; padding: 20px; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--border-default);
+    color: var(--text-primary); text-decoration: none;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .ai-item::before { content: ''; position: absolute; top: -46px; right: -46px; width: 130px; height: 130px; border-radius: 50%;
+    background: var(--dot); opacity: .16; transition: opacity .3s ease, transform .35s ease; }
+  .ai-item:hover, .ai-item:focus-visible { transform: translateY(-3px); border-color: var(--dot); box-shadow: var(--shadow-lg); outline: none; }
+  .ai-item:hover::before, .ai-item:focus-visible::before { opacity: .28; transform: scale(1.15); }
+  .ai-name { display: block; position: relative; font-weight: 800; letter-spacing: -0.01em; font-size: 1.1rem; }
+  .ai-desc { display: block; position: relative; margin-top: 4px; font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
   .ai-arrow { flex-shrink: 0; color: var(--text-muted); opacity: 0; transform: translateX(-6px);
     transition: opacity .25s ease, transform .25s ease; }
   .ai-item:hover .ai-arrow, .ai-item:focus-visible .ai-arrow { opacity: 1; transform: none; }
@@ -388,7 +392,7 @@ const HOME_CSS = `
   .cb { max-width: 1360px; margin: 0 auto; padding: 0 32px 88px; }
   .cb-in { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
     padding: 44px 48px; border-radius: 24px; background: var(--bg-card); border: 1px solid var(--border-default); }
-  .cb-title { font-family: 'Bodoni Moda', 'Didot', serif; font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.3rem);
+  .cb-title { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.6rem, 3vw, 2.3rem);
     letter-spacing: -0.02em; margin: 0 0 10px; color: var(--text-primary); }
   .cb-desc { margin: 0; max-width: 46ch; font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); }
   .cb-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: var(--radius-sm);
@@ -425,7 +429,8 @@ const HOME_CSS = `
     .sf-item { flex: 0 0 42%; scroll-snap-align: start; }
     .pc { min-height: 230px; }
     .ai { padding: 8px 16px 44px; }
-    .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+    .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .ai-item { min-height: 104px; padding: 16px; }
     .ai-name { font-size: 1.05rem; }
     .ai-arrow { display: none; }
     .cb { padding: 0 16px 56px; }
@@ -768,7 +773,7 @@ export default function HomePage() {
           .home-new-section { padding: 36px 16px !important; }
           .home-cats-section { padding: 36px 16px !important; }
           .home-cats-section-title { font-size: 1.2rem !important; }
-          /* AI Banner */
+          /* Banner konsultasi Mincy */
           .home-ai-section { padding: 0 16px 36px !important; }
           .home-ai-inner { padding: 24px 18px !important; flex-direction: column !important; gap: 20px !important; }
           .home-ai-title { font-size: 1.2rem !important; }
@@ -824,6 +829,16 @@ export default function HomePage() {
           ))}
         </div>
       </div>
+
+      {/* ===== VIDEO PARFUM ===== */}
+      <section className="film-band" aria-label="Tentang decant">
+        <LoopVideo />
+        <div className="film-copy">
+          <h2 className="film-title">Coba Aroma Baru Tanpa Membeli Botol Penuh</h2>
+          <p className="film-text">Parfum Incaranmu Dalam Ukuran Decant. Kenali Karakternya di Kulitmu Sebelum Memutuskan Beli Botol Penuh.</p>
+          <Link to="/catalog" className="film-btn">Lihat katalog <ArrowRight size={16} /></Link>
+        </div>
+      </section>
 
       {/* ===== UNTUKMU (REKOMENDASI PERSONAL) ===== */}
       {forYou && (
@@ -928,7 +943,7 @@ export default function HomePage() {
         <div className="ai-grid">
           {AROMA_FAMILIES.map(({ label, desc, dot }) => (
             <Link key={label} to={`/catalog?main_accords=${label}`} className="ai-item" style={{ '--dot': dot }}>
-              <span>
+              <span style={{ position: 'relative' }}>
                 <span className="ai-name">{label}</span>
                 <span className="ai-desc">{desc}</span>
               </span>

@@ -8,12 +8,12 @@ const formatRupiah = (num) =>
   new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num)
 
 const STATUS_CONFIG = {
-  pending: { label: 'MENUNGGU BAYAR', color: '#f59e0b' },
-  paid: { label: 'DIBAYAR', color: '#3b82f6' },
-  processing: { label: 'DIPROSES', color: '#8b5cf6' },
-  shipped: { label: 'DIKIRIM', color: '#06b6d4' },
-  delivered: { label: 'SELESAI', color: '#22c55e' },
-  cancelled: { label: 'DIBATALKAN', color: '#ef4444' }
+  pending: { label: 'Menunggu bayar', color: '#f59e0b' },
+  paid: { label: 'Dibayar', color: '#3b82f6' },
+  processing: { label: 'Diproses', color: '#8b5cf6' },
+  shipped: { label: 'Dikirim', color: '#06b6d4' },
+  delivered: { label: 'Selesai', color: '#22c55e' },
+  cancelled: { label: 'Dibatalkan', color: '#ef4444' }
 }
 
 // Counter animasi — tidak pakai IntersectionObserver
@@ -84,7 +84,7 @@ export default function AdminDashboard() {
 
   const statCards = [
     {
-      label: 'TOTAL PRODUK',
+      label: 'Total produk',
       value: stats?.stats?.totalProducts || 0,
       icon: <Package size={20} />,
       color: '#8b5cf6',
@@ -92,7 +92,7 @@ export default function AdminDashboard() {
       onClick: () => navigate('/admin/products')
     },
     {
-      label: 'TOTAL PESANAN',
+      label: 'Total pesanan',
       value: stats?.stats?.totalOrders || 0,
       icon: <ShoppingBag size={20} />,
       color: '#f59e0b',
@@ -100,7 +100,7 @@ export default function AdminDashboard() {
       onClick: () => navigate('/admin/orders')
     },
     {
-      label: 'TOTAL REVENUE',
+      label: 'Total revenue',
       value: stats?.stats?.totalRevenue || 0,
       icon: <TrendingUp size={20} />,
       color: '#22c55e',
@@ -154,7 +154,7 @@ export default function AdminDashboard() {
       {/* Header */}
       <div className="dash-header">
         <div className="dash-label-tag">Overview</div>
-        <h1 className="dash-h1">DASHBOARD</h1>
+        <h1 className="dash-h1">Dashboard</h1>
       </div>
 
       {/* Stat Cards */}
@@ -196,8 +196,8 @@ export default function AdminDashboard() {
             }}>
               <div style={{
                 fontSize: '0.58rem', fontWeight: 800,
-                letterSpacing: '0.15em', color: 'var(--text-muted)',
-                textTransform: 'uppercase'
+                letterSpacing: '0.01em', color: 'var(--text-muted)',
+                textTransform: 'none'
               }}>{label}</div>
               <div style={{
                 width: 36, height: 36, borderRadius: 'var(--radius-sm)',
@@ -237,14 +237,14 @@ export default function AdminDashboard() {
           }}>
             <div style={{
               fontSize: '0.65rem', fontWeight: 800,
-              letterSpacing: '0.18em', textTransform: 'uppercase',
+              letterSpacing: '0.01em', textTransform: 'none',
               color: 'var(--text-primary)'
-            }}>PESANAN TERBARU</div>
+            }}>Pesanan terbaru</div>
             <button onClick={() => navigate('/admin/orders')}
               style={{
                 display: 'flex', alignItems: 'center', gap: 4,
                 fontSize: '0.62rem', fontWeight: 800,
-                letterSpacing: '0.1em', textTransform: 'uppercase',
+                letterSpacing: '0.01em', textTransform: 'none',
                 color: 'var(--accent-red)', cursor: 'pointer',
                 background: 'none', border: 'none'
               }}>
@@ -290,7 +290,7 @@ export default function AdminDashboard() {
                         {formatRupiah(order.total_price)}
                       </div>
                       <span style={{
-                        fontSize: '0.58rem', fontWeight: 800, letterSpacing: '0.1em',
+                        fontSize: '0.58rem', fontWeight: 800, letterSpacing: '0.01em',
                         color: status.color, background: status.color + '15',
                         padding: '2px 8px', borderRadius: 'var(--radius-xs)'
                       }}>{status.label}</span>
@@ -310,9 +310,9 @@ export default function AdminDashboard() {
         }}>
           <div style={{
             fontSize: '0.65rem', fontWeight: 800,
-            letterSpacing: '0.18em', textTransform: 'uppercase',
+            letterSpacing: '0.01em', textTransform: 'none',
             color: 'var(--text-primary)', marginBottom: 20
-          }}>STATUS PESANAN</div>
+          }}>Status pesanan</div>
 
           {!stats?.ordersByStatus?.length ? (
             <div style={{

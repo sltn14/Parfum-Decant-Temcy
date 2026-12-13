@@ -95,7 +95,7 @@ export default function AdminCouriers() {
   }
   const labelStyle = {
     display: 'block', fontSize: '0.6rem', fontWeight: 800,
-    letterSpacing: '0.15em', textTransform: 'uppercase',
+    letterSpacing: '0.01em', textTransform: 'none',
     color: 'var(--text-muted)', marginBottom: 6
   }
 
@@ -129,7 +129,7 @@ export default function AdminCouriers() {
 
       <div style={{ marginBottom: 24 }}>
         <div className="kr-label-tag">Kelola</div>
-        <h1 className="kr-h1">KURIR PENGIRIMAN</h1>
+        <h1 className="kr-h1">Kurir pengiriman</h1>
         <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 6, fontWeight: 500 }}>
           Kurir yang aktif akan muncul sebagai pilihan saat checkout
         </div>
@@ -148,7 +148,7 @@ export default function AdminCouriers() {
               onChange={e => setForm(f => ({ ...f, name: e.target.value }))} required maxLength={60} />
           </div>
           <button type="submit" className="kr-add-btn" disabled={saving}>
-            <Plus size={14} /> {saving ? 'MENYIMPAN...' : 'TAMBAH'}
+            <Plus size={14} /> {saving ? 'Menyimpan...' : 'Tambah'}
           </button>
         </div>
         <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 10, lineHeight: 1.5 }}>
@@ -176,13 +176,13 @@ export default function AdminCouriers() {
                 background: c.is_active ? 'rgba(34,197,94,0.12)' : 'rgba(148,163,184,0.15)',
                 color: c.is_active ? '#22c55e' : 'var(--text-muted)'
               }}>
-                {c.is_active ? 'AKTIF' : 'NONAKTIF'}
+                {c.is_active ? 'AKTIF' : 'Nonaktif'}
               </span>
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
               <button type="button" className="kr-btn" onClick={() => handleToggle(c)}
                 style={{ background: 'var(--bg-elevated)', border: '1px solid var(--border-default)', color: 'var(--text-secondary)' }}>
-                <Power size={12} /> {c.is_active ? 'NONAKTIFKAN' : 'AKTIFKAN'}
+                <Power size={12} /> {c.is_active ? 'Nonaktifkan' : 'Aktifkan'}
               </button>
               <button type="button" className="kr-btn" onClick={() => openEdit(c)}
                 style={{ background: 'var(--bg-elevated)', border: '1px solid var(--border-default)', color: 'var(--text-secondary)' }}>
@@ -200,7 +200,7 @@ export default function AdminCouriers() {
       {editTarget && (
         <div className="kr-overlay" onClick={() => setEditTarget(null)}>
           <form className="kr-modal" onClick={e => e.stopPropagation()} onSubmit={handleEditSave}>
-            <div style={{ fontWeight: 900, fontSize: '1rem', marginBottom: 16 }}>EDIT KURIR</div>
+            <div style={{ fontWeight: 900, fontSize: '1rem', marginBottom: 16 }}>Edit kurir</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div>
                 <label style={labelStyle}>Kode kurir</label>
@@ -235,7 +235,7 @@ export default function AdminCouriers() {
               </button>
               <button type="submit" className="kr-btn" disabled={editSaving}
                 style={{ background: 'var(--accent-red)', border: '1px solid var(--accent-red)', color: 'white', opacity: editSaving ? 0.6 : 1 }}>
-                {editSaving ? 'MENYIMPAN...' : 'SIMPAN'}
+                {editSaving ? 'Menyimpan...' : 'Simpan'}
               </button>
             </div>
           </form>

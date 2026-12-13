@@ -1,18 +1,20 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Eye, EyeOff, ArrowRight, ArrowLeft, Check, Droplets, SlidersHorizontal } from 'lucide-react'
+import { Eye, EyeOff, ArrowRight, ArrowLeft, Check } from 'lucide-react'
 import api from '../../api/axios'
 import toast from 'react-hot-toast'
+import BrandMark from '../../components/common/BrandMark'
+import LoopVideo from '../../components/common/LoopVideo'
 
 const AROMA_OPTIONS = [
-  { value: 'Floral', label: 'FLORAL', desc: 'Bunga, mawar, melati' },
-  { value: 'Woody', label: 'WOODY', desc: 'Kayu, cedar, oud' },
-  { value: 'Citrus', label: 'CITRUS', desc: 'Jeruk, lemon, bergamot' },
-  { value: 'Spicy', label: 'SPICY', desc: 'Rempah, lada, kayu manis' },
-  { value: 'Aquatic', label: 'AQUATIC', desc: 'Laut, air, segar' },
-  { value: 'Fresh', label: 'FRESH', desc: 'Mint, teh, hijau' },
-  { value: 'Vanilla', label: 'VANILLA', desc: 'Manis, gourmand' },
-  { value: 'Musky', label: 'MUSKY', desc: 'Musk, amber, powdery' },
+  { value: 'Floral', label: 'Floral', desc: 'Bunga, mawar, melati' },
+  { value: 'Woody', label: 'Woody', desc: 'Kayu, cedar, oud' },
+  { value: 'Citrus', label: 'Citrus', desc: 'Jeruk, lemon, bergamot' },
+  { value: 'Spicy', label: 'Spicy', desc: 'Rempah, lada, kayu manis' },
+  { value: 'Aquatic', label: 'Aquatic', desc: 'Laut, air, segar' },
+  { value: 'Fresh', label: 'Fresh', desc: 'Mint, teh, hijau' },
+  { value: 'Vanilla', label: 'Vanilla', desc: 'Manis, gourmand' },
+  { value: 'Musky', label: 'Musky', desc: 'Musk, amber, powdery' },
 ]
 
 export default function RegisterPage() {
@@ -52,7 +54,7 @@ export default function RegisterPage() {
 
   const labelStyle = {
     display: 'block', fontSize: '0.65rem', fontWeight: 800,
-    letterSpacing: '0.18em', textTransform: 'uppercase',
+    letterSpacing: '0.01em', textTransform: 'none',
     color: 'var(--text-muted)', marginBottom: 8
   }
 
@@ -63,13 +65,12 @@ export default function RegisterPage() {
     }}>
       <style>{`
         @media (max-width: 768px) {
-          .register-right-panel { display: none !important; }
           .register-left-panel { padding: 32px 20px !important; }
           .register-h1 { font-size: 1.5rem !important; }
         }
       `}</style>
       {/* Left — Form */}
-      <div className="register-left-panel" style={{
+      <div className="register-left-panel auth-left" style={{
         flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: '48px 32px', position: 'relative', overflowY: 'auto'
       }}>
@@ -78,31 +79,20 @@ export default function RegisterPage() {
           background: 'radial-gradient(ellipse at 30% 50%, rgba(240,46,41,0.06) 0%, transparent 60%)'
         }} />
 
-        <div style={{ width: '100%', maxWidth: 420, position: 'relative', zIndex: 1 }}>
+        <div className="auth-stagger" style={{ width: '100%', maxWidth: 420, position: 'relative', zIndex: 1 }}>
 
           {/* Logo */}
-          <Link to="/" style={{
-            display: 'inline-flex', alignItems: 'center', gap: 8,
-            marginBottom: 40, textDecoration: 'none'
-          }}>
-            <div style={{ width: 32, height: 32, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <img src="/logo.png" alt="DT"
-                style={{ width: 100, height: 100, filter: 'brightness(0) invert(1)', transform: 'scale(2.2)', objectFit: 'contain' }}
-              />
-            </div>
-            <span style={{ fontWeight: 900, fontSize: '0.82rem', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              <span style={{ color: 'var(--text-primary)' }}>DECANT </span>
-              <span style={{ color: 'var(--accent-red)' }}>TEMCY</span>
-            </span>
+          <Link to="/" style={{ display: 'inline-flex', marginBottom: 44, textDecoration: 'none' }}>
+            <BrandMark size={44} />
           </Link>
 
           {/* Heading */}
           <div style={{ marginBottom: 32 }}>
             <h1 className="register-h1" style={{
-              fontSize: '2rem', fontWeight: 900,
-              letterSpacing: '-0.03em', textTransform: 'uppercase', marginBottom: 8
+              fontSize: '2rem', fontWeight: 800, fontFamily: 'var(--font-sans)',
+              letterSpacing: '-0.02em', textTransform: 'none', marginBottom: 8
             }}>
-              {step === 1 ? 'DAFTAR' : 'PREFERENSI'}
+              {step === 1 ? 'Daftar' : 'Preferensi'}
             </h1>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 400 }}>
               {step === 1 ? (
@@ -192,7 +182,7 @@ export default function RegisterPage() {
                   width: '100%', padding: '15px',
                   background: 'var(--accent-red)', color: 'white',
                   fontWeight: 800, fontSize: '0.78rem',
-                  letterSpacing: '0.15em', textTransform: 'uppercase',
+                  letterSpacing: '0.01em', textTransform: 'none',
                   borderRadius: 'var(--radius-sm)', border: 'none', cursor: 'pointer',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
                   boxShadow: '0 4px 20px rgba(240,46,41,0.35)',
@@ -206,7 +196,7 @@ export default function RegisterPage() {
                   e.currentTarget.style.transform = 'translateY(0)'
                   e.currentTarget.style.boxShadow = '0 4px 20px rgba(240,46,41,0.35)'
                 }}>
-                LANJUT <ArrowRight size={15} />
+                Lanjut <ArrowRight size={15} />
               </button>
             </div>
           )}
@@ -228,7 +218,7 @@ export default function RegisterPage() {
                         borderRadius: 'var(--radius-sm)',
                         color: form.pref_gender === g ? 'white' : 'var(--text-secondary)',
                         fontWeight: 800, cursor: 'pointer',
-                        fontSize: '0.68rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                        fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none',
                         transition: 'all 0.2s ease'
                       }}>
                       {g}
@@ -256,7 +246,7 @@ export default function RegisterPage() {
                       <div>
                         <div style={{
                           fontSize: '0.65rem', fontWeight: 800,
-                          letterSpacing: '0.1em', textTransform: 'uppercase',
+                          letterSpacing: '0.01em', textTransform: 'none',
                           color: form.pref_aroma === value ? 'var(--accent-red)' : 'var(--text-secondary)',
                           marginBottom: 2
                         }}>{label}</div>
@@ -290,7 +280,7 @@ export default function RegisterPage() {
                         borderRadius: 'var(--radius-sm)',
                         color: form.pref_longevity === value ? 'white' : 'var(--text-secondary)',
                         fontWeight: 800, cursor: 'pointer',
-                        fontSize: '0.65rem', letterSpacing: '0.1em',
+                        fontSize: '0.65rem', letterSpacing: '0.01em',
                         transition: 'all 0.2s ease'
                       }}>
                       {label}
@@ -307,25 +297,25 @@ export default function RegisterPage() {
                     border: '1px solid var(--border-default)',
                     borderRadius: 'var(--radius-sm)',
                     color: 'var(--text-secondary)', fontWeight: 800,
-                    fontSize: '0.72rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+                    fontSize: '0.72rem', letterSpacing: '0.01em', textTransform: 'none',
                     cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                     transition: 'all 0.2s ease'
                   }}>
-                  <ArrowLeft size={14} /> KEMBALI
+                  <ArrowLeft size={14} /> Kembali
                 </button>
                 <button onClick={handleSubmit} disabled={loading}
                   style={{
                     flex: 2, padding: '15px',
                     background: loading ? 'var(--border-hover)' : 'var(--accent-red)',
                     color: 'white', fontWeight: 800, fontSize: '0.78rem',
-                    letterSpacing: '0.15em', textTransform: 'uppercase',
+                    letterSpacing: '0.01em', textTransform: 'none',
                     borderRadius: 'var(--radius-sm)', border: 'none',
                     cursor: loading ? 'not-allowed' : 'pointer',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
                     boxShadow: loading ? 'none' : '0 4px 20px rgba(240,46,41,0.35)',
                     transition: 'all 0.3s ease'
                   }}>
-                  {loading ? 'MEMPROSES...' : <>DAFTAR SEKARANG <ArrowRight size={14} /></>}
+                  {loading ? 'Memproses...' : <>Daftar sekarang <ArrowRight size={14} /></>}
                 </button>
               </div>
 
@@ -340,45 +330,8 @@ export default function RegisterPage() {
         </div>
       </div>
 
-      {/* Right Panel */}
-      <div className="register-right-panel" style={{
-        width: 480, background: 'var(--bg-card)',
-        borderLeft: '1px solid var(--border-default)',
-        display: 'flex', flexDirection: 'column',
-        alignItems: 'center', justifyContent: 'center',
-        padding: 48, position: 'relative', overflow: 'hidden'
-      }}>
-        <div style={{
-          position: 'absolute', top: -100, right: -100,
-          width: 400, height: 400, borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(240,46,41,0.08) 0%, transparent 70%)',
-          animation: 'float 6s ease-in-out infinite'
-        }} />
-
-        <div style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
-          <div style={{ fontSize: '3.5rem', marginBottom: 24, animation: 'float 4s ease-in-out infinite' }}>
-            {step === 1 ? <Droplets size={56} strokeWidth={1.5} style={{ color: 'var(--accent-red)' }} /> : <SlidersHorizontal size={56} strokeWidth={1.5} style={{ color: 'var(--accent-red)' }} />}
-          </div>
-          <h2 style={{
-            fontSize: '1.5rem', fontWeight: 900,
-            letterSpacing: '-0.02em', textTransform: 'uppercase', marginBottom: 16
-          }}>
-            {step === 1 ? (
-              <>BERGABUNG<br /><span style={{ color: 'var(--accent-red)' }}>BERSAMA KAMI</span></>
-            ) : (
-              <>REKOMENDASI<br /><span style={{ color: 'var(--accent-red)' }}>PERSONAL</span></>
-            )}
-          </h2>
-          <p style={{
-            color: 'var(--text-muted)', fontSize: '0.85rem',
-            lineHeight: 1.9, maxWidth: 280, margin: '0 auto',
-            fontWeight: 400
-          }}>
-            {step === 1
-              ? 'Daftar sekarang dan temukan parfum yang tepat untukmu dengan bantuan AI.'
-              : 'Data preferensimu akan digunakan untuk memberikan rekomendasi parfum yang personal dan relevan.'}
-          </p>
-        </div>
+      <div className="auth-film" aria-hidden="false">
+        <LoopVideo />
       </div>
     </div>
   )

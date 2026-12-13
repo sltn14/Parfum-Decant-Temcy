@@ -74,7 +74,7 @@ export default function AdminStores() {
 
   const labelStyle = {
     display: 'block', fontSize: '0.6rem', fontWeight: 800,
-    letterSpacing: '0.15em', textTransform: 'uppercase',
+    letterSpacing: '0.01em', textTransform: 'none',
     color: 'var(--text-muted)', marginBottom: 6
   }
 
@@ -132,7 +132,7 @@ export default function AdminStores() {
       <div className="st-header">
         <div>
           <div className="st-label-tag">Kelola</div>
-          <h1 className="st-h1">CABANG TOKO</h1>
+          <h1 className="st-h1">Cabang toko</h1>
           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 6, fontWeight: 500 }}>
             Lokasi yang bisa dipilih customer saat memilih metode pickup
           </div>
@@ -162,7 +162,7 @@ export default function AdminStores() {
                 <span className="st-badge" style={{
                   background: store.is_active ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)',
                   color: store.is_active ? '#22c55e' : '#ef4444'
-                }}>{store.is_active ? 'AKTIF' : 'NONAKTIF'}</span>
+                }}>{store.is_active ? 'AKTIF' : 'Nonaktif'}</span>
               </div>
 
               <div className="st-row">
@@ -191,7 +191,7 @@ export default function AdminStores() {
                   background: store.is_active ? 'rgba(239,68,68,0.1)' : 'rgba(34,197,94,0.1)',
                   border: `1px solid ${store.is_active ? 'rgba(239,68,68,0.2)' : 'rgba(34,197,94,0.2)'}`,
                   color: store.is_active ? '#ef4444' : '#22c55e'
-                }}><Power size={12} /> {store.is_active ? 'NONAKTIFKAN' : 'AKTIFKAN'}</button>
+                }}><Power size={12} /> {store.is_active ? 'Nonaktifkan' : 'Aktifkan'}</button>
               </div>
             </div>
           ))}
@@ -202,8 +202,8 @@ export default function AdminStores() {
         <div className="st-modal-overlay">
           <div className="st-modal">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-              <h2 style={{ fontWeight: 900, fontSize: '0.95rem', textTransform: 'uppercase', margin: 0 }}>
-                {editStore ? 'EDIT STORE' : 'TAMBAH STORE BARU'}
+              <h2 style={{ fontWeight: 900, fontSize: '0.95rem', textTransform: 'none', margin: 0 }}>
+                {editStore ? 'Edit store' : 'Tambah store baru'}
               </h2>
               <button onClick={() => setShowModal(false)}
                 style={{ color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
@@ -252,18 +252,18 @@ export default function AdminStores() {
                     flex: 1, padding: 12, background: 'var(--bg-elevated)',
                     border: '1px solid var(--border-default)', borderRadius: 'var(--radius-sm)',
                     color: 'var(--text-secondary)', fontWeight: 800, fontSize: '0.72rem',
-                    letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer'
-                  }}>BATAL</button>
+                    letterSpacing: '0.01em', textTransform: 'none', cursor: 'pointer'
+                  }}>Batal</button>
                 <button type="submit" disabled={saving}
                   style={{
                     flex: 2, padding: 12, background: saving ? 'var(--border-hover)' : 'var(--accent-red)',
-                    color: 'white', fontWeight: 800, fontSize: '0.72rem', letterSpacing: '0.1em',
-                    textTransform: 'uppercase', borderRadius: 'var(--radius-sm)', border: 'none',
+                    color: 'white', fontWeight: 800, fontSize: '0.72rem', letterSpacing: '0.01em',
+                    textTransform: 'none', borderRadius: 'var(--radius-sm)', border: 'none',
                     cursor: saving ? 'not-allowed' : 'pointer',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8
                   }}>
                   <Save size={13} />
-                  {saving ? 'MENYIMPAN...' : editStore ? 'UPDATE' : 'TAMBAH STORE'}
+                  {saving ? 'Menyimpan...' : editStore ? 'Update' : 'Tambah store'}
                 </button>
               </div>
             </form>

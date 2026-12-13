@@ -168,7 +168,7 @@ export default function AdminInventory() {
       {/* Header */}
       <div className="inv-header">
         <div className="inv-label-tag">Kelola</div>
-        <h1 className="inv-h1">MANAJEMEN INVENTARIS</h1>
+        <h1 className="inv-h1">Manajemen inventaris</h1>
       </div>
 
       {/* Summary Cards */}
@@ -284,7 +284,7 @@ export default function AdminInventory() {
                 <th key={i} style={{
                   padding: '12px 16px', textAlign: 'left',
                   fontSize: '0.65rem', fontWeight: 700,
-                  color: 'var(--text-muted)', letterSpacing: '0.06em',
+                  color: 'var(--text-muted)', letterSpacing: '0.01em',
                   whiteSpace: 'nowrap'
                 }}>{h}</th>
               ))}

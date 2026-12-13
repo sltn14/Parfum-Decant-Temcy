@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Database, Mail, Bot, Server, Users, Clock, Shield } from 'lucide-react'
+import { Database, Mail, MessageCircle, Server, Users, Clock, Shield } from 'lucide-react'
 import api from '../../api/axios'
 import toast from 'react-hot-toast'
 
@@ -73,6 +73,7 @@ export default function SysAdminDashboard() {
   const getStatusLabel = (s) => {
     if (s === 'online') return 'ONLINE'
     if (s === 'offline') return 'OFFLINE'
+    if (s === 'not_configured') return 'BELUM DIATUR'
     return 'UNKNOWN'
   }
 
@@ -89,7 +90,7 @@ export default function SysAdminDashboard() {
 
   const serviceCards = [
     {
-      label: 'DATABASE',
+      label: 'Database',
       icon: <Database size={20} />,
       status: status?.status?.database?.status,
       extra: status?.status?.database?.latency,
@@ -102,9 +103,9 @@ export default function SysAdminDashboard() {
       color: '#f59e0b'
     },
     {
-      label: 'AI SERVICE',
-      icon: <Bot size={20} />,
-      status: status?.status?.ai_service?.status,
+      label: 'Chatbot Mincy',
+      icon: <MessageCircle size={20} />,
+      status: status?.status?.chatbot?.status,
       color: '#8b5cf6'
     }
   ]
@@ -136,12 +137,12 @@ export default function SysAdminDashboard() {
         <div style={{
           display: 'flex', alignItems: 'center', gap: 8,
           fontSize: '0.62rem', fontWeight: 800,
-          letterSpacing: '0.22em', textTransform: 'uppercase',
+          letterSpacing: '0.01em', textTransform: 'none',
           color: '#8b5cf6', marginBottom: 8
         }}>
           <Shield size={14} /> Administrator Sistem
         </div>
-        <h1 className="sysadash-h1">DASHBOARD</h1>
+        <h1 className="sysadash-h1">Dashboard</h1>
         <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 4, fontWeight: 500 }}>
           Status layanan diperbarui otomatis setiap 30 detik
         </div>
@@ -151,21 +152,21 @@ export default function SysAdminDashboard() {
       <div className="sysadash-stats-grid">
         {[
           {
-            label: 'USER AKTIF HARI INI',
+            label: 'User aktif hari ini',
             value: status?.stats?.active_users_today || 0,
             icon: <Users size={18} />,
             color: '#22c55e',
             display: `${status?.stats?.active_users_today || 0} user`
           },
           {
-            label: 'TOTAL CUSTOMER',
+            label: 'Total customer',
             value: status?.stats?.total_users || 0,
             icon: <Users size={18} />,
             color: '#3b82f6',
             display: `${status?.stats?.total_users || 0} user`
           },
           {
-            label: 'SERVER UPTIME',
+            label: 'Server uptime',
             value: formatUptime(uptimeSeconds),
             icon: <Clock size={18} />,
             color: '#8b5cf6',
@@ -187,7 +188,7 @@ export default function SysAdminDashboard() {
               background: color + '12', pointerEvents: 'none'
             }} />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14 }}>
-              <div style={{ fontSize: '0.58rem', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: '0.58rem', fontWeight: 800, letterSpacing: '0.01em', textTransform: 'none', color: 'var(--text-muted)' }}>
                 {label}
               </div>
               <div style={{ width: 34, height: 34, borderRadius: 'var(--radius-sm)', background: color + '15', color, display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', zIndex: 1 }}>
@@ -213,9 +214,9 @@ export default function SysAdminDashboard() {
       }}>
         <div style={{
           fontSize: '0.65rem', fontWeight: 800,
-          letterSpacing: '0.18em', textTransform: 'uppercase',
+          letterSpacing: '0.01em', textTransform: 'none',
           color: 'var(--text-primary)', marginBottom: 20
-        }}>STATUS LAYANAN</div>
+        }}>Status layanan</div>
 
         <div className="sysadash-service-grid">
           {serviceCards.map(({ label, icon, status: s, extra, color }) => (
@@ -232,10 +233,10 @@ export default function SysAdminDashboard() {
                 display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
               }}>{icon}</div>
               <div>
-                <div style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 4 }}>
+                <div style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.01em', textTransform: 'none', color: 'var(--text-muted)', marginBottom: 4 }}>
                   {label}
                 </div>
-                <div style={{ fontSize: '0.88rem', fontWeight: 900, color: getStatusColor(s), letterSpacing: '0.06em' }}>
+                <div style={{ fontSize: '0.88rem', fontWeight: 900, color: getStatusColor(s), letterSpacing: '0.01em' }}>
                   {getStatusLabel(s)}
                 </div>
                 {extra && (
@@ -258,7 +259,7 @@ export default function SysAdminDashboard() {
         <div style={{
           display: 'flex', alignItems: 'center', gap: 8,
           fontSize: '0.65rem', fontWeight: 800,
-          letterSpacing: '0.18em', textTransform: 'uppercase',
+          letterSpacing: '0.01em', textTransform: 'none',
           color: 'var(--text-primary)', marginBottom: 16
         }}>
           <Server size={14} /> INFORMASI SERVER

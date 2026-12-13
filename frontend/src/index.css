@@ -1,5 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,500&display=swap');
 
 :root {
   --bg-primary: #07070c;
@@ -565,7 +564,7 @@ body { letter-spacing: -0.005em; }
 .chat-fab-mark {
   width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; background: rgba(0, 0, 0, 0.18);
   display: inline-flex; align-items: center; justify-content: center;
-  font-family: 'Bodoni Moda', 'Didot', serif; font-size: 1.35rem; font-weight: 500; line-height: 1;
+  font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; font-size: 1.35rem; font-weight: 500; line-height: 1;
 }
 .chat-fab-text {
   max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0;
@@ -586,3 +585,110 @@ body { letter-spacing: -0.005em; }
   .chat-fab, .chat-fab-text, .dd-pop, .dd-chev { transition: none; animation: none; }
   .chat-fab.is-new::after { animation: none; opacity: 0; }
 }
+
+
+/* ===== Halaman masuk dan daftar (components/auth/AuthAside.jsx) ===== */
+/* Form: fokus lebih jelas dan masuk berurutan sekali saat halaman dibuka */
+.auth-left input:focus { box-shadow: 0 0 0 3px rgba(240, 46, 41, 0.14); }
+.auth-stagger > * { animation: authRise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.auth-stagger > *:nth-child(2) { animation-delay: 0.07s; }
+.auth-stagger > *:nth-child(3) { animation-delay: 0.14s; }
+.auth-stagger > *:nth-child(4) { animation-delay: 0.21s; }
+.auth-stagger > *:nth-child(5) { animation-delay: 0.28s; }
+@keyframes authRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .auth-stagger > * { animation: none !important; }
+}
+
+
+/* ===== Kerangka panel Admin Toko dan SysAdmin (components/layout/ConsoleNav.jsx) ===== */
+.cn-brand { padding: 26px 22px 20px; border-bottom: 1px solid var(--border-default); }
+.cn-brand-link { text-decoration: none; display: inline-block; }
+.cn-role {
+  display: inline-block; margin-top: 10px; padding: 3px 10px; border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--cn-accent, var(--accent-red)) 12%, transparent);
+  color: var(--cn-accent, var(--accent-red)); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em;
+}
+.cn-nav { flex: 1; padding: 10px 12px 14px; overflow-y: auto; }
+.cn-group { margin-top: 14px; }
+.cn-group-title { padding: 6px 12px; font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+.cn-link {
+  position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin: 1px 0;
+  border-radius: var(--radius-sm); color: var(--text-secondary); text-decoration: none;
+  font-size: 0.85rem; font-weight: 500;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.cn-link svg { flex-shrink: 0; opacity: 0.8; }
+.cn-link:hover { background: var(--surface-tint-strong); color: var(--text-primary); transform: translateX(2px); }
+.cn-link:focus-visible { outline: 2px solid var(--cn-accent, var(--accent-red)); outline-offset: -2px; }
+.cn-link.is-active {
+  color: var(--cn-accent, var(--accent-red)); font-weight: 700;
+  background: color-mix(in srgb, var(--cn-accent, var(--accent-red)) 10%, transparent);
+}
+.cn-link.is-active svg { opacity: 1; }
+.cn-link.is-active::before {
+  content: ''; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0;
+  background: var(--cn-accent, var(--accent-red));
+}
+
+/* Isi halaman panel: muncul halus saat berpindah halaman */
+.cn-page { animation: cnPage 0.35s ease-out both; }
+@keyframes cnPage { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cn-page { animation: none; } .cn-link { transition: none; } .cn-link:hover { transform: none; } }
+
+/* Gerak dikurangi: hormati pengaturan sistem pengguna di seluruh situs */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+
+/* ===== Video parfum (components/common/LoopVideo.jsx) ===== */
+.auth-film {
+  flex: 0 0 46%; position: relative; overflow: hidden; background: #08080d;
+}
+.auth-film video, .auth-film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.auth-film::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(8, 8, 13, 0.55) 0%, rgba(8, 8, 13, 0) 28%);
+}
+@media (max-width: 900px) { .auth-film { display: none; } }
+
+.film-band {
+  position: relative; overflow: hidden; max-width: 1296px; margin: 0 auto 64px; border-radius: 28px;
+  background: #08080d; min-height: 360px; display: flex; align-items: center;
+}
+.film-band video, .film-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 50%; }
+.film-band::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(8, 8, 13, 0.92) 0%, rgba(8, 8, 13, 0.55) 45%, rgba(8, 8, 13, 0) 75%);
+}
+.film-copy { position: relative; z-index: 2; padding: 56px; max-width: 520px; color: #f4efe9; }
+.film-title { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.8rem, 3.4vw, 2.7rem); line-height: 1.12; margin: 0 0 16px; }
+.film-text { margin: 0 0 28px; font-size: 0.95rem; line-height: 1.75; color: rgba(244, 239, 233, 0.78); max-width: 42ch; }
+.film-btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: var(--radius-sm);
+  background: var(--accent-red); color: #fff; font-weight: 700; font-size: 0.9rem; text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.film-btn:hover { transform: translateY(-2px); background: var(--accent-red-hover); }
+.film-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 768px) {
+  .film-band { margin: 0 16px 40px; min-height: 320px; border-radius: 20px; }
+  .film-band::before { background: linear-gradient(180deg, rgba(8, 8, 13, 0.25) 0%, rgba(8, 8, 13, 0.9) 70%); }
+  .film-band { align-items: flex-end; }
+  .film-copy { padding: 28px 22px; }
+}
+
+
+/* ===== Judul halaman panel Admin dan SysAdmin: sans, huruf biasa ===== */
+.cn-page h1 {
+  font-family: var(--font-sans) !important; font-weight: 800 !important; letter-spacing: -0.02em !important;
+  text-transform: none !important; font-size: clamp(1.5rem, 2.4vw, 1.95rem) !important; line-height: 1.2 !important;
+}
+.cn-page h2 { letter-spacing: 0.005em !important; text-transform: none !important; }
+.cn-page table th { text-transform: none !important; letter-spacing: 0.01em !important; font-size: 0.78rem !important; }
+.cn-page button, .cn-page label, .cn-page th { text-transform: none !important; }
+
+/* Kartu statistik di dashboard: naik tipis saat disorot */
+.dash-stat-grid > *, .sysadash-stats-grid > * { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.dash-stat-grid > *:hover, .sysadash-stats-grid > *:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }

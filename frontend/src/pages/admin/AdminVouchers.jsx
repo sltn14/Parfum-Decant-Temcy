@@ -104,7 +104,7 @@ export default function AdminVouchers() {
 
   const labelStyle = {
     display: 'block', fontSize: '0.6rem', fontWeight: 800,
-    letterSpacing: '0.15em', textTransform: 'uppercase',
+    letterSpacing: '0.01em', textTransform: 'none',
     color: 'var(--text-muted)', marginBottom: 6
   }
 
@@ -143,7 +143,7 @@ export default function AdminVouchers() {
       `}</style>
 
       <div className="vouchers-header">
-        <h1 className="vouchers-h1">VOUCHER</h1>
+        <h1 className="vouchers-h1">Voucher</h1>
         <button onClick={() => openModal()} className="vouchers-add-btn">
           <Plus size={14} /> BUAT VOUCHER
         </button>
@@ -161,8 +161,8 @@ export default function AdminVouchers() {
                 <th key={h} style={{
                   padding: '12px 16px', textAlign: 'left',
                   fontSize: '0.62rem', fontWeight: 800,
-                  color: 'var(--text-muted)', textTransform: 'uppercase',
-                  letterSpacing: '0.1em'
+                  color: 'var(--text-muted)', textTransform: 'none',
+                  letterSpacing: '0.01em'
                 }}>{h}</th>
               ))}
             </tr>
@@ -188,7 +188,7 @@ export default function AdminVouchers() {
                 <td style={{ padding: '12px 16px' }}>
                   <span style={{
                     fontWeight: 800, fontSize: '0.85rem',
-                    letterSpacing: '0.06em', color: 'var(--accent-red)'
+                    letterSpacing: '0.01em', color: 'var(--accent-red)'
                   }}>{v.code}</span>
                 </td>
                 <td style={{ padding: '12px 16px', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
@@ -214,7 +214,7 @@ export default function AdminVouchers() {
                     background: v.is_active ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)',
                     color: v.is_active ? '#22c55e' : '#ef4444'
                   }}>
-                    {v.is_active ? 'AKTIF' : 'NONAKTIF'}
+                    {v.is_active ? 'AKTIF' : 'Nonaktif'}
                   </span>
                 </td>
                 <td style={{ padding: '12px 16px' }}>
@@ -274,9 +274,9 @@ export default function AdminVouchers() {
             }}>
               <h2 style={{
                 fontWeight: 900, fontSize: '0.95rem',
-                textTransform: 'uppercase', letterSpacing: '-0.01em'
+                textTransform: 'none', letterSpacing: '-0.01em'
               }}>
-                {editVoucher ? 'EDIT VOUCHER' : 'BUAT VOUCHER BARU'}
+                {editVoucher ? 'Edit voucher' : 'Buat voucher baru'}
               </h2>
               <button onClick={() => setShowModal(false)}
                 style={{ color: 'var(--text-muted)', cursor: 'pointer' }}>
@@ -380,21 +380,21 @@ export default function AdminVouchers() {
                     border: '1px solid var(--border-default)',
                     borderRadius: 'var(--radius-sm)',
                     color: 'var(--text-secondary)', fontWeight: 800,
-                    fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                    fontSize: '0.72rem', letterSpacing: '0.01em', textTransform: 'none',
                     cursor: 'pointer'
-                  }}>BATAL</button>
+                  }}>Batal</button>
                 <button type="submit" disabled={saving}
                   style={{
                     flex: 2, padding: '12px',
                     background: saving ? 'var(--border-hover)' : 'var(--accent-red)',
                     color: 'white', fontWeight: 800,
-                    fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                    fontSize: '0.72rem', letterSpacing: '0.01em', textTransform: 'none',
                     borderRadius: 'var(--radius-sm)', border: 'none',
                     cursor: saving ? 'not-allowed' : 'pointer',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8
                   }}>
                   <Save size={13} />
-                  {saving ? 'MENYIMPAN...' : editVoucher ? 'UPDATE' : 'BUAT VOUCHER'}
+                  {saving ? 'Menyimpan...' : editVoucher ? 'Update' : 'Buat voucher'}
                 </button>
               </div>
             </form>

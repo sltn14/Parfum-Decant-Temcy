@@ -2,22 +2,33 @@ import { useState, useRef } from 'react'
 import { Outlet, Link, useLocation } from 'react-router-dom'
 import { useResponsiveTables, RESPONSIVE_TABLE_CSS } from './responsiveTables'
 import { Toaster } from 'react-hot-toast'
-import { LayoutDashboard, Package, ShoppingBag, BarChart2, Star, Tag, Sparkles, Archive, MapPin, Truck, LogOut, Menu, X } from 'lucide-react'
+import { LayoutDashboard, Package, ShoppingBag, BarChart2, Star, Tag, Lightbulb, Archive, MapPin, Truck, LogOut, Menu, X } from 'lucide-react'
 import useAuthStore from '../../store/authStore'
 import api from '../../api/axios'
 import ThemeToggle from '../common/ThemeToggle'
+import { ConsoleBrand, ConsoleNav } from './ConsoleNav'
 
-const navLinks = [
-  { to: '/admin', icon: <LayoutDashboard size={16} />, label: 'DASHBOARD', exact: true },
-  { to: '/admin/products', icon: <Package size={16} />, label: 'PRODUK' },
-  { to: '/admin/inventory', icon: <Archive size={16} />, label: 'INVENTARIS' },
-  { to: '/admin/orders', icon: <ShoppingBag size={16} />, label: 'PESANAN' },
-  { to: '/admin/reviews', icon: <Star size={16} />, label: 'REVIEWS' },
-  { to: '/admin/vouchers', icon: <Tag size={16} />, label: 'VOUCHER' },
-  { to: '/admin/stores', icon: <MapPin size={16} />, label: 'CABANG TOKO' },
-  { to: '/admin/couriers', icon: <Truck size={16} />, label: 'KURIR' },
-  { to: '/admin/sales-report', icon: <BarChart2 size={16} />, label: 'LAPORAN' },
-  { to: '/admin/ai-insight', icon: <Sparkles size={16} />, label: 'AI INSIGHT' },
+const navGroups = [
+  { title: 'Ringkasan', items: [
+    { to: '/admin', icon: <LayoutDashboard size={16} />, label: 'Dashboard', exact: true },
+  ] },
+  { title: 'Katalog', items: [
+    { to: '/admin/products', icon: <Package size={16} />, label: 'Produk' },
+    { to: '/admin/inventory', icon: <Archive size={16} />, label: 'Inventaris' },
+  ] },
+  { title: 'Penjualan', items: [
+    { to: '/admin/orders', icon: <ShoppingBag size={16} />, label: 'Pesanan' },
+    { to: '/admin/vouchers', icon: <Tag size={16} />, label: 'Voucher' },
+    { to: '/admin/reviews', icon: <Star size={16} />, label: 'Ulasan' },
+  ] },
+  { title: 'Operasional', items: [
+    { to: '/admin/stores', icon: <MapPin size={16} />, label: 'Cabang toko' },
+    { to: '/admin/couriers', icon: <Truck size={16} />, label: 'Kurir' },
+  ] },
+  { title: 'Analisis', items: [
+    { to: '/admin/sales-report', icon: <BarChart2 size={16} />, label: 'Laporan' },
+    { to: '/admin/ai-insight', icon: <Lightbulb size={16} />, label: 'Insight penjualan' },
+  ] },
 ]
 
 export default function AdminLayout() {
@@ -50,43 +61,8 @@ export default function AdminLayout() {
 
   const SidebarContent = () => (
     <>
-      {/* Logo */}
-      <div style={{ padding: '24px 20px', borderBottom: '1px solid var(--border-default)' }}>
-        <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10 }}
-          onClick={() => setSidebarOpen(false)}>
-          <div style={{ width: 32, height: 32, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <img src="/logo.png" alt="DT" style={{ width: 100, height: 100, filter: 'brightness(0) invert(1)', transform: 'scale(2.2)', objectFit: 'contain' }} />
-          </div>
-          <div style={{ fontWeight: 900, fontSize: '0.78rem', letterSpacing: '0.1em', textTransform: 'uppercase', lineHeight: 1.2 }}>
-            <span style={{ color: 'var(--text-primary)' }}>DECANT </span>
-            <span style={{ color: 'var(--accent-red)' }}>TEMCY</span>
-          </div>
-        </Link>
-        <div style={{ marginTop: 8, fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-red)' }}>
-          ADMIN PANEL
-        </div>
-      </div>
-
-      {/* Nav */}
-      <nav style={{ flex: 1, padding: '12px 0', overflowY: 'auto' }}>
-        {navLinks.map(({ to, icon, label, exact }) => {
-          const active = isActive(to, exact)
-          return (
-            <Link key={to} to={to} onClick={() => setSidebarOpen(false)} style={{
-              display: 'flex', alignItems: 'center', gap: 12,
-              padding: '11px 20px',
-              color: active ? 'var(--accent-red)' : 'var(--text-muted)',
-              background: active ? 'rgba(240,46,41,0.08)' : 'transparent',
-              borderLeft: `3px solid ${active ? 'var(--accent-red)' : 'transparent'}`,
-              fontWeight: 800, fontSize: '0.68rem',
-              letterSpacing: '0.15em', textTransform: 'uppercase',
-              transition: 'all 0.2s ease', textDecoration: 'none'
-            }}>
-              {icon} {label}
-            </Link>
-          )
-        })}
-      </nav>
+      <ConsoleBrand role="Admin toko" onNavigate={() => setSidebarOpen(false)} />
+      <ConsoleNav groups={navGroups} isActive={isActive} onNavigate={() => setSidebarOpen(false)} />
 
       {/* User Info + Logout */}
       <div style={{ padding: '16px 20px', borderTop: '1px solid var(--border-default)' }}>
@@ -104,7 +80,7 @@ export default function AdminLayout() {
               {user?.full_name}
             </div>
             <div style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--accent-red)' }}>
-              ADMIN TOKO
+              Admin toko
             </div>
           </div>
         </div>
@@ -160,7 +136,7 @@ export default function AdminLayout() {
       />
 
       {/* Desktop Sidebar */}
-      <aside className="admin-sidebar-desktop" style={{
+      <aside className="admin-sidebar-desktop" style={{ '--cn-accent': 'var(--accent-red)',
         width: 240, flexShrink: 0,
         background: 'var(--bg-card)',
         borderRight: '1px solid var(--border-default)',
@@ -205,7 +181,7 @@ export default function AdminLayout() {
       )}
 
       {/* Mobile Drawer */}
-      <aside className="admin-sidebar-mobile-drawer" style={{
+      <aside className="admin-sidebar-mobile-drawer" style={{ '--cn-accent': 'var(--accent-red)',
         position: 'fixed', top: 0, left: 0, bottom: 0, zIndex: 56,
         width: 240,
         background: 'var(--bg-card)',
@@ -223,7 +199,9 @@ export default function AdminLayout() {
         padding: '36px 36px',
         minHeight: '100vh', overflowX: 'hidden'
       }}>
-        <Outlet />
+        <div className="cn-page" key={location.pathname}>
+          <Outlet />
+        </div>
       </main>
     </div>
   )

@@ -6,3 +6,4 @@ tokens.csv
 backend/scripts/.stock_backup.json
 backend/uploads/payments/
 backend/uploads/avatars/
+*.patch

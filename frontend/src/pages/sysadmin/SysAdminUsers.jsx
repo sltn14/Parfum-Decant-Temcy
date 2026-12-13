@@ -171,7 +171,7 @@ export default function SysAdminUsers() {
 
   const labelStyle = {
     display: 'block', fontSize: '0.6rem', fontWeight: 800,
-    letterSpacing: '0.15em', textTransform: 'uppercase',
+    letterSpacing: '0.01em', textTransform: 'none',
     color: 'var(--text-muted)', marginBottom: 6
   }
 
@@ -234,12 +234,12 @@ export default function SysAdminUsers() {
           <div style={{
             display: 'flex', alignItems: 'center', gap: 6,
             fontSize: '0.62rem', fontWeight: 800,
-            letterSpacing: '0.22em', textTransform: 'uppercase',
+            letterSpacing: '0.01em', textTransform: 'none',
             color: '#8b5cf6', marginBottom: 8
           }}>
             <Shield size={12} /> Administrator Sistem
           </div>
-          <h1 className="sysusers-h1">MANAJEMEN AKUN</h1>
+          <h1 className="sysusers-h1">Manajemen akun</h1>
         </div>
         <button onClick={openAddModal} className="sysusers-add-btn">
           <Plus size={14} /> TAMBAH AKUN
@@ -286,16 +286,16 @@ export default function SysAdminUsers() {
                 <th key={h} style={{
                   padding: '11px 16px', textAlign: 'left',
                   fontSize: '0.58rem', fontWeight: 800,
-                  color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.12em'
+                  color: 'var(--text-muted)', textTransform: 'none', letterSpacing: '0.01em'
                 }}>{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={7} style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 700 }}>MEMUAT...</td></tr>
+              <tr><td colSpan={7} style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 700 }}>Memuat...</td></tr>
             ) : users.length === 0 ? (
-              <tr><td colSpan={7} style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 700 }}>TIDAK ADA AKUN</td></tr>
+              <tr><td colSpan={7} style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 700 }}>Tidak ada akun</td></tr>
             ) : users.map(user => {
               const roleStyle = getRoleColor(user.role)
               const isSelf = user.user_id === me?.user_id
@@ -329,18 +329,18 @@ export default function SysAdminUsers() {
                   <td style={{ padding: '12px 16px' }}>
                     <span style={{
                       padding: '3px 10px', borderRadius: 'var(--radius-xs)',
-                      fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.08em',
+                      fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.01em',
                       background: roleStyle.bg, color: roleStyle.color, border: `1px solid ${roleStyle.border}`
                     }}>{user.role.toUpperCase()}</span>
                   </td>
                   <td style={{ padding: '12px 16px' }}>
                     <span style={{
                       padding: '3px 10px', borderRadius: 'var(--radius-xs)',
-                      fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.08em',
+                      fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.01em',
                       background: user.is_active ? 'rgba(34,197,94,0.08)' : 'rgba(239,68,68,0.08)',
                       color: user.is_active ? '#22c55e' : '#ef4444',
                       border: `1px solid ${user.is_active ? 'rgba(34,197,94,0.15)' : 'rgba(239,68,68,0.15)'}`
-                    }}>{user.is_active ? 'AKTIF' : 'NONAKTIF'}</span>
+                    }}>{user.is_active ? 'AKTIF' : 'Nonaktif'}</span>
                   </td>
                   <td style={{ padding: '12px 16px', fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 500 }}>
                     {new Date(user.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
@@ -420,8 +420,8 @@ export default function SysAdminUsers() {
         <div className="sysusers-modal-overlay" style={modalOverlay}>
           <div className="sysusers-modal-box" style={modalBox}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-              <h2 style={{ fontWeight: 900, fontSize: '1rem', textTransform: 'uppercase' }}>
-                {editUser ? 'EDIT AKUN' : 'TAMBAH AKUN BARU'}
+              <h2 style={{ fontWeight: 900, fontSize: '1rem', textTransform: 'none' }}>
+                {editUser ? 'Edit akun' : 'Tambah akun baru'}
               </h2>
               <button onClick={() => setShowModal(false)} style={{ color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
                 <X size={18} />
@@ -504,12 +504,12 @@ export default function SysAdminUsers() {
               </div>
               <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
                 <button type="button" onClick={() => setShowModal(false)}
-                  style={{ flex: 1, padding: '12px', background: 'var(--bg-elevated)', border: '1px solid var(--border-default)', borderRadius: 'var(--radius-sm)', color: 'var(--text-secondary)', fontWeight: 800, fontSize: '0.68rem', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer' }}>
+                  style={{ flex: 1, padding: '12px', background: 'var(--bg-elevated)', border: '1px solid var(--border-default)', borderRadius: 'var(--radius-sm)', color: 'var(--text-secondary)', fontWeight: 800, fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none', cursor: 'pointer' }}>
                   BATAL
                 </button>
                 <button type="submit" disabled={saving}
-                  style={{ flex: 2, padding: '12px', background: saving ? 'var(--border-hover)' : '#8b5cf6', color: 'white', fontWeight: 800, fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase', borderRadius: 'var(--radius-sm)', border: 'none', cursor: saving ? 'not-allowed' : 'pointer', transition: 'all 0.2s ease' }}>
-                  {saving ? 'MENYIMPAN...' : editUser ? 'UPDATE AKUN' : 'BUAT AKUN'}
+                  style={{ flex: 2, padding: '12px', background: saving ? 'var(--border-hover)' : '#8b5cf6', color: 'white', fontWeight: 800, fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none', borderRadius: 'var(--radius-sm)', border: 'none', cursor: saving ? 'not-allowed' : 'pointer', transition: 'all 0.2s ease' }}>
+                  {saving ? 'Menyimpan...' : editUser ? 'Update akun' : 'Buat akun'}
                 </button>
               </div>
             </form>
@@ -522,7 +522,7 @@ export default function SysAdminUsers() {
         <div className="sysusers-modal-overlay" style={confirmOverlay}>
           <div className="sysusers-modal-box" style={modalBox}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-              <h2 style={{ fontWeight: 900, fontSize: '1rem', textTransform: 'uppercase' }}>
+              <h2 style={{ fontWeight: 900, fontSize: '1rem', textTransform: 'none' }}>
                 RESET PASSWORD
               </h2>
               <button onClick={() => setShowResetModal(false)} style={{ color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
@@ -569,12 +569,12 @@ export default function SysAdminUsers() {
               </div>
               <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
                 <button type="button" onClick={() => setShowResetModal(false)}
-                  style={{ flex: 1, padding: '12px', background: 'var(--bg-elevated)', border: '1px solid var(--border-default)', borderRadius: 'var(--radius-sm)', color: 'var(--text-secondary)', fontWeight: 800, fontSize: '0.68rem', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer' }}>
+                  style={{ flex: 1, padding: '12px', background: 'var(--bg-elevated)', border: '1px solid var(--border-default)', borderRadius: 'var(--radius-sm)', color: 'var(--text-secondary)', fontWeight: 800, fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none', cursor: 'pointer' }}>
                   BATAL
                 </button>
                 <button type="submit" disabled={resetting}
-                  style={{ flex: 2, padding: '12px', background: resetting ? 'var(--border-hover)' : '#f59e0b', color: 'white', fontWeight: 800, fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase', borderRadius: 'var(--radius-sm)', border: 'none', cursor: resetting ? 'not-allowed' : 'pointer' }}>
-                  {resetting ? 'MERESET...' : 'RESET PASSWORD'}
+                  style={{ flex: 2, padding: '12px', background: resetting ? 'var(--border-hover)' : '#f59e0b', color: 'white', fontWeight: 800, fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none', borderRadius: 'var(--radius-sm)', border: 'none', cursor: resetting ? 'not-allowed' : 'pointer' }}>
+                  {resetting ? 'Mereset...' : 'Reset password'}
                 </button>
               </div>
             </form>
@@ -593,7 +593,7 @@ export default function SysAdminUsers() {
               margin: '0 auto 16px', fontSize: '1.4rem',
               color: toggleTarget?.is_active ? '#ef4444' : '#22c55e', fontWeight: 900
             }}>!</div>
-            <h3 style={{ fontWeight: 900, fontSize: '0.95rem', textTransform: 'uppercase', marginBottom: 8 }}>
+            <h3 style={{ fontWeight: 900, fontSize: '0.95rem', textTransform: 'none', marginBottom: 8 }}>
               {toggleTarget?.is_active ? 'NONAKTIFKAN AKUN?' : 'AKTIFKAN AKUN?'}
             </h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', marginBottom: 20, fontWeight: 400 }}>
@@ -619,12 +619,12 @@ export default function SysAdminUsers() {
               </div>
               <div style={{ display: 'flex', gap: 10 }}>
                 <button type="button" onClick={() => setShowToggleModal(false)}
-                  style={{ flex: 1, padding: '12px', background: 'var(--bg-elevated)', border: '1px solid var(--border-default)', borderRadius: 'var(--radius-sm)', color: 'var(--text-secondary)', fontWeight: 800, fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer' }}>
+                  style={{ flex: 1, padding: '12px', background: 'var(--bg-elevated)', border: '1px solid var(--border-default)', borderRadius: 'var(--radius-sm)', color: 'var(--text-secondary)', fontWeight: 800, fontSize: '0.7rem', letterSpacing: '0.01em', textTransform: 'none', cursor: 'pointer' }}>
                   BATAL
                 </button>
                 <button type="submit" disabled={toggling}
-                  style={{ flex: 1, padding: '12px', background: toggling ? 'var(--border-hover)' : (toggleTarget?.is_active ? '#ef4444' : '#22c55e'), color: 'white', borderRadius: 'var(--radius-sm)', fontWeight: 800, fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'uppercase', border: 'none', cursor: toggling ? 'not-allowed' : 'pointer' }}>
-                  {toggling ? 'MEMPROSES...' : 'KONFIRMASI'}
+                  style={{ flex: 1, padding: '12px', background: toggling ? 'var(--border-hover)' : (toggleTarget?.is_active ? '#ef4444' : '#22c55e'), color: 'white', borderRadius: 'var(--radius-sm)', fontWeight: 800, fontSize: '0.7rem', letterSpacing: '0.01em', textTransform: 'none', border: 'none', cursor: toggling ? 'not-allowed' : 'pointer' }}>
+                  {toggling ? 'Memproses...' : 'Konfirmasi'}
                 </button>
               </div>
             </form>
@@ -637,7 +637,7 @@ export default function SysAdminUsers() {
         <div className="sysusers-modal-overlay" style={confirmOverlay}>
           <div className="sysusers-modal-box" style={modalBox}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-              <h2 style={{ fontWeight: 900, fontSize: '1rem', textTransform: 'uppercase' }}>UBAH ROLE</h2>
+              <h2 style={{ fontWeight: 900, fontSize: '1rem', textTransform: 'none' }}>Ubah role</h2>
               <button onClick={() => setShowRoleModal(false)} style={{ color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
                 <X size={18} />
               </button>
@@ -678,12 +678,12 @@ export default function SysAdminUsers() {
               </div>
               <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
                 <button type="button" onClick={() => setShowRoleModal(false)}
-                  style={{ flex: 1, padding: '12px', background: 'var(--bg-elevated)', border: '1px solid var(--border-default)', borderRadius: 'var(--radius-sm)', color: 'var(--text-secondary)', fontWeight: 800, fontSize: '0.68rem', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer' }}>
+                  style={{ flex: 1, padding: '12px', background: 'var(--bg-elevated)', border: '1px solid var(--border-default)', borderRadius: 'var(--radius-sm)', color: 'var(--text-secondary)', fontWeight: 800, fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none', cursor: 'pointer' }}>
                   BATAL
                 </button>
                 <button type="submit" disabled={settingRole}
-                  style={{ flex: 2, padding: '12px', background: settingRole ? 'var(--border-hover)' : '#8b5cf6', color: 'white', fontWeight: 800, fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase', borderRadius: 'var(--radius-sm)', border: 'none', cursor: settingRole ? 'not-allowed' : 'pointer' }}>
-                  {settingRole ? 'MENYIMPAN...' : 'UBAH ROLE'}
+                  style={{ flex: 2, padding: '12px', background: settingRole ? 'var(--border-hover)' : '#8b5cf6', color: 'white', fontWeight: 800, fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none', borderRadius: 'var(--radius-sm)', border: 'none', cursor: settingRole ? 'not-allowed' : 'pointer' }}>
+                  {settingRole ? 'Menyimpan...' : 'Ubah role'}
                 </button>
               </div>
             </form>

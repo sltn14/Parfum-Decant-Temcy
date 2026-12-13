@@ -687,10 +687,10 @@ export default function AdminSalesReport() {
         <div>
           <div style={{
             fontSize: '0.62rem', fontWeight: 800,
-            letterSpacing: '0.22em', textTransform: 'uppercase',
+            letterSpacing: '0.01em', textTransform: 'none',
             color: 'var(--accent-red)', marginBottom: 8
           }}>Analitik</div>
-          <h1 className="sales-h1">LAPORAN PENJUALAN</h1>
+          <h1 className="sales-h1">Laporan penjualan</h1>
         </div>
 
         {!loading && report && (
@@ -703,12 +703,12 @@ export default function AdminSalesReport() {
                 border: '1px solid rgba(34,197,94,0.25)',
                 borderRadius: 'var(--radius-sm)',
                 color: '#22c55e', fontWeight: 800,
-                fontSize: '0.68rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none',
                 cursor: exporting ? 'not-allowed' : 'pointer',
                 transition: 'all 0.2s ease'
               }}>
               <FileSpreadsheet size={14} />
-              {exporting === 'excel' ? 'EXPORTING...' : 'EXPORT EXCEL'}
+              {exporting === 'excel' ? 'Exporting...' : 'Export excel'}
             </button>
             <button onClick={exportPDF} disabled={!!exporting}
               style={{
@@ -718,12 +718,12 @@ export default function AdminSalesReport() {
                 border: '1px solid rgba(239,68,68,0.25)',
                 borderRadius: 'var(--radius-sm)',
                 color: '#ef4444', fontWeight: 800,
-                fontSize: '0.68rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none',
                 cursor: exporting ? 'not-allowed' : 'pointer',
                 transition: 'all 0.2s ease'
               }}>
               <FileText size={14} />
-              {exporting === 'pdf' ? 'EXPORTING...' : 'EXPORT PDF'}
+              {exporting === 'pdf' ? 'Exporting...' : 'Export pdf'}
             </button>
           </div>
         )}
@@ -737,13 +737,13 @@ export default function AdminSalesReport() {
         padding: '20px 24px', marginBottom: 24
       }}>
         {[
-          { label: 'DARI TANGGAL', key: 'start_date' },
-          { label: 'SAMPAI TANGGAL', key: 'end_date' }
+          { label: 'Dari tanggal', key: 'start_date' },
+          { label: 'Sampai tanggal', key: 'end_date' }
         ].map(({ label, key }) => (
           <div key={key}>
             <label style={{
               display: 'block', fontSize: '0.58rem', fontWeight: 800,
-              letterSpacing: '0.15em', textTransform: 'uppercase',
+              letterSpacing: '0.01em', textTransform: 'none',
               color: 'var(--text-muted)', marginBottom: 6
             }}>{label}</label>
             <input type="date" value={dateRange[key]}
@@ -760,7 +760,7 @@ export default function AdminSalesReport() {
             padding: '10px 22px',
             background: 'var(--accent-red)', color: 'white',
             borderRadius: 'var(--radius-sm)', fontWeight: 800,
-            fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+            fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none',
             border: 'none', cursor: 'pointer',
             boxShadow: '0 4px 14px rgba(240,46,41,0.3)'
           }}>
@@ -782,11 +782,11 @@ export default function AdminSalesReport() {
           {/* Summary Cards */}
           <div className="sales-summary-grid">
             {[
-              { label: 'TOTAL REVENUE', value: formatRupiah(report?.totalRevenue || 0), color: '#22c55e' },
-              { label: 'TOTAL HPP', value: formatRupiah(totalHPP), color: '#f59e0b' },
-              { label: 'LABA KOTOR', value: formatRupiah(laba), color: laba >= 0 ? '#3b82f6' : '#ef4444' },
-              { label: 'MARGIN', value: `${marginPct}%`, color: '#8b5cf6' },
-              { label: 'PESANAN SELESAI', value: `${report?.totalOrders || 0} order`, color: '#06b6d4' }
+              { label: 'Total revenue', value: formatRupiah(report?.totalRevenue || 0), color: '#22c55e' },
+              { label: 'Total HPP', value: formatRupiah(totalHPP), color: '#f59e0b' },
+              { label: 'Laba kotor', value: formatRupiah(laba), color: laba >= 0 ? '#3b82f6' : '#ef4444' },
+              { label: 'Margin', value: `${marginPct}%`, color: '#8b5cf6' },
+              { label: 'Pesanan selesai', value: `${report?.totalOrders || 0} order`, color: '#06b6d4' }
             ].map(({ label, value, color }) => (
               <div key={label} style={{
                 background: 'var(--bg-card)',
@@ -801,7 +801,7 @@ export default function AdminSalesReport() {
                 }} />
                 <div style={{
                   fontSize: '0.56rem', fontWeight: 800,
-                  letterSpacing: '0.12em', textTransform: 'uppercase',
+                  letterSpacing: '0.01em', textTransform: 'none',
                   color: 'var(--text-muted)', marginBottom: 10
                 }}>{label}</div>
                 <div style={{
@@ -822,9 +822,9 @@ export default function AdminSalesReport() {
             }}>
               <div style={{
                 fontSize: '0.65rem', fontWeight: 800,
-                letterSpacing: '0.18em', textTransform: 'uppercase',
+                letterSpacing: '0.01em', textTransform: 'none',
                 color: 'var(--text-primary)', marginBottom: 20
-              }}>PRODUK TERLARIS + HPP</div>
+              }}>Produk terlaris + HPP</div>
 
               {topProducts.length === 0 ? (
                 <div style={{ textAlign: 'center', padding: '24px 0', color: 'var(--text-muted)', fontSize: '0.82rem' }}>
@@ -850,7 +850,7 @@ export default function AdminSalesReport() {
                             <div style={{ fontWeight: 700, fontSize: '0.82rem', lineHeight: 1.2 }}>{p.name}</div>
                             <div style={{
                               fontSize: '0.62rem', fontWeight: 800,
-                              letterSpacing: '0.08em', textTransform: 'uppercase',
+                              letterSpacing: '0.01em', textTransform: 'none',
                               color: 'var(--accent-red)', marginTop: 2
                             }}>{p.brand} · {p.qty} terjual</div>
                           </div>
@@ -889,9 +889,9 @@ export default function AdminSalesReport() {
             }}>
               <div style={{
                 fontSize: '0.65rem', fontWeight: 800,
-                letterSpacing: '0.18em', textTransform: 'uppercase',
+                letterSpacing: '0.01em', textTransform: 'none',
                 color: 'var(--text-primary)', marginBottom: 20
-              }}>TRANSAKSI SELESAI</div>
+              }}>Transaksi selesai</div>
 
               {!report?.orders?.length ? (
                 <div style={{ textAlign: 'center', padding: '24px 0', color: 'var(--text-muted)', fontSize: '0.82rem' }}>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Mail, Globe, Bot, Save, Wifi, WifiOff, Eye, EyeOff } from 'lucide-react'
+import { Mail, Globe, MessageCircle, Save, Wifi, WifiOff, Eye, EyeOff } from 'lucide-react'
 import api from '../../api/axios'
 import toast from 'react-hot-toast'
 
@@ -53,12 +53,12 @@ export default function SysAdminConfig() {
     setTestingAi(true)
     setAiResult(null)
     try {
-      const res = await api.post('/sysadmin/config/test-ai')
+      const res = await api.post('/sysadmin/config/test-chatbot')
       setAiResult({ ok: true, message: res.data.message })
       toast.success(res.data.message)
     } catch (err) {
-      setAiResult({ ok: false, message: err.response?.data?.message || 'AI Service tidak tersedia' })
-      toast.error(err.response?.data?.message || 'AI Service tidak tersedia')
+      setAiResult({ ok: false, message: err.response?.data?.message || 'Layanan chatbot tidak tersedia' })
+      toast.error(err.response?.data?.message || 'Layanan chatbot tidak tersedia')
     } finally { setTestingAi(false) }
   }
 
@@ -78,7 +78,7 @@ export default function SysAdminConfig() {
 
   const labelStyle = {
     display: 'block', fontSize: '0.6rem', fontWeight: 800,
-    letterSpacing: '0.15em', textTransform: 'uppercase',
+    letterSpacing: '0.01em', textTransform: 'none',
     color: 'var(--text-muted)', marginBottom: 6
   }
 
@@ -123,10 +123,10 @@ export default function SysAdminConfig() {
         <div>
           <div style={{
             fontSize: '0.62rem', fontWeight: 800,
-            letterSpacing: '0.22em', textTransform: 'uppercase',
+            letterSpacing: '0.01em', textTransform: 'none',
             color: '#8b5cf6', marginBottom: 8
           }}>Administrator Sistem</div>
-          <h1 className="syscfg-h1">KONFIGURASI SISTEM</h1>
+          <h1 className="syscfg-h1">Konfigurasi sistem</h1>
         </div>
         <button onClick={handleSave} disabled={saving} className="syscfg-save-btn"
           style={{
@@ -135,7 +135,7 @@ export default function SysAdminConfig() {
             boxShadow: saving ? 'none' : '0 4px 14px rgba(139,92,246,0.3)'
           }}>
           <Save size={14} />
-          {saving ? 'MENYIMPAN...' : 'SIMPAN SEMUA'}
+          {saving ? 'Menyimpan...' : 'Simpan semua'}
         </button>
       </div>
 
@@ -163,10 +163,10 @@ export default function SysAdminConfig() {
                 padding: '7px 16px',
                 background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.25)',
                 borderRadius: 'var(--radius-sm)', color: '#f59e0b',
-                fontWeight: 800, fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                fontWeight: 800, fontSize: '0.65rem', letterSpacing: '0.01em', textTransform: 'none',
                 cursor: testingSmtp ? 'not-allowed' : 'pointer', transition: 'all 0.2s ease'
               }}>
-              {testingSmtp ? 'TESTING...' : 'TEST KONEKSI'}
+              {testingSmtp ? 'Testing...' : 'Test koneksi'}
             </button>
           </div>
         </div>
@@ -257,16 +257,16 @@ export default function SysAdminConfig() {
         </div>
       </div>
 
-      {/* AI Service Config */}
+      {/* Layanan Chatbot Mincy */}
       <div style={sectionStyle}>
         <div className="syscfg-section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, paddingBottom: 14, borderBottom: '1px solid var(--border-default)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div style={{ width: 36, height: 36, borderRadius: 'var(--radius-sm)', background: 'rgba(139,92,246,0.1)', color: '#8b5cf6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Bot size={18} />
+              <MessageCircle size={18} />
             </div>
             <div>
-              <div style={{ fontWeight: 800, fontSize: '0.88rem' }}>AI Service (Gemini)</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 400 }}>API key Google Gemini untuk chatbot rekomendasi</div>
+              <div style={{ fontWeight: 800, fontSize: '0.88rem' }}>Layanan Chatbot Mincy</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 400 }}>Alamat dan kunci akses layanan konsultasi parfum</div>
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -281,27 +281,44 @@ export default function SysAdminConfig() {
                 padding: '7px 16px',
                 background: 'rgba(139,92,246,0.08)', border: '1px solid rgba(139,92,246,0.25)',
                 borderRadius: 'var(--radius-sm)', color: '#8b5cf6',
-                fontWeight: 800, fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                fontWeight: 800, fontSize: '0.65rem', letterSpacing: '0.01em', textTransform: 'none',
                 cursor: testingAi ? 'not-allowed' : 'pointer', transition: 'all 0.2s ease'
               }}>
-              {testingAi ? 'TESTING...' : 'TEST KONEKSI'}
+              {testingAi ? 'Mengecek...' : 'Test koneksi'}
             </button>
           </div>
         </div>
 
-        <div>
-          <label style={labelStyle}>Gemini API Key</label>
-          <div style={{ position: 'relative' }}>
-            <input type={showPass.GEMINI_API_KEY ? 'text' : 'password'} value={form.GEMINI_API_KEY || ''}
-              onChange={e => setForm(prev => ({ ...prev, GEMINI_API_KEY: e.target.value }))}
-              placeholder="Tempel API key dari Google AI Studio" style={{ ...inputStyle, paddingRight: 44 }}
+        {aiResult && (
+          <div style={{ marginBottom: 14, fontSize: '0.78rem', fontWeight: 600, color: aiResult.ok ? '#22c55e' : '#ef4444' }}>
+            {aiResult.message}
+          </div>
+        )}
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div>
+            <label style={labelStyle}>Alamat layanan (URL)</label>
+            <input type="text" value={form.CHATBOT_API_URL || ''}
+              onChange={e => setForm(prev => ({ ...prev, CHATBOT_API_URL: e.target.value }))}
+              placeholder="http://chatbot:8000" style={inputStyle}
               onFocus={e => e.target.style.borderColor = '#8b5cf6'}
               onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
             />
-            <button type="button" onClick={() => toggleShowPass('GEMINI_API_KEY')}
-              style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
-              {showPass.GEMINI_API_KEY ? <EyeOff size={15} /> : <Eye size={15} />}
-            </button>
+          </div>
+          <div>
+            <label style={labelStyle}>API key</label>
+            <div style={{ position: 'relative' }}>
+              <input type={showPass.CHATBOT_API_KEY ? 'text' : 'password'} value={form.CHATBOT_API_KEY || ''}
+                onChange={e => setForm(prev => ({ ...prev, CHATBOT_API_KEY: e.target.value }))}
+                placeholder="Kunci akses dari tim chatbot" style={{ ...inputStyle, paddingRight: 44 }}
+                onFocus={e => e.target.style.borderColor = '#8b5cf6'}
+                onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+              />
+              <button type="button" onClick={() => toggleShowPass('CHATBOT_API_KEY')}
+                style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
+                {showPass.CHATBOT_API_KEY ? <EyeOff size={15} /> : <Eye size={15} />}
+              </button>
+            </div>
           </div>
         </div>
 
@@ -310,9 +327,9 @@ export default function SysAdminConfig() {
           background: 'rgba(139,92,246,0.06)',
           border: '1px solid rgba(139,92,246,0.15)',
           borderRadius: 'var(--radius-sm)',
-          fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 400
+          fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 400, lineHeight: 1.6
         }}>
-          💡 Chatbot Mincy AI memakai model Gemini yang diatur lewat <code>GEMINI_MODEL</code> di server (dengan model cadangan otomatis). Tidak perlu URL endpoint, cukup API key. Kalau kolom ini dikosongkan, sistem pakai <code>GEMINI_API_KEY</code> dari file .env server. Setelah simpan, klik TEST KONEKSI.
+          Mincy dijalankan oleh layanan chatbot terpisah yang menjawab dengan aturan dan klasifikasi maksud pesan, lalu web menambahkan data produk dari database. Isi alamat layanan dan API key, simpan, lalu klik TEST KONEKSI (tes memeriksa alamat saja). Kalau kolom dikosongkan, sistem memakai <code>CHATBOT_API_URL</code> dan <code>CHATBOT_API_KEY</code> dari file .env server. Bila layanan mati, Mincy tetap menjawab dengan rekomendasi dari katalog.
         </div>
       </div>
     </div>

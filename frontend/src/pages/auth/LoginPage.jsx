@@ -6,6 +6,8 @@ import api from '../../api/axios'
 import useAuthStore from '../../store/authStore'
 import toast from 'react-hot-toast'
 import { API_BASE } from '../../config/env'
+import BrandMark from '../../components/common/BrandMark'
+import LoopVideo from '../../components/common/LoopVideo'
 
 export default function LoginPage() {
   const [searchParams] = useSearchParams()
@@ -72,7 +74,6 @@ export default function LoginPage() {
     <div style={{ minHeight: '100vh', display: 'flex', background: 'var(--bg-primary)' }}>
       <style>{`
         @media (max-width: 768px) {
-          .login-right-panel { display: none !important; }
           .login-left-panel { padding: 32px 20px !important; }
           .login-h1 { font-size: 1.5rem !important; }
           .login-form-inner { max-width: 100% !important; }
@@ -80,7 +81,7 @@ export default function LoginPage() {
       `}</style>
 
       {/* Left Panel */}
-      <div className="login-left-panel" style={{
+      <div className="login-left-panel auth-left" style={{
         flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: '48px 32px', position: 'relative'
       }}>
@@ -89,38 +90,19 @@ export default function LoginPage() {
           background: 'radial-gradient(ellipse at 30% 50%, rgba(240,46,41,0.08) 0%, transparent 60%)'
         }} />
 
-        <div className="login-form-inner" style={{ width: '100%', maxWidth: 400, position: 'relative', zIndex: 1 }}>
+        <div className="login-form-inner auth-stagger" style={{ width: '100%', maxWidth: 400, position: 'relative', zIndex: 1 }}>
 
           {/* Logo */}
-          <Link to="/" style={{
-            display: 'inline-flex', alignItems: 'center', gap: 8,
-            marginBottom: 48, textDecoration: 'none'
-          }}>
-            <div style={{
-              width: 32, height: 32, overflow: 'hidden',
-              display: 'flex', alignItems: 'center', justifyContent: 'center'
-            }}>
-              <img src="/logo.png" alt="DT" style={{
-                width: 100, height: 100,
-                filter: 'brightness(0) invert(1)',
-                transform: 'scale(2.2)', objectFit: 'contain'
-              }} />
-            </div>
-            <span style={{
-              fontWeight: 900, fontSize: '0.82rem',
-              letterSpacing: '0.12em', textTransform: 'uppercase'
-            }}>
-              <span style={{ color: 'var(--text-primary)' }}>DECANT </span>
-              <span style={{ color: 'var(--accent-red)' }}>TEMCY</span>
-            </span>
+          <Link to="/" style={{ display: 'inline-flex', marginBottom: 44, textDecoration: 'none' }}>
+            <BrandMark size={44} />
           </Link>
 
           {/* Heading */}
           <div style={{ marginBottom: 36 }}>
             <h1 className="login-h1" style={{
-              fontSize: '2rem', fontWeight: 900,
-              letterSpacing: '-0.03em', textTransform: 'uppercase', marginBottom: 8
-            }}>MASUK</h1>
+              fontSize: '2rem', fontWeight: 800, fontFamily: 'var(--font-sans)',
+              letterSpacing: '-0.02em', textTransform: 'none', marginBottom: 8
+            }}>Masuk</h1>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 400 }}>
               Belum punya akun?{' '}
               <Link to="/register" style={{
@@ -135,7 +117,7 @@ export default function LoginPage() {
             <div style={{ marginBottom: 16 }}>
               <label style={{
                 display: 'block', fontSize: '0.65rem', fontWeight: 800,
-                letterSpacing: '0.18em', textTransform: 'uppercase',
+                letterSpacing: '0.01em', textTransform: 'none',
                 color: 'var(--text-muted)', marginBottom: 8
               }}>Email</label>
               <input
@@ -152,7 +134,7 @@ export default function LoginPage() {
             <div style={{ marginBottom: 20 }}>
               <label style={{
                 display: 'block', fontSize: '0.65rem', fontWeight: 800,
-                letterSpacing: '0.18em', textTransform: 'uppercase',
+                letterSpacing: '0.01em', textTransform: 'none',
                 color: 'var(--text-muted)', marginBottom: 8
               }}>Password</label>
               <div style={{ position: 'relative' }}>
@@ -221,7 +203,7 @@ export default function LoginPage() {
                 width: '100%', padding: '15px',
                 background: loading ? 'var(--border-hover)' : 'var(--accent-red)',
                 color: 'white', fontWeight: 800, fontSize: '0.78rem',
-                letterSpacing: '0.15em', textTransform: 'uppercase',
+                letterSpacing: '0.01em', textTransform: 'none',
                 borderRadius: 'var(--radius-sm)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
                 border: 'none',
@@ -239,7 +221,7 @@ export default function LoginPage() {
                 e.currentTarget.style.transform = 'translateY(0)'
                 e.currentTarget.style.boxShadow = loading ? 'none' : '0 4px 20px rgba(240,46,41,0.35)'
               }}>
-              {loading ? 'MEMPROSES...' : <>MASUK <ArrowRight size={15} /></>}
+              {loading ? 'Memproses...' : <>Masuk <ArrowRight size={15} /></>}
             </button>
 
             {/* Divider */}
@@ -249,9 +231,9 @@ export default function LoginPage() {
               <div style={{ flex: 1, height: 1, background: 'var(--border-default)' }} />
               <span style={{
                 fontSize: '0.65rem', fontWeight: 700,
-                letterSpacing: '0.15em', color: 'var(--text-muted)',
-                textTransform: 'uppercase'
-              }}>ATAU</span>
+                letterSpacing: '0.01em', color: 'var(--text-muted)',
+                textTransform: 'none'
+              }}>atau</span>
               <div style={{ flex: 1, height: 1, background: 'var(--border-default)' }} />
             </div>
 
@@ -266,7 +248,7 @@ export default function LoginPage() {
                 cursor: 'pointer', textDecoration: 'none',
                 transition: 'all 0.2s ease',
                 fontWeight: 700, fontSize: '0.78rem',
-                letterSpacing: '0.08em', textTransform: 'uppercase',
+                letterSpacing: '0.01em', textTransform: 'none',
                 color: 'var(--text-secondary)'
               }}
               onMouseEnter={e => {
@@ -278,83 +260,15 @@ export default function LoginPage() {
                 e.currentTarget.style.color = 'var(--text-secondary)'
               }}>
               <FcGoogle size={18} />
-              LANJUTKAN DENGAN GOOGLE
+              Lanjutkan dengan Google
             </a>
 
           </form>
         </div>
       </div>
 
-      {/* Right Panel */}
-      <div className="login-right-panel" style={{
-        width: 480, background: 'var(--bg-card)',
-        borderLeft: '1px solid var(--border-default)',
-        display: 'flex', flexDirection: 'column',
-        alignItems: 'center', justifyContent: 'center',
-        padding: 48, position: 'relative', overflow: 'hidden'
-      }}>
-        <div style={{
-          position: 'absolute', top: -100, right: -100,
-          width: 400, height: 400, borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(240,46,41,0.08) 0%, transparent 70%)',
-          animation: 'float 6s ease-in-out infinite'
-        }} />
-        <div style={{
-          position: 'absolute', bottom: -80, left: -80,
-          width: 300, height: 300, borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(162,18,14,0.06) 0%, transparent 70%)',
-          animation: 'float 8s ease-in-out infinite reverse'
-        }} />
-
-        <div style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
-          <div style={{ fontSize: '4rem', marginBottom: 24, animation: 'float 4s ease-in-out infinite' }}>
-            🧴
-          </div>
-          <h2 style={{
-            fontSize: '1.6rem', fontWeight: 900,
-            letterSpacing: '-0.02em', textTransform: 'uppercase', marginBottom: 16
-          }}>
-            PREMIUM<br />
-            <span style={{ color: 'var(--accent-red)' }}>PARFUM DECANT</span>
-          </h2>
-          <p style={{
-            color: 'var(--text-muted)', fontSize: '0.85rem',
-            lineHeight: 1.9, maxWidth: 280, margin: '0 auto 40px', fontWeight: 400
-          }}>
-            Masuk untuk menyimpan favorit, melacak pesanan, dan mendapat rekomendasi sesuai preferensimu.
-          </p>
-
-          <div style={{ display: 'flex', gap: 0 }}>
-            {[
-              { value: '50+', label: 'PRODUK' },
-              { value: '10+', label: 'BRAND' },
-              { value: '100%', label: 'ORIGINAL' }
-            ].map(({ value, label }, i) => (
-              <div key={label} style={{
-                flex: 1, padding: '16px 8px',
-                background: 'var(--bg-elevated)',
-                borderRadius: i === 0
-                  ? 'var(--radius-sm) 0 0 var(--radius-sm)'
-                  : i === 2
-                  ? '0 var(--radius-sm) var(--radius-sm) 0'
-                  : 'none',
-                border: '1px solid var(--border-default)',
-                borderLeft: i === 0 ? '1px solid var(--border-default)' : 'none',
-                textAlign: 'center'
-              }}>
-                <div style={{
-                  fontSize: '1.2rem', fontWeight: 900,
-                  color: 'var(--accent-red)', letterSpacing: '-0.02em'
-                }}>{value}</div>
-                <div style={{
-                  fontSize: '0.55rem', fontWeight: 800,
-                  letterSpacing: '0.18em', color: 'var(--text-muted)',
-                  textTransform: 'uppercase', marginTop: 4
-                }}>{label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
+      <div className="auth-film" aria-hidden="false">
+        <LoopVideo />
       </div>
     </div>
   )

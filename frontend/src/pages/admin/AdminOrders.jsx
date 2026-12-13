@@ -9,12 +9,12 @@ const formatRupiah = (num) =>
   new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num)
 
 const STATUS_CONFIG = {
-  pending: { label: 'MENUNGGU BAYAR', color: '#f59e0b', bg: 'rgba(245,158,11,0.08)', border: 'rgba(245,158,11,0.2)' },
-  paid: { label: 'DIBAYAR', color: '#3b82f6', bg: 'rgba(59,130,246,0.08)', border: 'rgba(59,130,246,0.2)' },
-  processing: { label: 'DIPROSES', color: '#8b5cf6', bg: 'rgba(139,92,246,0.08)', border: 'rgba(139,92,246,0.2)' },
-  shipped: { label: 'DIKIRIM', color: '#06b6d4', bg: 'rgba(6,182,212,0.08)', border: 'rgba(6,182,212,0.2)' },
-  delivered: { label: 'SELESAI', color: '#22c55e', bg: 'rgba(34,197,94,0.08)', border: 'rgba(34,197,94,0.2)' },
-  cancelled: { label: 'DIBATALKAN', color: '#ef4444', bg: 'rgba(239,68,68,0.08)', border: 'rgba(239,68,68,0.2)' }
+  pending: { label: 'Menunggu bayar', color: '#f59e0b', bg: 'rgba(245,158,11,0.08)', border: 'rgba(245,158,11,0.2)' },
+  paid: { label: 'Dibayar', color: '#3b82f6', bg: 'rgba(59,130,246,0.08)', border: 'rgba(59,130,246,0.2)' },
+  processing: { label: 'Diproses', color: '#8b5cf6', bg: 'rgba(139,92,246,0.08)', border: 'rgba(139,92,246,0.2)' },
+  shipped: { label: 'Dikirim', color: '#06b6d4', bg: 'rgba(6,182,212,0.08)', border: 'rgba(6,182,212,0.2)' },
+  delivered: { label: 'Selesai', color: '#22c55e', bg: 'rgba(34,197,94,0.08)', border: 'rgba(34,197,94,0.2)' },
+  cancelled: { label: 'Dibatalkan', color: '#ef4444', bg: 'rgba(239,68,68,0.08)', border: 'rgba(239,68,68,0.2)' }
 }
 
 const STATUS_OPTIONS = ['pending', 'paid', 'processing', 'shipped', 'delivered', 'cancelled']
@@ -172,7 +172,7 @@ export default function AdminOrders() {
         }
       `}</style>
 
-      <h1 className="ao-h1">MANAJEMEN PESANAN</h1>
+      <h1 className="ao-h1">Manajemen pesanan</h1>
 
       {/* Filter Tabs */}
       <div className="order-filter-row">
@@ -184,7 +184,7 @@ export default function AdminOrders() {
             borderRadius: 'var(--radius-sm)',
             color: !filterStatus ? 'white' : 'var(--text-secondary)',
             fontWeight: 800, cursor: 'pointer',
-            fontSize: '0.62rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+            fontSize: '0.62rem', letterSpacing: '0.01em', textTransform: 'none',
             transition: 'all 0.2s ease'
           }}>
           SEMUA ({total})
@@ -200,7 +200,7 @@ export default function AdminOrders() {
                 borderRadius: 'var(--radius-sm)',
                 color: filterStatus === s ? config.color : 'var(--text-secondary)',
                 fontWeight: 800, cursor: 'pointer',
-                fontSize: '0.62rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                fontSize: '0.62rem', letterSpacing: '0.01em', textTransform: 'none',
                 transition: 'all 0.2s ease'
               }}>
               {config.label}
@@ -247,7 +247,7 @@ export default function AdminOrders() {
                     {order.delivery_method === 'pickup' && (
                       <span style={{
                         marginLeft: 8, fontSize: '0.6rem', fontWeight: 800,
-                        color: '#22c55e', letterSpacing: '0.1em'
+                        color: '#22c55e', letterSpacing: '0.01em'
                       }}>PICKUP{order.pickup_store ? ` · ${order.pickup_store.name}` : ''}</span>
                     )}
                   </div>
@@ -263,7 +263,7 @@ export default function AdminOrders() {
                   border: `1px solid ${status.border}`,
                   borderRadius: 'var(--radius-xs)',
                   fontSize: '0.6rem', fontWeight: 800,
-                  letterSpacing: '0.1em'
+                  letterSpacing: '0.01em'
                 }}>{statusLabel(order, order.status)}</span>
 
                 <ChevronDown size={15}
@@ -287,9 +287,9 @@ export default function AdminOrders() {
                       {/* Items */}
                       <div style={{
                         fontSize: '0.6rem', fontWeight: 800,
-                        letterSpacing: '0.15em', textTransform: 'uppercase',
+                        letterSpacing: '0.01em', textTransform: 'none',
                         color: 'var(--text-muted)', marginBottom: 10
-                      }}>PRODUK</div>
+                      }}>Produk</div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 20 }}>
                         {order.items?.map((item, i) => (
                           <div key={i} style={{
@@ -314,9 +314,9 @@ export default function AdminOrders() {
                       {/* Shipping */}
                       <div style={{
                         fontSize: '0.6rem', fontWeight: 800,
-                        letterSpacing: '0.15em', textTransform: 'uppercase',
+                        letterSpacing: '0.01em', textTransform: 'none',
                         color: 'var(--text-muted)', marginBottom: 10
-                      }}>PENGIRIMAN</div>
+                      }}>Pengiriman</div>
                       <div style={{
                         padding: '12px 14px',
                         background: 'var(--bg-elevated)',
@@ -334,7 +334,7 @@ export default function AdminOrders() {
                           <div style={{ marginTop: 6 }}>
                             <span style={{
                               fontSize: '0.62rem', fontWeight: 800,
-                              color: 'var(--accent-red)', letterSpacing: '0.1em'
+                              color: 'var(--accent-red)', letterSpacing: '0.01em'
                             }}>
                               {order.courier?.toUpperCase()} {order.courier_service}
                             </span>
@@ -352,9 +352,9 @@ export default function AdminOrders() {
                         <div style={{ marginTop: 14 }}>
                           <div style={{
                             fontSize: '0.6rem', fontWeight: 800,
-                            letterSpacing: '0.15em', textTransform: 'uppercase',
+                            letterSpacing: '0.01em', textTransform: 'none',
                             color: 'var(--text-muted)', marginBottom: 8
-                          }}>BUKTI BAYAR</div>
+                          }}>Bukti bayar</div>
                           <a
                             href={`${API_URL}/uploads/payments/${order.payment_proof}`}
                             target="_blank" rel="noreferrer"
@@ -365,7 +365,7 @@ export default function AdminOrders() {
                               border: '1px solid rgba(59,130,246,0.2)',
                               borderRadius: 'var(--radius-sm)',
                               color: '#3b82f6', fontWeight: 700,
-                              fontSize: '0.68rem', letterSpacing: '0.08em', textTransform: 'uppercase',
+                              fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none',
                               textDecoration: 'none'
                             }}>
                             <Upload size={12} /> LIHAT BUKTI BAYAR
@@ -379,9 +379,9 @@ export default function AdminOrders() {
                       {/* Update Status */}
                       <div style={{
                         fontSize: '0.6rem', fontWeight: 800,
-                        letterSpacing: '0.15em', textTransform: 'uppercase',
+                        letterSpacing: '0.01em', textTransform: 'none',
                         color: 'var(--text-muted)', marginBottom: 10
-                      }}>UPDATE STATUS</div>
+                      }}>Update status</div>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 24 }}>
                         {STATUS_OPTIONS.map(s => {
                           const config = STATUS_CONFIG[s]
@@ -397,7 +397,7 @@ export default function AdminOrders() {
                                 color: isCurrent ? config.color : 'var(--text-muted)',
                                 fontWeight: isCurrent ? 800 : 600,
                                 cursor: isCurrent ? 'not-allowed' : 'pointer',
-                                fontSize: '0.6rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                                fontSize: '0.6rem', letterSpacing: '0.01em', textTransform: 'none',
                                 transition: 'all 0.15s ease'
                               }}
                               onMouseEnter={e => {
@@ -432,9 +432,9 @@ export default function AdminOrders() {
                       {/* Update Tracking */}
                       <div style={{
                         fontSize: '0.6rem', fontWeight: 800,
-                        letterSpacing: '0.15em', textTransform: 'uppercase',
+                        letterSpacing: '0.01em', textTransform: 'none',
                         color: 'var(--text-muted)', marginBottom: 10
-                      }}>UPDATE TRACKING</div>
+                      }}>Update tracking</div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                         <div className="order-tracking-grid">
                           <input
@@ -467,7 +467,7 @@ export default function AdminOrders() {
                             padding: '9px 18px',
                             background: 'var(--accent-red)', color: 'white',
                             borderRadius: 'var(--radius-sm)', fontWeight: 800,
-                            fontSize: '0.62rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+                            fontSize: '0.62rem', letterSpacing: '0.01em', textTransform: 'none',
                             border: 'none', cursor: 'pointer',
                             display: 'inline-flex', alignItems: 'center', gap: 6,
                             boxShadow: '0 4px 12px rgba(240,46,41,0.3)',
@@ -494,7 +494,7 @@ export default function AdminOrders() {
                           { label: 'Subtotal', value: formatRupiah(order.total_price - (order.shipping_cost || 0) + (order.discount_amount || 0)) },
                           { label: 'Ongkir', value: order.shipping_cost ? formatRupiah(order.shipping_cost) : 'GRATIS', green: !order.shipping_cost },
                           order.discount_amount > 0 && { label: 'Diskon', value: `-${formatRupiah(order.discount_amount)}`, green: true },
-                          { label: 'TOTAL', value: formatRupiah(order.total_price), bold: true }
+                          { label: 'Total', value: formatRupiah(order.total_price), bold: true }
                         ].filter(Boolean).map(({ label, value, green, bold }) => (
                           <div key={label} style={{
                             display: 'flex', justifyContent: 'space-between',

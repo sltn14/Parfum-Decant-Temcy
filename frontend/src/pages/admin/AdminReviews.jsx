@@ -65,11 +65,11 @@ export default function AdminReviews() {
       <div style={{ marginBottom: 32 }}>
         <div style={{
           fontSize: '0.62rem', fontWeight: 800,
-          letterSpacing: '0.22em', textTransform: 'uppercase',
+          letterSpacing: '0.01em', textTransform: 'none',
           color: 'var(--accent-red)', marginBottom: 8
         }}>Kelola</div>
         <div className="reviews-header">
-          <h1 className="reviews-h1">MANAJEMEN REVIEW</h1>
+          <h1 className="reviews-h1">Manajemen review</h1>
           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700 }}>
             <span style={{ color: 'var(--text-primary)', fontWeight: 900 }}>{total}</span> review
           </div>
@@ -88,17 +88,17 @@ export default function AdminReviews() {
                 <th key={h} style={{
                   padding: '11px 16px', textAlign: 'left',
                   fontSize: '0.58rem', fontWeight: 800,
-                  color: 'var(--text-muted)', textTransform: 'uppercase',
-                  letterSpacing: '0.12em'
+                  color: 'var(--text-muted)', textTransform: 'none',
+                  letterSpacing: '0.01em'
                 }}>{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={6} style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 700 }}>MEMUAT...</td></tr>
+              <tr><td colSpan={6} style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 700 }}>Memuat...</td></tr>
             ) : reviews.length === 0 ? (
-              <tr><td colSpan={6} style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 700 }}>BELUM ADA REVIEW</td></tr>
+              <tr><td colSpan={6} style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 700 }}>Belum ada review</td></tr>
             ) : reviews.map(review => (
               <tr key={review.review_id} style={{
                 borderTop: '1px solid var(--border-default)',
@@ -113,7 +113,7 @@ export default function AdminReviews() {
                   </div>
                   <div style={{
                     fontSize: '0.62rem', fontWeight: 800,
-                    letterSpacing: '0.08em', textTransform: 'uppercase',
+                    letterSpacing: '0.01em', textTransform: 'none',
                     color: 'var(--accent-red)'
                   }}>{review.product?.brand}</div>
                 </td>
@@ -155,7 +155,7 @@ export default function AdminReviews() {
                       borderRadius: 'var(--radius-xs)',
                       color: '#ef4444', cursor: 'pointer',
                       fontSize: '0.62rem', fontWeight: 800,
-                      letterSpacing: '0.08em', transition: 'all 0.15s ease'
+                      letterSpacing: '0.01em', transition: 'all 0.15s ease'
                     }}
                     onMouseEnter={e => {
                       e.currentTarget.style.background = '#ef4444'

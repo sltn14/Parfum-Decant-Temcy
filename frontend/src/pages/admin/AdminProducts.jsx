@@ -218,7 +218,7 @@ export default function AdminProducts() {
 
   const labelStyle = {
     display: 'block', fontSize: '0.58rem', fontWeight: 800,
-    letterSpacing: '0.15em', textTransform: 'uppercase',
+    letterSpacing: '0.01em', textTransform: 'none',
     color: 'var(--text-muted)', marginBottom: 5
   }
 
@@ -492,7 +492,7 @@ export default function AdminProducts() {
       <div className="ap-header">
         <div>
           <div className="ap-label-tag">Kelola</div>
-          <h1 className="ap-h1">MANAJEMEN PRODUK</h1>
+          <h1 className="ap-h1">Manajemen produk</h1>
         </div>
         <button onClick={() => openModal()} className="ap-add-btn">
           <Plus size={14} /> TAMBAH PRODUK
@@ -583,7 +583,7 @@ export default function AdminProducts() {
                 <td className="ap-td">
                   <span style={{
                     fontSize: '0.62rem', fontWeight: 800,
-                    letterSpacing: '0.08em', textTransform: 'uppercase',
+                    letterSpacing: '0.01em', textTransform: 'none',
                     color: 'var(--accent-red)'
                   }}>{product.brand}</span>
                 </td>
@@ -608,12 +608,12 @@ export default function AdminProducts() {
                 <td className="ap-td">
                   <span style={{
                     padding: '3px 10px', borderRadius: 'var(--radius-xs)',
-                    fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.08em',
+                    fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.01em',
                     background: product.is_active ? 'rgba(34,197,94,0.08)' : 'rgba(239,68,68,0.08)',
                     color: product.is_active ? '#22c55e' : '#ef4444',
                     border: `1px solid ${product.is_active ? 'rgba(34,197,94,0.15)' : 'rgba(239,68,68,0.15)'}`
                   }}>
-                    {product.is_active ? 'AKTIF' : 'NONAKTIF'}
+                    {product.is_active ? 'AKTIF' : 'Nonaktif'}
                   </span>
                 </td>
                 <td className="ap-td">
@@ -703,9 +703,9 @@ export default function AdminProducts() {
             }}>
               <h2 style={{
                 fontWeight: 900, fontSize: '0.95rem',
-                textTransform: 'uppercase', letterSpacing: '-0.01em', margin: 0
+                textTransform: 'none', letterSpacing: '-0.01em', margin: 0
               }}>
-                {editProduct ? 'EDIT PRODUK' : 'TAMBAH PRODUK BARU'}
+                {editProduct ? 'Edit produk' : 'Tambah produk baru'}
               </h2>
               <button onClick={() => setShowModal(false)}
                 style={{ color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
@@ -815,7 +815,7 @@ export default function AdminProducts() {
                 {/* Preview progress bar di modal (hanya saat edit) */}
                 {editProduct && (form.stock_ml || form.stock_ml_initial) && (
                   <div style={{ marginTop: 14, padding: '12px 14px', background: 'var(--bg-card)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-default)' }}>
-                    <div style={{ fontSize: '0.58rem', fontWeight: 800, letterSpacing: '0.1em', color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: 8 }}>Preview</div>
+                    <div style={{ fontSize: '0.58rem', fontWeight: 800, letterSpacing: '0.01em', color: 'var(--text-muted)', textTransform: 'none', marginBottom: 8 }}>Preview</div>
                     <StockMlBar
                       stockMl={form.stock_ml || 0}
                       stockMlInitial={form.stock_ml_initial || form.stock_ml}
@@ -902,22 +902,22 @@ export default function AdminProducts() {
                     border: '1px solid var(--border-default)',
                     borderRadius: 'var(--radius-sm)',
                     color: 'var(--text-secondary)', fontWeight: 800,
-                    fontSize: '0.68rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                    fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none',
                     cursor: 'pointer'
-                  }}>BATAL</button>
+                  }}>Batal</button>
                 <button type="submit" disabled={saving}
                   style={{
                     flex: 2, padding: '12px',
                     background: saving ? 'var(--border-hover)' : 'var(--accent-red)',
                     color: 'white', fontWeight: 800,
-                    fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+                    fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none',
                     borderRadius: 'var(--radius-sm)', border: 'none',
                     cursor: saving ? 'not-allowed' : 'pointer',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                     boxShadow: saving ? 'none' : '0 4px 14px rgba(240,46,41,0.3)'
                   }}>
                   <Save size={13} />
-                  {saving ? 'MENYIMPAN...' : editProduct ? 'UPDATE PRODUK' : 'SIMPAN PRODUK'}
+                  {saving ? 'Menyimpan...' : editProduct ? 'Update produk' : 'Simpan produk'}
                 </button>
               </div>
             </form>

@@ -6,7 +6,6 @@ const nodemailer = require('nodemailer');
 const { Op } = require('sequelize');
 const sequelize = require('../../config/database');
 const os = require('os');
-const { getAI, generateText } = require('../chatbot/chatbot.controller');
 const { getConfig } = require('../../utils/systemConfig');
 const { writeLog, audit, pickKeys, changes } = require('../../utils/audit');
 const passport = require('../../config/passport');
@@ -15,21 +14,37 @@ const passport = require('../../config/passport');
 const CHECK_TIMEOUT_MS = 10000;
 const SMTP_TIMEOUTS = { connectionTimeout: CHECK_TIMEOUT_MS, greetingTimeout: CHECK_TIMEOUT_MS, socketTimeout: CHECK_TIMEOUT_MS };
 
-// Helper: cek koneksi ke Gemini lewat jalur yang sama dengan chatbot (model utama + cadangan,
-// mode API sama). Tanpa tools/pencarian supaya tidak ada biaya tambahan. Throw bila semua gagal.
-const pingGemini = async () => {
-  const ai = await getAI();
-  await generateText(ai, { prompt: 'ping', maxOutputTokens: 64, timeoutMs: CHECK_TIMEOUT_MS });
+// Helper: cek layanan chatbot Mincy (API tim AI) lewat endpoint /health miliknya.
+// Hasil: { status: 'online' | 'offline' | 'not_configured', detail }.
+// Endpoint /health tidak butuh API key, jadi hanya alamat (URL) yang wajib diisi untuk pengecekan ini.
+const normalizeChatbotUrl = (raw) => String(raw || '').trim().replace(/^["']+|["']+$/g, '').replace(/\/+$/, '').replace(/\/api\/chat$/i, '');
+
+const pingChatbot = async () => {
+  const url = normalizeChatbotUrl(await getConfig('CHATBOT_API_URL') || await getConfig('AI_ENDPOINT_URL'));
+  if (!url) return { status: 'not_configured', detail: 'Alamat layanan chatbot belum diisi' };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CHECK_TIMEOUT_MS);
+  try {
+    const resp = await fetch(`${url}/health`, { signal: controller.signal });
+    if (!resp.ok) return { status: 'offline', detail: `Layanan menjawab HTTP ${resp.status}` };
+    const data = await resp.json().catch(() => ({}));
+    const detail = Number.isFinite(data?.jumlah_parfum) ? `${data.jumlah_parfum} parfum dimuat` : 'Layanan aktif';
+    return { status: 'online', detail };
+  } catch (err) {
+    return { status: 'offline', detail: err?.name === 'AbortError' ? 'Layanan tidak menjawab (timeout)' : 'Layanan tidak dapat dijangkau' };
+  } finally {
+    clearTimeout(timer);
+  }
 };
 
 // Penulisan log memakai helper bersama (utils/audit.js)
 const saveLog = writeLog;
 
 // ===== MONITORING =====
-// Cek SMTP/Gemini membuka koneksi sungguhan, jadi hasilnya di-cache beberapa menit
+// Cek SMTP dan chatbot membuka koneksi sungguhan, jadi hasilnya di-cache beberapa menit
 // agar polling dashboard tidak terus memanggil layanan eksternal (?force=1 melewati cache).
 const EXTERNAL_CHECK_TTL_MS = 3 * 60 * 1000;
-let externalCheckCache = { at: 0, smtp: 'unknown', ai: 'unknown' };
+let externalCheckCache = { at: 0, smtp: 'unknown', chatbot: 'unknown' };
 
 const checkExternalServices = async (force = false) => {
   if (!force && Date.now() - externalCheckCache.at < EXTERNAL_CHECK_TTL_MS) return externalCheckCache;
@@ -52,15 +67,14 @@ const checkExternalServices = async (force = false) => {
     smtp = 'offline';
   }
 
-  let ai = 'unknown';
+  let chatbot = 'unknown';
   try {
-    await pingGemini();
-    ai = 'online';
+    chatbot = (await pingChatbot()).status;
   } catch {
-    ai = 'offline';
+    chatbot = 'offline';
   }
 
-  externalCheckCache = { at: Date.now(), smtp, ai };
+  externalCheckCache = { at: Date.now(), smtp, chatbot };
   return externalCheckCache;
 };
 
@@ -77,10 +91,10 @@ const getSystemStatus = async (req, res) => {
       dbStatus = 'offline';
     }
 
-    // Status SMTP dan AI Service (di-cache, lihat checkExternalServices)
+    // Status SMTP dan layanan chatbot (di-cache, lihat checkExternalServices)
     const external = await checkExternalServices(req.query.force === '1');
     const smtpStatus = external.smtp;
-    const aiStatus = external.ai;
+    const chatbotStatus = external.chatbot;
 
     // Uptime
     const uptimeSeconds = Math.floor(process.uptime());
@@ -108,7 +122,7 @@ const getSystemStatus = async (req, res) => {
       status: {
         database: { status: dbStatus, latency: `${dbLatency}ms` },
         smtp: { status: smtpStatus },
-        ai_service: { status: aiStatus },
+        chatbot: { status: chatbotStatus },
         server: {
           uptime,
 	  uptime_seconds: Math.floor(process.uptime()),
@@ -159,7 +173,7 @@ const getConfigs = async (req, res) => {
     const keys = [
       'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS',
       'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET',
-      'GEMINI_API_KEY'
+      'CHATBOT_API_URL', 'CHATBOT_API_KEY'
     ];
 
     const configs = {};
@@ -190,7 +204,7 @@ const updateConfigs = async (req, res) => {
     const allowedKeys = [
       'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS',
       'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET',
-      'GEMINI_API_KEY'
+      'CHATBOT_API_URL', 'CHATBOT_API_KEY'
     ];
 
     for (const [key, value] of Object.entries(configs)) {
@@ -243,14 +257,18 @@ const testSmtp = async (req, res) => {
   }
 };
 
-const testAiService = async (req, res) => {
+const testChatbot = async (req, res) => {
   try {
-    await pingGemini();
-    await saveLog('info', 'Test koneksi Gemini AI berhasil', 'ai_service', req.user.user_id);
-    return res.status(200).json({ message: 'Gemini AI online!', status: 'online' });
+    const result = await pingChatbot();
+    if (result.status === 'online') {
+      await saveLog('info', `Test koneksi chatbot berhasil (${result.detail})`, 'chatbot', req.user.user_id);
+      return res.status(200).json({ message: `Layanan chatbot online. ${result.detail}.`, status: 'online' });
+    }
+    await saveLog('warning', `Layanan chatbot ${result.status}: ${result.detail}`, 'chatbot', req.user.user_id);
+    return res.status(400).json({ message: `${result.detail}. Periksa alamat layanan chatbot.`, status: result.status });
   } catch (err) {
-    await saveLog('warning', `Gemini AI tidak tersedia: ${err.message}`, 'ai_service', req.user.user_id);
-    return res.status(400).json({ message: 'Gemini AI tidak dapat dijangkau, cek API key', status: 'offline' });
+    await saveLog('warning', `Test chatbot gagal: ${err.message}`, 'chatbot', req.user.user_id);
+    return res.status(400).json({ message: 'Layanan chatbot tidak dapat dijangkau', status: 'offline' });
   }
 };
 
@@ -479,7 +497,7 @@ const setUserRole = async (req, res) => {
 
 module.exports = {
   getSystemStatus, getSystemLogs,
-  getConfigs, updateConfigs, testSmtp, testAiService,
+  getConfigs, updateConfigs, testSmtp, testChatbot,
   getUsers, createUser, updateUser, resetUserPassword,
   toggleUserStatus, setUserRole
 };

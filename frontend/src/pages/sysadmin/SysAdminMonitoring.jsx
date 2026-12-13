@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Activity, RefreshCw, Database, Mail, Bot, Server, AlertTriangle, Info, X } from 'lucide-react'
+import { Activity, RefreshCw, Database, Mail, MessageCircle, Server, AlertTriangle, Info, X } from 'lucide-react'
 import api from '../../api/axios'
 import toast from 'react-hot-toast'
 
@@ -76,7 +76,7 @@ export default function SysAdminMonitoring() {
   const services = [
     { label: 'Database', icon: <Database size={16} />, key: 'database', color: '#3b82f6', extra: status?.status?.database?.latency },
     { label: 'SMTP Email', icon: <Mail size={16} />, key: 'smtp', color: '#f59e0b' },
-    { label: 'AI Service', icon: <Bot size={16} />, key: 'ai_service', color: '#8b5cf6' },
+    { label: 'Chatbot Mincy', icon: <MessageCircle size={16} />, key: 'chatbot', color: '#8b5cf6' },
   ]
 
   // Skeleton card
@@ -125,10 +125,10 @@ export default function SysAdminMonitoring() {
         <div>
           <div style={{
             fontSize: '0.62rem', fontWeight: 800,
-            letterSpacing: '0.22em', textTransform: 'uppercase',
+            letterSpacing: '0.01em', textTransform: 'none',
             color: '#8b5cf6', marginBottom: 8
           }}>Administrator Sistem</div>
-          <h1 className="sysmon-h1">MONITORING SISTEM</h1>
+          <h1 className="sysmon-h1">Monitoring sistem</h1>
         </div>
         <button onClick={handleRefresh} disabled={refreshing} className="sysmon-refresh-btn"
           style={{
@@ -136,7 +136,7 @@ export default function SysAdminMonitoring() {
             cursor: refreshing ? 'not-allowed' : 'pointer'
           }}>
           <RefreshCw size={14} style={{ animation: refreshing ? 'rotate-slow 0.8s linear infinite' : 'none' }} />
-          {refreshing ? 'MEMPERBARUI...' : 'REFRESH'}
+          {refreshing ? 'Memperbarui...' : 'Refresh'}
         </button>
       </div>
 
@@ -182,7 +182,7 @@ export default function SysAdminMonitoring() {
                     display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
                   }}>{icon}</div>
                   <div>
-                    <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700, marginBottom: 4, letterSpacing: '0.08em', textTransform: 'uppercase' }}>{label}</div>
+                    <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700, marginBottom: 4, letterSpacing: '0.01em', textTransform: 'none' }}>{label}</div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                       <div style={{
                         width: 7, height: 7, borderRadius: '50%',
@@ -190,7 +190,7 @@ export default function SysAdminMonitoring() {
                         animation: s === 'online' ? 'pulse-glow-sm 2s infinite' : 'none'
                       }} />
                       <span style={{ fontWeight: 900, fontSize: '0.85rem', color: getStatusColor(s) }}>
-                        {s === 'online' ? 'ONLINE' : s === 'offline' ? 'OFFLINE' : 'UNKNOWN'}
+                        {s === 'online' ? 'ONLINE' : s === 'offline' ? 'OFFLINE' : s === 'not_configured' ? 'Belum diatur' : 'Unknown'}
                       </span>
                     </div>
                     {extra && <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: 2 }}>Latency: {extra}</div>}
@@ -207,7 +207,7 @@ export default function SysAdminMonitoring() {
             <div style={{
               display: 'flex', alignItems: 'center', gap: 8,
               fontSize: '0.65rem', fontWeight: 800,
-              letterSpacing: '0.18em', textTransform: 'uppercase',
+              letterSpacing: '0.01em', textTransform: 'none',
               color: 'var(--text-primary)', marginBottom: 16
             }}>
               <Server size={14} /> INFORMASI SERVER
@@ -225,7 +225,7 @@ export default function SysAdminMonitoring() {
                   padding: '12px 14px', background: 'var(--bg-elevated)',
                   borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-default)'
                 }}>
-                  <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 4 }}>{label}</div>
+                  <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'none', letterSpacing: '0.01em', marginBottom: 4 }}>{label}</div>
                   <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>{value || '—'}</div>
                 </div>
               ))}
@@ -244,8 +244,8 @@ export default function SysAdminMonitoring() {
             <Activity size={16} style={{ color: '#8b5cf6' }} />
             <div style={{
               fontSize: '0.65rem', fontWeight: 800,
-              letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--text-primary)'
-            }}>LOG AKTIVITAS SISTEM</div>
+              letterSpacing: '0.01em', textTransform: 'none', color: 'var(--text-primary)'
+            }}>Log aktivitas sistem</div>
           </div>
           <div className="sysmon-log-filter" style={{ display: 'flex', gap: 8 }}>
             {['', 'info', 'warning', 'error'].map(level => (
@@ -257,7 +257,7 @@ export default function SysAdminMonitoring() {
                   borderRadius: 'var(--radius-xs)',
                   color: levelFilter === level ? 'white' : 'var(--text-muted)',
                   fontWeight: 800, fontSize: '0.62rem',
-                  letterSpacing: '0.08em', textTransform: 'uppercase',
+                  letterSpacing: '0.01em', textTransform: 'none',
                   cursor: 'pointer', transition: 'all 0.15s ease'
                 }}>
                 {level === '' ? 'SEMUA' : level.toUpperCase()}
@@ -271,7 +271,7 @@ export default function SysAdminMonitoring() {
                 borderRadius: 'var(--radius-xs)',
                 color: auditOnly ? 'white' : 'var(--text-muted)',
                 fontWeight: 800, fontSize: '0.62rem',
-                letterSpacing: '0.08em', textTransform: 'uppercase',
+                letterSpacing: '0.01em', textTransform: 'none',
                 cursor: 'pointer', transition: 'all 0.15s ease'
               }}>
               AUDIT
@@ -317,7 +317,7 @@ export default function SysAdminMonitoring() {
                   </div>
                   <span style={{
                     padding: '3px 8px', borderRadius: 'var(--radius-xs)',
-                    fontSize: '0.58rem', fontWeight: 800, letterSpacing: '0.1em',
+                    fontSize: '0.58rem', fontWeight: 800, letterSpacing: '0.01em',
                     color: config.color, background: config.color + '15', flexShrink: 0
                   }}>{log.level.toUpperCase()}</span>
                 </div>

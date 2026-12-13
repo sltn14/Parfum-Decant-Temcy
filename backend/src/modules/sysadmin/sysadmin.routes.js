@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const {
   getSystemStatus, getSystemLogs,
-  getConfigs, updateConfigs, testSmtp, testAiService,
+  getConfigs, updateConfigs, testSmtp, testChatbot,
   getUsers, createUser, updateUser, resetUserPassword,
   toggleUserStatus, setUserRole
 } = require('./sysadmin.controller');
@@ -18,7 +18,7 @@ router.get('/monitoring/logs', getSystemLogs);
 router.get('/config', getConfigs);
 router.put('/config', updateConfigs);
 router.post('/config/test-smtp', testSmtp);
-router.post('/config/test-ai', testAiService);
+router.post('/config/test-chatbot', testChatbot);
 
 // Manajemen user
 router.get('/users', getUsers);
