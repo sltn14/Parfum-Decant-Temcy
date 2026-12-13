@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Send, Bot, User, RotateCcw, Droplets, ChevronRight } from 'lucide-react'
+import { Send, User, RotateCcw, Droplets, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import api from '../../api/axios'
 import { API_URL } from '../../config/env'
@@ -201,7 +201,7 @@ export default function ChatbotPage() {
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           flexShrink: 0
         }}>
-          <Bot size={19} style={{ color: 'white' }} />
+          <span aria-hidden="true" style={{ fontFamily: "'Bodoni Moda','Didot',serif", fontSize: '1.2rem', lineHeight: 1, color: 'white' }}>M</span>
         </div>
 
         {/* Info */}
@@ -209,7 +209,7 @@ export default function ChatbotPage() {
           <div className="chat-bot-name" style={{
             fontWeight: 900, fontSize: '0.85rem',
             letterSpacing: '0.08em', textTransform: 'uppercase'
-          }}>MINCY AI</div>
+          }}>MINCY</div>
           <div className="chat-bot-status" style={{
             display: 'flex', alignItems: 'center', gap: 6,
             fontSize: '0.68rem', color: '#22c55e', fontWeight: 700
@@ -282,7 +282,7 @@ export default function ChatbotPage() {
               }}>
                 {msg.role === 'user'
                   ? <User size={14} style={{ color: 'white' }} />
-                  : <Bot size={14} style={{ color: 'var(--accent-red)' }} />
+                  : <span aria-hidden="true" style={{ fontFamily: "'Bodoni Moda','Didot',serif", fontSize: '0.95rem', lineHeight: 1, color: 'var(--accent-red)' }}>M</span>
                 }
               </div>
 
@@ -340,7 +340,7 @@ export default function ChatbotPage() {
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 flexShrink: 0
               }}>
-                <Bot size={14} style={{ color: 'var(--accent-red)' }} />
+                <span aria-hidden="true" style={{ fontFamily: "'Bodoni Moda','Didot',serif", fontSize: '0.95rem', lineHeight: 1, color: 'var(--accent-red)' }}>M</span>
               </div>
               <div style={{
                 padding: '14px 18px',

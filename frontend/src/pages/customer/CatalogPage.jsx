@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useSearchParams, useNavigate } from 'react-router-dom'
-import { Search, X, ChevronDown, Heart } from 'lucide-react'
+import { Search, X, Heart } from 'lucide-react'
+import Dropdown, { MultiSelect } from '../../components/common/Dropdown'
 import api from '../../api/axios'
 import toast from 'react-hot-toast'
 import useSearchStore from '../../store/searchStore'
@@ -306,6 +307,8 @@ export default function CatalogPage() {
   }
 
   const hasFilters = filters.gender || filters.concentration || filters.main_accords || filters.sort || filters.search
+  const selectedAccords = filters.main_accords ? filters.main_accords.split(',').map(a => a.trim()).filter(Boolean) : []
+  const setSelectedAccords = (list) => handleFilterChange('main_accords', list.join(','))
   const activeFilterCount = [filters.gender, filters.concentration, filters.main_accords, filters.sort].filter(Boolean).length
 
   return (
@@ -315,7 +318,7 @@ export default function CatalogPage() {
           .catalog-outer-pad { padding: 24px 16px !important; }
           .catalog-header-row { flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; }
           .catalog-filter-bar { gap: 8px !important; }
-          .catalog-filter-bar > div select { font-size: 0.78rem !important; padding: 9px 30px 9px 10px !important; }
+          .catalog-filter-bar .dd-btn { font-size: 0.78rem !important; padding: 9px 11px !important; }
           .catalog-h1 { font-size: 1.4rem !important; }
           .catalog-product-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
           .catalog-product-grid .product-card-brand { font-size: 0.55rem !important; }
@@ -398,60 +401,28 @@ export default function CatalogPage() {
           </div>
 
           {/* Filters */}
-          {[
-            {
-              key: 'gender', label: 'Gender',
-              options: [
-                { value: '', label: 'Semua Gender' },
-                { value: 'Male', label: 'Pria' },
-                { value: 'Female', label: 'Wanita' },
-                { value: 'Unisex', label: 'Unisex' }
-              ]
-            },
-            {
-              key: 'concentration', label: 'Tipe',
-              options: [
-                { value: '', label: 'Semua Tipe' },
-                { value: 'EDP', label: 'EDP' },
-                { value: 'Extrait', label: 'Extrait' },
-                { value: 'EDT', label: 'EDT' }
-              ]
-            },
-            {
-              key: 'sort', label: 'Urutkan',
-              options: [
-                { value: '', label: 'Terbaru' },
-                { value: 'terlaris', label: 'Terlaris' },
-                { value: 'termurah', label: 'Termurah' },
-                { value: 'termahal', label: 'Termahal' }
-              ]
-            }
-          ].map(({ key, label, options }) => (
-            <div key={key} style={{ position: 'relative' }}>
-              <select
-                value={filters[key]}
-                onChange={e => handleFilterChange(key, e.target.value)}
-                style={{
-                  padding: '11px 36px 11px 14px',
-                  background: filters[key] ? 'rgba(200,16,46,0.08)' : 'var(--bg-card)',
-                  border: `1px solid ${filters[key] ? 'rgba(200,16,46,0.3)' : 'var(--border-default)'}`,
-                  borderRadius: 'var(--radius-md)',
-                  color: filters[key] ? 'var(--text-primary)' : 'var(--text-muted)',
-                  fontSize: '0.85rem', cursor: 'pointer',
-                  outline: 'none', appearance: 'none',
-                  fontFamily: 'var(--font-sans)'
-                }}>
-                {options.map(o => (
-                  <option key={o.value} value={o.value}>{o.label}</option>
-                ))}
-              </select>
-              <ChevronDown size={14} style={{
-                position: 'absolute', right: 12, top: '50%',
-                transform: 'translateY(-50%)',
-                color: 'var(--text-muted)', pointerEvents: 'none'
-              }} />
-            </div>
-          ))}
+          <Dropdown label="Gender" value={filters.gender} onChange={v => handleFilterChange('gender', v)} options={[
+            { value: '', label: 'Semua gender' },
+            { value: 'Male', label: 'Pria' },
+            { value: 'Female', label: 'Wanita' },
+            { value: 'Unisex', label: 'Unisex' }
+          ]} />
+          <Dropdown label="Tipe" value={filters.concentration} onChange={v => handleFilterChange('concentration', v)} options={[
+            { value: '', label: 'Semua tipe' },
+            { value: 'EDP', label: 'EDP' },
+            { value: 'Extrait', label: 'Extrait' },
+            { value: 'EDT', label: 'EDT' }
+          ]} />
+          {accords.length > 0 && (
+            <MultiSelect label="Aroma" options={accords} values={selectedAccords}
+              onChange={setSelectedAccords} searchPlaceholder="Cari aroma..." />
+          )}
+          <Dropdown label="Urutkan" align="right" value={filters.sort} onChange={v => handleFilterChange('sort', v)} options={[
+            { value: '', label: 'Terbaru' },
+            { value: 'terlaris', label: 'Terlaris' },
+            { value: 'termurah', label: 'Harga terendah' },
+            { value: 'termahal', label: 'Harga tertinggi' }
+          ]} />
 
           {/* Clear */}
           {hasFilters && (
@@ -469,27 +440,15 @@ export default function CatalogPage() {
           )}
         </div>
 
-        {/* Chip filter aroma */}
-        {accords.length > 0 && (
-          <div className="catalog-accord-chips" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 24 }}>
-            {accords.map(a => {
-              const active = filters.main_accords.toLowerCase() === a.toLowerCase()
-              return (
-                <button key={a}
-                  onClick={() => handleFilterChange('main_accords', active ? '' : a)}
-                  style={{
-                    padding: '7px 14px', borderRadius: 'var(--radius-full)',
-                    fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer',
-                    fontFamily: 'var(--font-sans)',
-                    background: active ? 'rgba(200,16,46,0.12)' : 'var(--bg-card)',
-                    border: `1px solid ${active ? 'rgba(200,16,46,0.4)' : 'var(--border-default)'}`,
-                    color: active ? 'var(--text-primary)' : 'var(--text-muted)',
-                    transition: 'all 0.15s ease'
-                  }}>
-                  {a}
-                </button>
-              )
-            })}
+        {/* Aroma terpilih */}
+        {selectedAccords.length > 0 && (
+          <div className="cat-chips">
+            {selectedAccords.map(a => (
+              <button key={a} className="cat-chip" onClick={() => setSelectedAccords(selectedAccords.filter(x => x !== a))}
+                aria-label={`Hapus filter aroma ${a}`}>
+                {a} <X size={12} />
+              </button>
+            ))}
           </div>
         )}
 

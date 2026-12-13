@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight, ChevronRight, ChevronLeft, MessageCircle, Heart, Droplets } from 'lucide-react'
+import { ArrowRight, ChevronRight, ChevronLeft, Heart, Droplets } from 'lucide-react'
 import api from '../../api/axios'
 import toast from 'react-hot-toast'
 import useAuthStore from '../../store/authStore'
@@ -638,7 +638,6 @@ export default function HomePage() {
   const { isAuthenticated: isLoggedIn, user: authUser } = useAuthStore()
   const [loading, setLoading] = useState(true)
   const [heroVisible, setHeroVisible] = useState(false)
-  const navigate = useNavigate()
 
   const [popularRef, popularInView] = useInView()
   const [newRef, newInView] = useInView()
@@ -952,28 +951,6 @@ export default function HomePage() {
           <Link to="/chatbot" className="cb-btn">Tanya Mincy <ArrowRight size={16} /></Link>
         </div>
       </section>
-
-      {/* ===== FLOATING CHATBOT ===== */}
-      <button
-        onClick={() => navigate('/chatbot')}
-        style={{
-          position: 'fixed', bottom: 28, right: 28,
-          width: 52, height: 52, borderRadius: '50%',
-          background: 'var(--accent-red)', color: 'white',
-          border: '2px solid rgba(255,255,255,0.1)',
-          cursor: 'pointer',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: '1.2rem', zIndex: 50,
-          boxShadow: '0 4px 24px rgba(240,46,41,0.5)',
-          animation: 'pulse-glow-sm 3s ease-in-out infinite',
-          transition: 'transform 0.3s ease'
-        }}
-        onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.12)'}
-        onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
-        title="Konsultasi Parfum"
-      >
-        <MessageCircle size={22} />
-      </button>
 
     </div>
   )

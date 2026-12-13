@@ -247,7 +247,7 @@ const buildFallbackFilter = (message) => {
 };
 
 const formatFallbackReply = (products) => {
-  const intro = 'Maaf Kak, Mincy AI sedang sibuk. ';
+  const intro = 'Maaf Kak, Mincy sedang sibuk. ';
   if (!products.length) {
     return intro + 'Belum ada produk yang cocok dengan kata kunci tadi. Coba sebut aroma (misalnya vanilla, woody, atau segar) atau untuk siapa parfumnya, ya.';
   }
@@ -433,9 +433,9 @@ const chat = async (req, res) => {
   } catch (err) {
     console.error('Gemini AI Error:', err?.message || err);
 
-    let fallbackReply = 'Maaf, Mincy AI sedang tidak tersedia. Silakan coba lagi nanti.';
+    let fallbackReply = 'Maaf, Mincy sedang tidak tersedia. Silakan coba lagi nanti.';
     if (err?.code === 'GEMINI_TIMEOUT') {
-      fallbackReply = 'Mincy AI membutuhkan waktu terlalu lama untuk menjawab. Silakan coba lagi.';
+      fallbackReply = 'Mincy membutuhkan waktu terlalu lama untuk menjawab. Silakan coba lagi.';
     } else if (err?.message?.includes('API_KEY')) {
       fallbackReply = 'Konfigurasi AI bermasalah. Hubungi admin.';
     }

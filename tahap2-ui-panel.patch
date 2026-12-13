@@ -1,0 +1,1105 @@
+diff --git a/backend/src/modules/sysadmin/sysadmin.controller.js b/backend/src/modules/sysadmin/sysadmin.controller.js
+index 1ebeb2a..ba11215 100644
+--- a/backend/src/modules/sysadmin/sysadmin.controller.js
++++ b/backend/src/modules/sysadmin/sysadmin.controller.js
+@@ -6,7 +6,6 @@ const nodemailer = require('nodemailer');
+ const { Op } = require('sequelize');
+ const sequelize = require('../../config/database');
+ const os = require('os');
+-const { getAI, generateText } = require('../chatbot/chatbot.controller');
+ const { getConfig } = require('../../utils/systemConfig');
+ const { writeLog, audit, pickKeys, changes } = require('../../utils/audit');
+ const passport = require('../../config/passport');
+@@ -15,21 +14,37 @@ const passport = require('../../config/passport');
+ const CHECK_TIMEOUT_MS = 10000;
+ const SMTP_TIMEOUTS = { connectionTimeout: CHECK_TIMEOUT_MS, greetingTimeout: CHECK_TIMEOUT_MS, socketTimeout: CHECK_TIMEOUT_MS };
+ 
+-// Helper: cek koneksi ke Gemini lewat jalur yang sama dengan chatbot (model utama + cadangan,
+-// mode API sama). Tanpa tools/pencarian supaya tidak ada biaya tambahan. Throw bila semua gagal.
+-const pingGemini = async () => {
+-  const ai = await getAI();
+-  await generateText(ai, { prompt: 'ping', maxOutputTokens: 64, timeoutMs: CHECK_TIMEOUT_MS });
++// Helper: cek layanan chatbot Mincy (API tim AI) lewat endpoint /health miliknya.
++// Hasil: { status: 'online' | 'offline' | 'not_configured', detail }.
++// Endpoint /health tidak butuh API key, jadi hanya alamat (URL) yang wajib diisi untuk pengecekan ini.
++const normalizeChatbotUrl = (raw) => String(raw || '').trim().replace(/^["']+|["']+$/g, '').replace(/\/+$/, '').replace(/\/api\/chat$/i, '');
++
++const pingChatbot = async () => {
++  const url = normalizeChatbotUrl(await getConfig('CHATBOT_API_URL') || await getConfig('AI_ENDPOINT_URL'));
++  if (!url) return { status: 'not_configured', detail: 'Alamat layanan chatbot belum diisi' };
++  const controller = new AbortController();
++  const timer = setTimeout(() => controller.abort(), CHECK_TIMEOUT_MS);
++  try {
++    const resp = await fetch(`${url}/health`, { signal: controller.signal });
++    if (!resp.ok) return { status: 'offline', detail: `Layanan menjawab HTTP ${resp.status}` };
++    const data = await resp.json().catch(() => ({}));
++    const detail = Number.isFinite(data?.jumlah_parfum) ? `${data.jumlah_parfum} parfum dimuat` : 'Layanan aktif';
++    return { status: 'online', detail };
++  } catch (err) {
++    return { status: 'offline', detail: err?.name === 'AbortError' ? 'Layanan tidak menjawab (timeout)' : 'Layanan tidak dapat dijangkau' };
++  } finally {
++    clearTimeout(timer);
++  }
+ };
+ 
+ // Penulisan log memakai helper bersama (utils/audit.js)
+ const saveLog = writeLog;
+ 
+ // ===== MONITORING =====
+-// Cek SMTP/Gemini membuka koneksi sungguhan, jadi hasilnya di-cache beberapa menit
++// Cek SMTP dan chatbot membuka koneksi sungguhan, jadi hasilnya di-cache beberapa menit
+ // agar polling dashboard tidak terus memanggil layanan eksternal (?force=1 melewati cache).
+ const EXTERNAL_CHECK_TTL_MS = 3 * 60 * 1000;
+-let externalCheckCache = { at: 0, smtp: 'unknown', ai: 'unknown' };
++let externalCheckCache = { at: 0, smtp: 'unknown', chatbot: 'unknown' };
+ 
+ const checkExternalServices = async (force = false) => {
+   if (!force && Date.now() - externalCheckCache.at < EXTERNAL_CHECK_TTL_MS) return externalCheckCache;
+@@ -52,15 +67,14 @@ const checkExternalServices = async (force = false) => {
+     smtp = 'offline';
+   }
+ 
+-  let ai = 'unknown';
++  let chatbot = 'unknown';
+   try {
+-    await pingGemini();
+-    ai = 'online';
++    chatbot = (await pingChatbot()).status;
+   } catch {
+-    ai = 'offline';
++    chatbot = 'offline';
+   }
+ 
+-  externalCheckCache = { at: Date.now(), smtp, ai };
++  externalCheckCache = { at: Date.now(), smtp, chatbot };
+   return externalCheckCache;
+ };
+ 
+@@ -77,10 +91,10 @@ const getSystemStatus = async (req, res) => {
+       dbStatus = 'offline';
+     }
+ 
+-    // Status SMTP dan AI Service (di-cache, lihat checkExternalServices)
++    // Status SMTP dan layanan chatbot (di-cache, lihat checkExternalServices)
+     const external = await checkExternalServices(req.query.force === '1');
+     const smtpStatus = external.smtp;
+-    const aiStatus = external.ai;
++    const chatbotStatus = external.chatbot;
+ 
+     // Uptime
+     const uptimeSeconds = Math.floor(process.uptime());
+@@ -108,7 +122,7 @@ const getSystemStatus = async (req, res) => {
+       status: {
+         database: { status: dbStatus, latency: `${dbLatency}ms` },
+         smtp: { status: smtpStatus },
+-        ai_service: { status: aiStatus },
++        chatbot: { status: chatbotStatus },
+         server: {
+           uptime,
+ 	  uptime_seconds: Math.floor(process.uptime()),
+@@ -159,7 +173,7 @@ const getConfigs = async (req, res) => {
+     const keys = [
+       'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS',
+       'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET',
+-      'GEMINI_API_KEY'
++      'CHATBOT_API_URL', 'CHATBOT_API_KEY'
+     ];
+ 
+     const configs = {};
+@@ -190,7 +204,7 @@ const updateConfigs = async (req, res) => {
+     const allowedKeys = [
+       'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS',
+       'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET',
+-      'GEMINI_API_KEY'
++      'CHATBOT_API_URL', 'CHATBOT_API_KEY'
+     ];
+ 
+     for (const [key, value] of Object.entries(configs)) {
+@@ -243,14 +257,18 @@ const testSmtp = async (req, res) => {
+   }
+ };
+ 
+-const testAiService = async (req, res) => {
++const testChatbot = async (req, res) => {
+   try {
+-    await pingGemini();
+-    await saveLog('info', 'Test koneksi Gemini AI berhasil', 'ai_service', req.user.user_id);
+-    return res.status(200).json({ message: 'Gemini AI online!', status: 'online' });
++    const result = await pingChatbot();
++    if (result.status === 'online') {
++      await saveLog('info', `Test koneksi chatbot berhasil (${result.detail})`, 'chatbot', req.user.user_id);
++      return res.status(200).json({ message: `Layanan chatbot online. ${result.detail}.`, status: 'online' });
++    }
++    await saveLog('warning', `Layanan chatbot ${result.status}: ${result.detail}`, 'chatbot', req.user.user_id);
++    return res.status(400).json({ message: `${result.detail}. Periksa alamat layanan chatbot.`, status: result.status });
+   } catch (err) {
+-    await saveLog('warning', `Gemini AI tidak tersedia: ${err.message}`, 'ai_service', req.user.user_id);
+-    return res.status(400).json({ message: 'Gemini AI tidak dapat dijangkau, cek API key', status: 'offline' });
++    await saveLog('warning', `Test chatbot gagal: ${err.message}`, 'chatbot', req.user.user_id);
++    return res.status(400).json({ message: 'Layanan chatbot tidak dapat dijangkau', status: 'offline' });
+   }
+ };
+ 
+@@ -479,7 +497,7 @@ const setUserRole = async (req, res) => {
+ 
+ module.exports = {
+   getSystemStatus, getSystemLogs,
+-  getConfigs, updateConfigs, testSmtp, testAiService,
++  getConfigs, updateConfigs, testSmtp, testChatbot,
+   getUsers, createUser, updateUser, resetUserPassword,
+   toggleUserStatus, setUserRole
+ };
+\ No newline at end of file
+diff --git a/backend/src/modules/sysadmin/sysadmin.routes.js b/backend/src/modules/sysadmin/sysadmin.routes.js
+index e282069..b365359 100644
+--- a/backend/src/modules/sysadmin/sysadmin.routes.js
++++ b/backend/src/modules/sysadmin/sysadmin.routes.js
+@@ -2,7 +2,7 @@ const express = require('express');
+ const router = express.Router();
+ const {
+   getSystemStatus, getSystemLogs,
+-  getConfigs, updateConfigs, testSmtp, testAiService,
++  getConfigs, updateConfigs, testSmtp, testChatbot,
+   getUsers, createUser, updateUser, resetUserPassword,
+   toggleUserStatus, setUserRole
+ } = require('./sysadmin.controller');
+@@ -18,7 +18,7 @@ router.get('/monitoring/logs', getSystemLogs);
+ router.get('/config', getConfigs);
+ router.put('/config', updateConfigs);
+ router.post('/config/test-smtp', testSmtp);
+-router.post('/config/test-ai', testAiService);
++router.post('/config/test-chatbot', testChatbot);
+ 
+ // Manajemen user
+ router.get('/users', getUsers);
+diff --git a/frontend/src/components/auth/AuthAside.jsx b/frontend/src/components/auth/AuthAside.jsx
+new file mode 100644
+index 0000000..532e425
+--- /dev/null
++++ b/frontend/src/components/auth/AuthAside.jsx
+@@ -0,0 +1,26 @@
++// Panel samping untuk halaman masuk dan daftar. Tanpa gambar atau ikon:
++// huruf serif besar dan piramida aroma (top, heart, base) sebagai motif.
++export default function AuthAside({ title, text, notes }) {
++  return (
++    <aside className="auth-aside" aria-hidden="false">
++      <div className="auth-aside-glow auth-aside-glow-a" aria-hidden="true" />
++      <div className="auth-aside-glow auth-aside-glow-b" aria-hidden="true" />
++
++      <div className="auth-aside-inner">
++        <div className="auth-aside-brand">Decant Temcy</div>
++
++        <h2 className="auth-aside-title">{title}</h2>
++        <p className="auth-aside-text">{text}</p>
++
++        <dl className="auth-notes">
++          {notes.map(([label, value]) => (
++            <div className="auth-note" key={label}>
++              <dt>{label}</dt>
++              <dd>{value}</dd>
++            </div>
++          ))}
++        </dl>
++      </div>
++    </aside>
++  )
++}
+diff --git a/frontend/src/components/layout/AdminLayout.jsx b/frontend/src/components/layout/AdminLayout.jsx
+index 1ce1459..7528c3a 100644
+--- a/frontend/src/components/layout/AdminLayout.jsx
++++ b/frontend/src/components/layout/AdminLayout.jsx
+@@ -2,22 +2,33 @@ import { useState, useRef } from 'react'
+ import { Outlet, Link, useLocation } from 'react-router-dom'
+ import { useResponsiveTables, RESPONSIVE_TABLE_CSS } from './responsiveTables'
+ import { Toaster } from 'react-hot-toast'
+-import { LayoutDashboard, Package, ShoppingBag, BarChart2, Star, Tag, Sparkles, Archive, MapPin, Truck, LogOut, Menu, X } from 'lucide-react'
++import { LayoutDashboard, Package, ShoppingBag, BarChart2, Star, Tag, Lightbulb, Archive, MapPin, Truck, LogOut, Menu, X } from 'lucide-react'
+ import useAuthStore from '../../store/authStore'
+ import api from '../../api/axios'
+ import ThemeToggle from '../common/ThemeToggle'
++import { ConsoleBrand, ConsoleNav } from './ConsoleNav'
+ 
+-const navLinks = [
+-  { to: '/admin', icon: <LayoutDashboard size={16} />, label: 'DASHBOARD', exact: true },
+-  { to: '/admin/products', icon: <Package size={16} />, label: 'PRODUK' },
+-  { to: '/admin/inventory', icon: <Archive size={16} />, label: 'INVENTARIS' },
+-  { to: '/admin/orders', icon: <ShoppingBag size={16} />, label: 'PESANAN' },
+-  { to: '/admin/reviews', icon: <Star size={16} />, label: 'REVIEWS' },
+-  { to: '/admin/vouchers', icon: <Tag size={16} />, label: 'VOUCHER' },
+-  { to: '/admin/stores', icon: <MapPin size={16} />, label: 'CABANG TOKO' },
+-  { to: '/admin/couriers', icon: <Truck size={16} />, label: 'KURIR' },
+-  { to: '/admin/sales-report', icon: <BarChart2 size={16} />, label: 'LAPORAN' },
+-  { to: '/admin/ai-insight', icon: <Sparkles size={16} />, label: 'AI INSIGHT' },
++const navGroups = [
++  { title: 'Ringkasan', items: [
++    { to: '/admin', icon: <LayoutDashboard size={16} />, label: 'Dashboard', exact: true },
++  ] },
++  { title: 'Katalog', items: [
++    { to: '/admin/products', icon: <Package size={16} />, label: 'Produk' },
++    { to: '/admin/inventory', icon: <Archive size={16} />, label: 'Inventaris' },
++  ] },
++  { title: 'Penjualan', items: [
++    { to: '/admin/orders', icon: <ShoppingBag size={16} />, label: 'Pesanan' },
++    { to: '/admin/vouchers', icon: <Tag size={16} />, label: 'Voucher' },
++    { to: '/admin/reviews', icon: <Star size={16} />, label: 'Ulasan' },
++  ] },
++  { title: 'Operasional', items: [
++    { to: '/admin/stores', icon: <MapPin size={16} />, label: 'Cabang toko' },
++    { to: '/admin/couriers', icon: <Truck size={16} />, label: 'Kurir' },
++  ] },
++  { title: 'Analisis', items: [
++    { to: '/admin/sales-report', icon: <BarChart2 size={16} />, label: 'Laporan' },
++    { to: '/admin/ai-insight', icon: <Lightbulb size={16} />, label: 'Insight penjualan' },
++  ] },
+ ]
+ 
+ export default function AdminLayout() {
+@@ -50,43 +61,8 @@ export default function AdminLayout() {
+ 
+   const SidebarContent = () => (
+     <>
+-      {/* Logo */}
+-      <div style={{ padding: '24px 20px', borderBottom: '1px solid var(--border-default)' }}>
+-        <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10 }}
+-          onClick={() => setSidebarOpen(false)}>
+-          <div style={{ width: 32, height: 32, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+-            <img src="/logo.png" alt="DT" style={{ width: 100, height: 100, filter: 'brightness(0) invert(1)', transform: 'scale(2.2)', objectFit: 'contain' }} />
+-          </div>
+-          <div style={{ fontWeight: 900, fontSize: '0.78rem', letterSpacing: '0.1em', textTransform: 'uppercase', lineHeight: 1.2 }}>
+-            <span style={{ color: 'var(--text-primary)' }}>DECANT </span>
+-            <span style={{ color: 'var(--accent-red)' }}>TEMCY</span>
+-          </div>
+-        </Link>
+-        <div style={{ marginTop: 8, fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-red)' }}>
+-          ADMIN PANEL
+-        </div>
+-      </div>
+-
+-      {/* Nav */}
+-      <nav style={{ flex: 1, padding: '12px 0', overflowY: 'auto' }}>
+-        {navLinks.map(({ to, icon, label, exact }) => {
+-          const active = isActive(to, exact)
+-          return (
+-            <Link key={to} to={to} onClick={() => setSidebarOpen(false)} style={{
+-              display: 'flex', alignItems: 'center', gap: 12,
+-              padding: '11px 20px',
+-              color: active ? 'var(--accent-red)' : 'var(--text-muted)',
+-              background: active ? 'rgba(240,46,41,0.08)' : 'transparent',
+-              borderLeft: `3px solid ${active ? 'var(--accent-red)' : 'transparent'}`,
+-              fontWeight: 800, fontSize: '0.68rem',
+-              letterSpacing: '0.15em', textTransform: 'uppercase',
+-              transition: 'all 0.2s ease', textDecoration: 'none'
+-            }}>
+-              {icon} {label}
+-            </Link>
+-          )
+-        })}
+-      </nav>
++      <ConsoleBrand role="Admin toko" onNavigate={() => setSidebarOpen(false)} />
++      <ConsoleNav groups={navGroups} isActive={isActive} onNavigate={() => setSidebarOpen(false)} />
+ 
+       {/* User Info + Logout */}
+       <div style={{ padding: '16px 20px', borderTop: '1px solid var(--border-default)' }}>
+@@ -104,7 +80,7 @@ export default function AdminLayout() {
+               {user?.full_name}
+             </div>
+             <div style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--accent-red)' }}>
+-              ADMIN TOKO
++              Admin toko
+             </div>
+           </div>
+         </div>
+@@ -160,7 +136,7 @@ export default function AdminLayout() {
+       />
+ 
+       {/* Desktop Sidebar */}
+-      <aside className="admin-sidebar-desktop" style={{
++      <aside className="admin-sidebar-desktop" style={{ '--cn-accent': 'var(--accent-red)',
+         width: 240, flexShrink: 0,
+         background: 'var(--bg-card)',
+         borderRight: '1px solid var(--border-default)',
+@@ -205,7 +181,7 @@ export default function AdminLayout() {
+       )}
+ 
+       {/* Mobile Drawer */}
+-      <aside className="admin-sidebar-mobile-drawer" style={{
++      <aside className="admin-sidebar-mobile-drawer" style={{ '--cn-accent': 'var(--accent-red)',
+         position: 'fixed', top: 0, left: 0, bottom: 0, zIndex: 56,
+         width: 240,
+         background: 'var(--bg-card)',
+@@ -223,7 +199,9 @@ export default function AdminLayout() {
+         padding: '36px 36px',
+         minHeight: '100vh', overflowX: 'hidden'
+       }}>
+-        <Outlet />
++        <div className="cn-page" key={location.pathname}>
++          <Outlet />
++        </div>
+       </main>
+     </div>
+   )
+diff --git a/frontend/src/components/layout/ConsoleNav.jsx b/frontend/src/components/layout/ConsoleNav.jsx
+new file mode 100644
+index 0000000..fb7b0e6
+--- /dev/null
++++ b/frontend/src/components/layout/ConsoleNav.jsx
+@@ -0,0 +1,38 @@
++import { Link } from 'react-router-dom'
++
++// Bagian sidebar yang dipakai bersama oleh panel Admin Toko dan SysAdmin:
++// merek, lalu menu yang dikelompokkan. Warna aksen diatur lewat variabel --cn-accent pada <aside>.
++export function ConsoleBrand({ role, onNavigate }) {
++  return (
++    <div className="cn-brand">
++      <Link to="/" className="cn-brand-link" onClick={onNavigate}>
++        <span className="cn-brand-name">Decant Temcy</span>
++      </Link>
++      <span className="cn-role">{role}</span>
++    </div>
++  )
++}
++
++// groups: [{ title, items: [{ to, icon, label, exact }] }]
++export function ConsoleNav({ groups, isActive, onNavigate }) {
++  return (
++    <nav className="cn-nav" aria-label="Menu utama">
++      {groups.map(({ title, items }) => (
++        <div className="cn-group" key={title}>
++          <div className="cn-group-title">{title}</div>
++          {items.map(({ to, icon, label, exact }) => {
++            const active = isActive(to, exact)
++            return (
++              <Link key={to} to={to} onClick={onNavigate}
++                className={`cn-link${active ? ' is-active' : ''}`}
++                aria-current={active ? 'page' : undefined}>
++                {icon}
++                <span>{label}</span>
++              </Link>
++            )
++          })}
++        </div>
++      ))}
++    </nav>
++  )
++}
+diff --git a/frontend/src/components/layout/CustomerLayout.jsx b/frontend/src/components/layout/CustomerLayout.jsx
+index 4c0dd7f..f9dbbb4 100644
+--- a/frontend/src/components/layout/CustomerLayout.jsx
++++ b/frontend/src/components/layout/CustomerLayout.jsx
+@@ -1,17 +1,20 @@
+-import { Outlet } from 'react-router-dom'
++import { Outlet, useLocation } from 'react-router-dom'
+ import Navbar from '../common/Navbar'
+ import Footer from '../common/Footer'
+ import ChatFab from '../common/ChatFab'
+ import AnimatedBackground from '../common/AnimatedBackground'
+ 
+ const CustomerLayout = () => {
++  const { pathname } = useLocation()
+   return (
+     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+       <AnimatedBackground />
+       <div style={{ position: 'relative', zIndex: 1, flex: 1, display: 'flex', flexDirection: 'column' }}>
+         <Navbar />
+         <main style={{ flex: 1 }}>
+-          <Outlet />
++          <div className="cn-page" key={pathname}>
++            <Outlet />
++          </div>
+         </main>
+         <Footer />
+       </div>
+diff --git a/frontend/src/components/layout/SysAdminLayout.jsx b/frontend/src/components/layout/SysAdminLayout.jsx
+index c945e71..1ee0fa8 100644
+--- a/frontend/src/components/layout/SysAdminLayout.jsx
++++ b/frontend/src/components/layout/SysAdminLayout.jsx
+@@ -2,16 +2,21 @@ import { useState, useRef } from 'react'
+ import { Outlet, Link, useLocation } from 'react-router-dom'
+ import { useResponsiveTables, RESPONSIVE_TABLE_CSS } from './responsiveTables'
+ import { Toaster } from 'react-hot-toast'
+-import { LayoutDashboard, Users, Settings, Activity, LogOut, Shield, Menu, X } from 'lucide-react'
++import { LayoutDashboard, Users, Settings, Activity, LogOut, Menu, X } from 'lucide-react'
+ import useAuthStore from '../../store/authStore'
+ import api from '../../api/axios'
+ import ThemeToggle from '../common/ThemeToggle'
++import { ConsoleBrand, ConsoleNav } from './ConsoleNav'
+ 
+-const navLinks = [
+-  { to: '/sysadmin', icon: <LayoutDashboard size={16} />, label: 'DASHBOARD', exact: true },
+-  { to: '/sysadmin/users', icon: <Users size={16} />, label: 'MANAJEMEN AKUN' },
+-  { to: '/sysadmin/config', icon: <Settings size={16} />, label: 'KONFIGURASI' },
+-  { to: '/sysadmin/monitoring', icon: <Activity size={16} />, label: 'MONITORING' },
++const navGroups = [
++  { title: 'Ringkasan', items: [
++    { to: '/sysadmin', icon: <LayoutDashboard size={16} />, label: 'Dashboard', exact: true },
++  ] },
++  { title: 'Sistem', items: [
++    { to: '/sysadmin/users', icon: <Users size={16} />, label: 'Manajemen akun' },
++    { to: '/sysadmin/config', icon: <Settings size={16} />, label: 'Konfigurasi' },
++    { to: '/sysadmin/monitoring', icon: <Activity size={16} />, label: 'Monitoring' },
++  ] },
+ ]
+ 
+ export default function SysAdminLayout() {
+@@ -44,43 +49,8 @@ export default function SysAdminLayout() {
+ 
+   const SidebarContent = () => (
+     <>
+-      {/* Logo */}
+-      <div style={{ padding: '24px 20px', borderBottom: '1px solid var(--border-default)' }}>
+-        <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10 }}
+-          onClick={() => setSidebarOpen(false)}>
+-          <div style={{ width: 32, height: 32, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+-            <img src="/logo.png" alt="DT" style={{ width: 100, height: 100, filter: 'brightness(0) invert(1)', transform: 'scale(2.2)', objectFit: 'contain' }} />
+-          </div>
+-          <div style={{ fontWeight: 900, fontSize: '0.78rem', letterSpacing: '0.1em', textTransform: 'uppercase', lineHeight: 1.2 }}>
+-            <span style={{ color: 'var(--text-primary)' }}>DECANT </span>
+-            <span style={{ color: 'var(--accent-red)' }}>TEMCY</span>
+-          </div>
+-        </Link>
+-        <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#8b5cf6' }}>
+-          <Shield size={11} /> ADMINISTRATOR SISTEM
+-        </div>
+-      </div>
+-
+-      {/* Nav */}
+-      <nav style={{ flex: 1, padding: '12px 0', overflowY: 'auto' }}>
+-        {navLinks.map(({ to, icon, label, exact }) => {
+-          const active = isActive(to, exact)
+-          return (
+-            <Link key={to} to={to} onClick={() => setSidebarOpen(false)} style={{
+-              display: 'flex', alignItems: 'center', gap: 12,
+-              padding: '11px 20px',
+-              color: active ? '#8b5cf6' : 'var(--text-muted)',
+-              background: active ? 'rgba(139,92,246,0.08)' : 'transparent',
+-              borderLeft: `3px solid ${active ? '#8b5cf6' : 'transparent'}`,
+-              fontWeight: 800, fontSize: '0.68rem',
+-              letterSpacing: '0.15em', textTransform: 'uppercase',
+-              transition: 'all 0.2s ease', textDecoration: 'none'
+-            }}>
+-              {icon} {label}
+-            </Link>
+-          )
+-        })}
+-      </nav>
++      <ConsoleBrand role="Administrator sistem" onNavigate={() => setSidebarOpen(false)} />
++      <ConsoleNav groups={navGroups} isActive={isActive} onNavigate={() => setSidebarOpen(false)} />
+ 
+       {/* User Info + Logout */}
+       <div style={{ padding: '16px 20px', borderTop: '1px solid var(--border-default)' }}>
+@@ -154,7 +124,7 @@ export default function SysAdminLayout() {
+       />
+ 
+       {/* Desktop Sidebar */}
+-      <aside className="sysadmin-sidebar-desktop" style={{
++      <aside className="sysadmin-sidebar-desktop" style={{ '--cn-accent': '#8b5cf6',
+         width: 240, flexShrink: 0,
+         background: 'var(--bg-card)',
+         borderRight: '1px solid var(--border-default)',
+@@ -199,7 +169,7 @@ export default function SysAdminLayout() {
+       )}
+ 
+       {/* Mobile Drawer */}
+-      <aside className="sysadmin-sidebar-mobile-drawer" style={{
++      <aside className="sysadmin-sidebar-mobile-drawer" style={{ '--cn-accent': '#8b5cf6',
+         position: 'fixed', top: 0, left: 0, bottom: 0, zIndex: 56,
+         width: 240,
+         background: 'var(--bg-card)',
+@@ -217,7 +187,9 @@ export default function SysAdminLayout() {
+         padding: '36px 36px',
+         minHeight: '100vh', overflowX: 'hidden'
+       }}>
+-        <Outlet />
++        <div className="cn-page" key={location.pathname}>
++          <Outlet />
++        </div>
+       </main>
+     </div>
+   )
+diff --git a/frontend/src/index.css b/frontend/src/index.css
+index b4b86a1..8869f49 100644
+--- a/frontend/src/index.css
++++ b/frontend/src/index.css
+@@ -586,3 +586,97 @@ body { letter-spacing: -0.005em; }
+   .chat-fab, .chat-fab-text, .dd-pop, .dd-chev { transition: none; animation: none; }
+   .chat-fab.is-new::after { animation: none; opacity: 0; }
+ }
++
++
++/* ===== Halaman masuk dan daftar (components/auth/AuthAside.jsx) ===== */
++.auth-aside {
++  width: 480px; flex-shrink: 0; position: relative; overflow: hidden;
++  background: var(--bg-card); border-left: 1px solid var(--border-default);
++  display: flex; align-items: center; padding: 56px 52px;
++}
++.auth-aside-glow { position: absolute; border-radius: 50%; pointer-events: none; }
++.auth-aside-glow-a {
++  top: -140px; right: -120px; width: 460px; height: 460px;
++  background: radial-gradient(circle, rgba(240, 46, 41, 0.12) 0%, transparent 68%);
++  animation: authDrift 14s ease-in-out infinite alternate;
++}
++.auth-aside-glow-b {
++  bottom: -160px; left: -120px; width: 380px; height: 380px;
++  background: radial-gradient(circle, rgba(200, 150, 90, 0.10) 0%, transparent 68%);
++  animation: authDrift 18s ease-in-out infinite alternate-reverse;
++}
++@keyframes authDrift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-34px, 28px, 0); } }
++.auth-aside-inner { position: relative; z-index: 1; width: 100%; }
++.auth-aside-brand {
++  font-family: 'Bodoni Moda', 'Didot', serif; font-size: 0.95rem; letter-spacing: 0.04em;
++  color: var(--text-muted); margin-bottom: 40px; padding-bottom: 16px; border-bottom: 1px solid var(--border-default);
++}
++.auth-aside-title {
++  font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500;
++  font-size: clamp(2.2rem, 3.4vw, 3rem); line-height: 1.08; letter-spacing: -0.01em;
++  color: var(--text-primary); margin: 0 0 20px; text-transform: none;
++}
++.auth-aside-text { color: var(--text-muted); font-size: 0.9rem; line-height: 1.8; max-width: 330px; margin: 0 0 44px; font-weight: 400; }
++.auth-notes { margin: 0; display: grid; gap: 0; }
++.auth-note {
++  display: grid; grid-template-columns: 74px 1fr; align-items: baseline; gap: 16px;
++  padding: 14px 0; border-top: 1px solid var(--border-default);
++}
++.auth-note:last-child { border-bottom: 1px solid var(--border-default); }
++.auth-note dt { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.04em; }
++.auth-note dd { margin: 0; font-family: 'Bodoni Moda', 'Didot', serif; font-size: 1.1rem; color: var(--text-primary); }
++
++/* Form: fokus lebih jelas dan masuk berurutan sekali saat halaman dibuka */
++.auth-left input:focus { box-shadow: 0 0 0 3px rgba(240, 46, 41, 0.14); }
++.auth-stagger > * { animation: authRise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
++.auth-stagger > *:nth-child(2) { animation-delay: 0.07s; }
++.auth-stagger > *:nth-child(3) { animation-delay: 0.14s; }
++.auth-stagger > *:nth-child(4) { animation-delay: 0.21s; }
++.auth-stagger > *:nth-child(5) { animation-delay: 0.28s; }
++@keyframes authRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
++@media (max-width: 768px) { .auth-aside { display: none; } }
++@media (prefers-reduced-motion: reduce) {
++  .auth-aside-glow, .auth-stagger > * { animation: none !important; }
++}
++
++
++/* ===== Kerangka panel Admin Toko dan SysAdmin (components/layout/ConsoleNav.jsx) ===== */
++.cn-brand { padding: 26px 22px 20px; border-bottom: 1px solid var(--border-default); }
++.cn-brand-link { text-decoration: none; display: inline-block; }
++.cn-brand-name { font-family: 'Bodoni Moda', 'Didot', serif; font-size: 1.28rem; font-weight: 500; letter-spacing: 0.01em; color: var(--text-primary); }
++.cn-role {
++  display: inline-block; margin-top: 10px; padding: 3px 10px; border-radius: var(--radius-full);
++  background: color-mix(in srgb, var(--cn-accent, var(--accent-red)) 12%, transparent);
++  color: var(--cn-accent, var(--accent-red)); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em;
++}
++.cn-nav { flex: 1; padding: 10px 12px 14px; overflow-y: auto; }
++.cn-group { margin-top: 14px; }
++.cn-group-title { padding: 6px 12px; font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
++.cn-link {
++  position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin: 1px 0;
++  border-radius: var(--radius-sm); color: var(--text-secondary); text-decoration: none;
++  font-size: 0.85rem; font-weight: 500;
++  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
++}
++.cn-link svg { flex-shrink: 0; opacity: 0.8; }
++.cn-link:hover { background: var(--surface-tint-strong); color: var(--text-primary); transform: translateX(2px); }
++.cn-link:focus-visible { outline: 2px solid var(--cn-accent, var(--accent-red)); outline-offset: -2px; }
++.cn-link.is-active {
++  color: var(--cn-accent, var(--accent-red)); font-weight: 700;
++  background: color-mix(in srgb, var(--cn-accent, var(--accent-red)) 10%, transparent);
++}
++.cn-link.is-active svg { opacity: 1; }
++.cn-link.is-active::before {
++  content: ''; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0;
++  background: var(--cn-accent, var(--accent-red));
++}
++
++/* Isi halaman panel: muncul halus saat berpindah halaman */
++.cn-page { animation: cnPage 0.35s ease-out both; }
++@keyframes cnPage { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
++@media (prefers-reduced-motion: reduce) { .cn-page { animation: none; } .cn-link { transition: none; } .cn-link:hover { transform: none; } }
++
++/* Gerak dikurangi: hormati pengaturan sistem pengguna di seluruh situs */
++@media (prefers-reduced-motion: reduce) {
++  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
++}
+diff --git a/frontend/src/pages/admin/AdminAIInsight.jsx b/frontend/src/pages/admin/AdminAIInsight.jsx
+index 9839a13..ab621fd 100644
+--- a/frontend/src/pages/admin/AdminAIInsight.jsx
++++ b/frontend/src/pages/admin/AdminAIInsight.jsx
+@@ -1,5 +1,5 @@
+ import { useState, useEffect } from 'react'
+-import { Sparkles, TrendingUp, Package, Users, ShoppingBag, RefreshCw } from 'lucide-react'
++import { Lightbulb, TrendingUp, Package, Users, ShoppingBag, RefreshCw } from 'lucide-react'
+ import api from '../../api/axios'
+ import toast from 'react-hot-toast'
+ 
+@@ -157,7 +157,7 @@ export default function AdminAIInsight() {
+     }
+   }
+ 
+-  // Parse insight text jadi sections. Toleran terhadap format balasan AI:
++  // Parse insight text jadi sections. Toleran terhadap format teks:
+   // "**JUDUL**", "1. JUDUL", "## JUDUL", "**1. JUDUL** (keterangan)" dianggap judul yang sama.
+   const INSIGHT_HEADINGS = ['RINGKASAN PERFORMA', 'INSIGHT UTAMA', 'REKOMENDASI AKSI', 'PERINGATAN/PERHATIAN']
+ 
+@@ -198,7 +198,7 @@ export default function AdminAIInsight() {
+ 
+   const sectionIcons = {
+     'RINGKASAN PERFORMA': <TrendingUp size={16} />,
+-    'INSIGHT UTAMA': <Sparkles size={16} />,
++    'INSIGHT UTAMA': <Lightbulb size={16} />,
+     'REKOMENDASI AKSI': <Package size={16} />,
+     'PERINGATAN/PERHATIAN': <ShoppingBag size={16} />
+   }
+@@ -271,7 +271,7 @@ export default function AdminAIInsight() {
+             fontSize: '0.62rem', fontWeight: 800,
+             letterSpacing: '0.22em', textTransform: 'uppercase',
+             color: 'var(--accent-red)', marginBottom: 8
+-          }}>Analitik Cerdas</div>
++          }}>Analitik penjualan</div>
+           <h1 className="ai-h1">INSIGHT PENJUALAN</h1>
+           {lastGenerated && (
+             <div style={{
+@@ -292,7 +292,7 @@ export default function AdminAIInsight() {
+           }}>
+           {generating
+             ? <><RefreshCw size={14} style={{ animation: 'rotate-slow 1s linear infinite' }} /> GENERATING...</>
+-            : <><Sparkles size={14} /> GENERATE INSIGHT</>
++            : <><Lightbulb size={14} /> GENERATE INSIGHT</>
+           }
+         </button>
+       </div>
+@@ -336,7 +336,7 @@ export default function AdminAIInsight() {
+         ))}
+       </div>
+ 
+-      {/* AI Insight Result */}
++      {/* Hasil insight */}
+       {!insight ? (
+         <div style={{
+           background: 'var(--bg-card)',
+@@ -351,7 +351,7 @@ export default function AdminAIInsight() {
+             display: 'flex', alignItems: 'center', justifyContent: 'center',
+             margin: '0 auto 20px'
+           }}>
+-            <Sparkles size={28} style={{ color: 'var(--accent-red)' }} />
++            <Lightbulb size={28} style={{ color: 'var(--accent-red)' }} />
+           </div>
+           <h3 style={{
+             fontWeight: 900, fontSize: '1rem',
+@@ -373,14 +373,14 @@ export default function AdminAIInsight() {
+               borderRadius: 'var(--radius-sm)', border: 'none', cursor: 'pointer',
+               boxShadow: '0 4px 14px rgba(240,46,41,0.3)'
+             }}>
+-            <Sparkles size={15} /> GENERATE INSIGHT SEKARANG
++            <Lightbulb size={15} /> GENERATE INSIGHT SEKARANG
+           </button>
+         </div>
+       ) : (
+         <div className="ai-insight-grid">
+           {sections.map((section, i) => {
+             const color = sectionColors[section.title] || 'var(--accent-red)'
+-            const icon = sectionIcons[section.title] || <Sparkles size={16} />
++            const icon = sectionIcons[section.title] || <Lightbulb size={16} />
+             return (
+               <div key={i} style={{
+                 background: 'var(--bg-card)',
+diff --git a/frontend/src/pages/auth/LoginPage.jsx b/frontend/src/pages/auth/LoginPage.jsx
+index aba4ccd..6b7ff1e 100644
+--- a/frontend/src/pages/auth/LoginPage.jsx
++++ b/frontend/src/pages/auth/LoginPage.jsx
+@@ -6,6 +6,7 @@ import api from '../../api/axios'
+ import useAuthStore from '../../store/authStore'
+ import toast from 'react-hot-toast'
+ import { API_BASE } from '../../config/env'
++import AuthAside from '../../components/auth/AuthAside'
+ 
+ export default function LoginPage() {
+   const [searchParams] = useSearchParams()
+@@ -72,7 +73,6 @@ export default function LoginPage() {
+     <div style={{ minHeight: '100vh', display: 'flex', background: 'var(--bg-primary)' }}>
+       <style>{`
+         @media (max-width: 768px) {
+-          .login-right-panel { display: none !important; }
+           .login-left-panel { padding: 32px 20px !important; }
+           .login-h1 { font-size: 1.5rem !important; }
+           .login-form-inner { max-width: 100% !important; }
+@@ -80,7 +80,7 @@ export default function LoginPage() {
+       `}</style>
+ 
+       {/* Left Panel */}
+-      <div className="login-left-panel" style={{
++      <div className="login-left-panel auth-left" style={{
+         flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
+         padding: '48px 32px', position: 'relative'
+       }}>
+@@ -89,7 +89,7 @@ export default function LoginPage() {
+           background: 'radial-gradient(ellipse at 30% 50%, rgba(240,46,41,0.08) 0%, transparent 60%)'
+         }} />
+ 
+-        <div className="login-form-inner" style={{ width: '100%', maxWidth: 400, position: 'relative', zIndex: 1 }}>
++        <div className="login-form-inner auth-stagger" style={{ width: '100%', maxWidth: 400, position: 'relative', zIndex: 1 }}>
+ 
+           {/* Logo */}
+           <Link to="/" style={{
+@@ -286,76 +286,11 @@ export default function LoginPage() {
+       </div>
+ 
+       {/* Right Panel */}
+-      <div className="login-right-panel" style={{
+-        width: 480, background: 'var(--bg-card)',
+-        borderLeft: '1px solid var(--border-default)',
+-        display: 'flex', flexDirection: 'column',
+-        alignItems: 'center', justifyContent: 'center',
+-        padding: 48, position: 'relative', overflow: 'hidden'
+-      }}>
+-        <div style={{
+-          position: 'absolute', top: -100, right: -100,
+-          width: 400, height: 400, borderRadius: '50%',
+-          background: 'radial-gradient(circle, rgba(240,46,41,0.08) 0%, transparent 70%)',
+-          animation: 'float 6s ease-in-out infinite'
+-        }} />
+-        <div style={{
+-          position: 'absolute', bottom: -80, left: -80,
+-          width: 300, height: 300, borderRadius: '50%',
+-          background: 'radial-gradient(circle, rgba(162,18,14,0.06) 0%, transparent 70%)',
+-          animation: 'float 8s ease-in-out infinite reverse'
+-        }} />
+-
+-        <div style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
+-          <div style={{ fontSize: '4rem', marginBottom: 24, animation: 'float 4s ease-in-out infinite' }}>
+-            🧴
+-          </div>
+-          <h2 style={{
+-            fontSize: '1.6rem', fontWeight: 900,
+-            letterSpacing: '-0.02em', textTransform: 'uppercase', marginBottom: 16
+-          }}>
+-            PREMIUM<br />
+-            <span style={{ color: 'var(--accent-red)' }}>PARFUM DECANT</span>
+-          </h2>
+-          <p style={{
+-            color: 'var(--text-muted)', fontSize: '0.85rem',
+-            lineHeight: 1.9, maxWidth: 280, margin: '0 auto 40px', fontWeight: 400
+-          }}>
+-            Masuk untuk menyimpan favorit, melacak pesanan, dan mendapat rekomendasi sesuai preferensimu.
+-          </p>
+-
+-          <div style={{ display: 'flex', gap: 0 }}>
+-            {[
+-              { value: '50+', label: 'PRODUK' },
+-              { value: '10+', label: 'BRAND' },
+-              { value: '100%', label: 'ORIGINAL' }
+-            ].map(({ value, label }, i) => (
+-              <div key={label} style={{
+-                flex: 1, padding: '16px 8px',
+-                background: 'var(--bg-elevated)',
+-                borderRadius: i === 0
+-                  ? 'var(--radius-sm) 0 0 var(--radius-sm)'
+-                  : i === 2
+-                  ? '0 var(--radius-sm) var(--radius-sm) 0'
+-                  : 'none',
+-                border: '1px solid var(--border-default)',
+-                borderLeft: i === 0 ? '1px solid var(--border-default)' : 'none',
+-                textAlign: 'center'
+-              }}>
+-                <div style={{
+-                  fontSize: '1.2rem', fontWeight: 900,
+-                  color: 'var(--accent-red)', letterSpacing: '-0.02em'
+-                }}>{value}</div>
+-                <div style={{
+-                  fontSize: '0.55rem', fontWeight: 800,
+-                  letterSpacing: '0.18em', color: 'var(--text-muted)',
+-                  textTransform: 'uppercase', marginTop: 4
+-                }}>{label}</div>
+-              </div>
+-            ))}
+-          </div>
+-        </div>
+-      </div>
++      <AuthAside
++        title={<>Wangi favoritmu, dalam ukuran yang pas.</>}
++        text="Masuk untuk menyimpan favorit, melacak pesanan, dan mendapat rekomendasi sesuai selera wangimu."
++        notes={[['Top', 'Bergamot'], ['Heart', 'Jasmine'], ['Base', 'Oud']]}
++      />
+     </div>
+   )
+ }
+\ No newline at end of file
+diff --git a/frontend/src/pages/auth/RegisterPage.jsx b/frontend/src/pages/auth/RegisterPage.jsx
+index 1621f76..fca0c2c 100644
+--- a/frontend/src/pages/auth/RegisterPage.jsx
++++ b/frontend/src/pages/auth/RegisterPage.jsx
+@@ -1,8 +1,9 @@
+ import { useState } from 'react'
+ import { Link, useNavigate } from 'react-router-dom'
+-import { Eye, EyeOff, ArrowRight, ArrowLeft, Check, Droplets, SlidersHorizontal } from 'lucide-react'
++import { Eye, EyeOff, ArrowRight, ArrowLeft, Check } from 'lucide-react'
+ import api from '../../api/axios'
+ import toast from 'react-hot-toast'
++import AuthAside from '../../components/auth/AuthAside'
+ 
+ const AROMA_OPTIONS = [
+   { value: 'Floral', label: 'FLORAL', desc: 'Bunga, mawar, melati' },
+@@ -63,13 +64,12 @@ export default function RegisterPage() {
+     }}>
+       <style>{`
+         @media (max-width: 768px) {
+-          .register-right-panel { display: none !important; }
+           .register-left-panel { padding: 32px 20px !important; }
+           .register-h1 { font-size: 1.5rem !important; }
+         }
+       `}</style>
+       {/* Left — Form */}
+-      <div className="register-left-panel" style={{
++      <div className="register-left-panel auth-left" style={{
+         flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
+         padding: '48px 32px', position: 'relative', overflowY: 'auto'
+       }}>
+@@ -78,7 +78,7 @@ export default function RegisterPage() {
+           background: 'radial-gradient(ellipse at 30% 50%, rgba(240,46,41,0.06) 0%, transparent 60%)'
+         }} />
+ 
+-        <div style={{ width: '100%', maxWidth: 420, position: 'relative', zIndex: 1 }}>
++        <div className="auth-stagger" style={{ width: '100%', maxWidth: 420, position: 'relative', zIndex: 1 }}>
+ 
+           {/* Logo */}
+           <Link to="/" style={{
+@@ -341,45 +341,15 @@ export default function RegisterPage() {
+       </div>
+ 
+       {/* Right Panel */}
+-      <div className="register-right-panel" style={{
+-        width: 480, background: 'var(--bg-card)',
+-        borderLeft: '1px solid var(--border-default)',
+-        display: 'flex', flexDirection: 'column',
+-        alignItems: 'center', justifyContent: 'center',
+-        padding: 48, position: 'relative', overflow: 'hidden'
+-      }}>
+-        <div style={{
+-          position: 'absolute', top: -100, right: -100,
+-          width: 400, height: 400, borderRadius: '50%',
+-          background: 'radial-gradient(circle, rgba(240,46,41,0.08) 0%, transparent 70%)',
+-          animation: 'float 6s ease-in-out infinite'
+-        }} />
+-
+-        <div style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
+-          <div style={{ fontSize: '3.5rem', marginBottom: 24, animation: 'float 4s ease-in-out infinite' }}>
+-            {step === 1 ? <Droplets size={56} strokeWidth={1.5} style={{ color: 'var(--accent-red)' }} /> : <SlidersHorizontal size={56} strokeWidth={1.5} style={{ color: 'var(--accent-red)' }} />}
+-          </div>
+-          <h2 style={{
+-            fontSize: '1.5rem', fontWeight: 900,
+-            letterSpacing: '-0.02em', textTransform: 'uppercase', marginBottom: 16
+-          }}>
+-            {step === 1 ? (
+-              <>BERGABUNG<br /><span style={{ color: 'var(--accent-red)' }}>BERSAMA KAMI</span></>
+-            ) : (
+-              <>REKOMENDASI<br /><span style={{ color: 'var(--accent-red)' }}>PERSONAL</span></>
+-            )}
+-          </h2>
+-          <p style={{
+-            color: 'var(--text-muted)', fontSize: '0.85rem',
+-            lineHeight: 1.9, maxWidth: 280, margin: '0 auto',
+-            fontWeight: 400
+-          }}>
+-            {step === 1
+-              ? 'Daftar sekarang dan temukan parfum yang tepat untukmu dengan bantuan AI.'
+-              : 'Data preferensimu akan digunakan untuk memberikan rekomendasi parfum yang personal dan relevan.'}
+-          </p>
+-        </div>
+-      </div>
++      <AuthAside
++        title={step === 1 ? <>Temukan wangi yang terasa seperti kamu.</> : <>Ceritakan seleramu, kami carikan padanannya.</>}
++        text={step === 1
++          ? 'Daftar untuk belanja decant 1 sampai 5 ml, menyimpan favorit, dan berkonsultasi dengan Mincy.'
++          : 'Preferensimu dipakai untuk menyusun rekomendasi parfum yang lebih relevan. Bisa diubah kapan saja di profil.'}
++        notes={step === 1
++          ? [['Top', 'Citrus'], ['Heart', 'Floral'], ['Base', 'Woody']]
++          : [['Gender', 'Pria, wanita, unisex'], ['Aroma', 'Delapan keluarga'], ['Tahan', 'Ringan sampai pekat']]}
++      />
+     </div>
+   )
+ }
+\ No newline at end of file
+diff --git a/frontend/src/pages/customer/HomePage.jsx b/frontend/src/pages/customer/HomePage.jsx
+index b77da9a..e08bdfe 100644
+--- a/frontend/src/pages/customer/HomePage.jsx
++++ b/frontend/src/pages/customer/HomePage.jsx
+@@ -768,7 +768,7 @@ export default function HomePage() {
+           .home-new-section { padding: 36px 16px !important; }
+           .home-cats-section { padding: 36px 16px !important; }
+           .home-cats-section-title { font-size: 1.2rem !important; }
+-          /* AI Banner */
++          /* Banner konsultasi Mincy */
+           .home-ai-section { padding: 0 16px 36px !important; }
+           .home-ai-inner { padding: 24px 18px !important; flex-direction: column !important; gap: 20px !important; }
+           .home-ai-title { font-size: 1.2rem !important; }
+diff --git a/frontend/src/pages/sysadmin/SysAdminConfig.jsx b/frontend/src/pages/sysadmin/SysAdminConfig.jsx
+index 35b31e6..4097d52 100644
+--- a/frontend/src/pages/sysadmin/SysAdminConfig.jsx
++++ b/frontend/src/pages/sysadmin/SysAdminConfig.jsx
+@@ -1,5 +1,5 @@
+ import { useState, useEffect } from 'react'
+-import { Mail, Globe, Bot, Save, Wifi, WifiOff, Eye, EyeOff } from 'lucide-react'
++import { Mail, Globe, MessageCircle, Save, Wifi, WifiOff, Eye, EyeOff } from 'lucide-react'
+ import api from '../../api/axios'
+ import toast from 'react-hot-toast'
+ 
+@@ -53,12 +53,12 @@ export default function SysAdminConfig() {
+     setTestingAi(true)
+     setAiResult(null)
+     try {
+-      const res = await api.post('/sysadmin/config/test-ai')
++      const res = await api.post('/sysadmin/config/test-chatbot')
+       setAiResult({ ok: true, message: res.data.message })
+       toast.success(res.data.message)
+     } catch (err) {
+-      setAiResult({ ok: false, message: err.response?.data?.message || 'AI Service tidak tersedia' })
+-      toast.error(err.response?.data?.message || 'AI Service tidak tersedia')
++      setAiResult({ ok: false, message: err.response?.data?.message || 'Layanan chatbot tidak tersedia' })
++      toast.error(err.response?.data?.message || 'Layanan chatbot tidak tersedia')
+     } finally { setTestingAi(false) }
+   }
+ 
+@@ -257,16 +257,16 @@ export default function SysAdminConfig() {
+         </div>
+       </div>
+ 
+-      {/* AI Service Config */}
++      {/* Layanan Chatbot Mincy */}
+       <div style={sectionStyle}>
+         <div className="syscfg-section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, paddingBottom: 14, borderBottom: '1px solid var(--border-default)' }}>
+           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+             <div style={{ width: 36, height: 36, borderRadius: 'var(--radius-sm)', background: 'rgba(139,92,246,0.1)', color: '#8b5cf6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+-              <Bot size={18} />
++              <MessageCircle size={18} />
+             </div>
+             <div>
+-              <div style={{ fontWeight: 800, fontSize: '0.88rem' }}>AI Service (Gemini)</div>
+-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 400 }}>API key Google Gemini untuk chatbot rekomendasi</div>
++              <div style={{ fontWeight: 800, fontSize: '0.88rem' }}>Layanan Chatbot Mincy</div>
++              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 400 }}>Alamat dan kunci akses layanan konsultasi parfum</div>
+             </div>
+           </div>
+           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+@@ -284,24 +284,41 @@ export default function SysAdminConfig() {
+                 fontWeight: 800, fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                 cursor: testingAi ? 'not-allowed' : 'pointer', transition: 'all 0.2s ease'
+               }}>
+-              {testingAi ? 'TESTING...' : 'TEST KONEKSI'}
++              {testingAi ? 'MENGECEK...' : 'TEST KONEKSI'}
+             </button>
+           </div>
+         </div>
+ 
+-        <div>
+-          <label style={labelStyle}>Gemini API Key</label>
+-          <div style={{ position: 'relative' }}>
+-            <input type={showPass.GEMINI_API_KEY ? 'text' : 'password'} value={form.GEMINI_API_KEY || ''}
+-              onChange={e => setForm(prev => ({ ...prev, GEMINI_API_KEY: e.target.value }))}
+-              placeholder="Tempel API key dari Google AI Studio" style={{ ...inputStyle, paddingRight: 44 }}
++        {aiResult && (
++          <div style={{ marginBottom: 14, fontSize: '0.78rem', fontWeight: 600, color: aiResult.ok ? '#22c55e' : '#ef4444' }}>
++            {aiResult.message}
++          </div>
++        )}
++
++        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
++          <div>
++            <label style={labelStyle}>Alamat layanan (URL)</label>
++            <input type="text" value={form.CHATBOT_API_URL || ''}
++              onChange={e => setForm(prev => ({ ...prev, CHATBOT_API_URL: e.target.value }))}
++              placeholder="http://chatbot:8000" style={inputStyle}
+               onFocus={e => e.target.style.borderColor = '#8b5cf6'}
+               onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+             />
+-            <button type="button" onClick={() => toggleShowPass('GEMINI_API_KEY')}
+-              style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
+-              {showPass.GEMINI_API_KEY ? <EyeOff size={15} /> : <Eye size={15} />}
+-            </button>
++          </div>
++          <div>
++            <label style={labelStyle}>API key</label>
++            <div style={{ position: 'relative' }}>
++              <input type={showPass.CHATBOT_API_KEY ? 'text' : 'password'} value={form.CHATBOT_API_KEY || ''}
++                onChange={e => setForm(prev => ({ ...prev, CHATBOT_API_KEY: e.target.value }))}
++                placeholder="Kunci akses dari tim chatbot" style={{ ...inputStyle, paddingRight: 44 }}
++                onFocus={e => e.target.style.borderColor = '#8b5cf6'}
++                onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
++              />
++              <button type="button" onClick={() => toggleShowPass('CHATBOT_API_KEY')}
++                style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
++                {showPass.CHATBOT_API_KEY ? <EyeOff size={15} /> : <Eye size={15} />}
++              </button>
++            </div>
+           </div>
+         </div>
+ 
+@@ -310,9 +327,9 @@ export default function SysAdminConfig() {
+           background: 'rgba(139,92,246,0.06)',
+           border: '1px solid rgba(139,92,246,0.15)',
+           borderRadius: 'var(--radius-sm)',
+-          fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 400
++          fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 400, lineHeight: 1.6
+         }}>
+-          💡 Chatbot Mincy AI memakai model Gemini yang diatur lewat <code>GEMINI_MODEL</code> di server (dengan model cadangan otomatis). Tidak perlu URL endpoint, cukup API key. Kalau kolom ini dikosongkan, sistem pakai <code>GEMINI_API_KEY</code> dari file .env server. Setelah simpan, klik TEST KONEKSI.
++          Mincy dijalankan oleh layanan chatbot terpisah yang menjawab dengan aturan dan klasifikasi maksud pesan, lalu web menambahkan data produk dari database. Isi alamat layanan dan API key, simpan, lalu klik TEST KONEKSI (tes memeriksa alamat saja). Kalau kolom dikosongkan, sistem memakai <code>CHATBOT_API_URL</code> dan <code>CHATBOT_API_KEY</code> dari file .env server. Bila layanan mati, Mincy tetap menjawab dengan rekomendasi dari katalog.
+         </div>
+       </div>
+     </div>
+diff --git a/frontend/src/pages/sysadmin/SysAdminDashboard.jsx b/frontend/src/pages/sysadmin/SysAdminDashboard.jsx
+index ce9211a..ccd30b0 100644
+--- a/frontend/src/pages/sysadmin/SysAdminDashboard.jsx
++++ b/frontend/src/pages/sysadmin/SysAdminDashboard.jsx
+@@ -1,5 +1,5 @@
+ import { useState, useEffect, useRef } from 'react'
+-import { Database, Mail, Bot, Server, Users, Clock, Shield } from 'lucide-react'
++import { Database, Mail, MessageCircle, Server, Users, Clock, Shield } from 'lucide-react'
+ import api from '../../api/axios'
+ import toast from 'react-hot-toast'
+ 
+@@ -73,6 +73,7 @@ export default function SysAdminDashboard() {
+   const getStatusLabel = (s) => {
+     if (s === 'online') return 'ONLINE'
+     if (s === 'offline') return 'OFFLINE'
++    if (s === 'not_configured') return 'BELUM DIATUR'
+     return 'UNKNOWN'
+   }
+ 
+@@ -102,9 +103,9 @@ export default function SysAdminDashboard() {
+       color: '#f59e0b'
+     },
+     {
+-      label: 'AI SERVICE',
+-      icon: <Bot size={20} />,
+-      status: status?.status?.ai_service?.status,
++      label: 'CHATBOT MINCY',
++      icon: <MessageCircle size={20} />,
++      status: status?.status?.chatbot?.status,
+       color: '#8b5cf6'
+     }
+   ]
+diff --git a/frontend/src/pages/sysadmin/SysAdminMonitoring.jsx b/frontend/src/pages/sysadmin/SysAdminMonitoring.jsx
+index cda4653..20af842 100644
+--- a/frontend/src/pages/sysadmin/SysAdminMonitoring.jsx
++++ b/frontend/src/pages/sysadmin/SysAdminMonitoring.jsx
+@@ -1,5 +1,5 @@
+ import { useState, useEffect } from 'react'
+-import { Activity, RefreshCw, Database, Mail, Bot, Server, AlertTriangle, Info, X } from 'lucide-react'
++import { Activity, RefreshCw, Database, Mail, MessageCircle, Server, AlertTriangle, Info, X } from 'lucide-react'
+ import api from '../../api/axios'
+ import toast from 'react-hot-toast'
+ 
+@@ -76,7 +76,7 @@ export default function SysAdminMonitoring() {
+   const services = [
+     { label: 'Database', icon: <Database size={16} />, key: 'database', color: '#3b82f6', extra: status?.status?.database?.latency },
+     { label: 'SMTP Email', icon: <Mail size={16} />, key: 'smtp', color: '#f59e0b' },
+-    { label: 'AI Service', icon: <Bot size={16} />, key: 'ai_service', color: '#8b5cf6' },
++    { label: 'Chatbot Mincy', icon: <MessageCircle size={16} />, key: 'chatbot', color: '#8b5cf6' },
+   ]
+ 
+   // Skeleton card
+@@ -190,7 +190,7 @@ export default function SysAdminMonitoring() {
+                         animation: s === 'online' ? 'pulse-glow-sm 2s infinite' : 'none'
+                       }} />
+                       <span style={{ fontWeight: 900, fontSize: '0.85rem', color: getStatusColor(s) }}>
+-                        {s === 'online' ? 'ONLINE' : s === 'offline' ? 'OFFLINE' : 'UNKNOWN'}
++                        {s === 'online' ? 'ONLINE' : s === 'offline' ? 'OFFLINE' : s === 'not_configured' ? 'BELUM DIATUR' : 'UNKNOWN'}
+                       </span>
+                     </div>
+                     {extra && <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: 2 }}>Latency: {extra}</div>}

@@ -40,7 +40,11 @@ const getProducts = async (req, res) => {
 
     if (gender) where.gender = gender;
     if (concentration) where.concentration = concentration;
-    if (main_accords) where.main_accords = { [Op.iLike]: `%${main_accords}%` };
+    if (main_accords) {
+      // Boleh lebih dari satu aroma, dipisah koma; produk harus memuat semuanya.
+      const accordList = String(main_accords).split(',').map(a => a.trim()).filter(Boolean);
+      if (accordList.length) where[Op.and] = accordList.map(a => ({ main_accords: { [Op.iLike]: `%${a}%` } }));
+    }
     if (min_price) where.price_1ml = { [Op.gte]: parseInt(min_price) };
     if (max_price) where.price_1ml = { ...where.price_1ml, [Op.lte]: parseInt(max_price) };
 

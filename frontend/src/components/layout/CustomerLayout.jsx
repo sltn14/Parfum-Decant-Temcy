@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import Navbar from '../common/Navbar'
 import Footer from '../common/Footer'
+import ChatFab from '../common/ChatFab'
 import AnimatedBackground from '../common/AnimatedBackground'
 
 const CustomerLayout = () => {
@@ -14,6 +15,7 @@ const CustomerLayout = () => {
         </main>
         <Footer />
       </div>
+      <ChatFab />
     </div>
   )
 }
