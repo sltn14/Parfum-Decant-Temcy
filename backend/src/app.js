@@ -84,6 +84,17 @@ app.use(helmet({
 // Raw body untuk webhook Midtrans
 app.use('/api/orders/webhook', express.raw({ type: 'application/json' }));
 
+// Pemeriksaan kesehatan untuk Docker/monitoring: 200 bila server dan database menjawab, 503 bila tidak.
+// Sengaja sebelum CORS/session dan tidak membuka detail apa pun.
+app.get('/api/health', async (req, res) => {
+  try {
+    await sequelize.query('SELECT 1');
+    return res.status(200).json({ status: 'ok' });
+  } catch {
+    return res.status(503).json({ status: 'unavailable' });
+  }
+});
+
 app.use(cors({
   origin: process.env.CLIENT_URL,
   credentials: true

@@ -1,4 +1,4 @@
-// Buat akun responden SUS (15 pelanggan + 5 admin) di database DEMO.
+// Buat akun responden SUS (25 pelanggan + 5 admin) di database DEMO.
 // Pelanggan mendapat satu pesanan berstatus delivered (agar tugas ulasan bisa dikerjakan).
 //   ALLOW_RESPONDEN_DATA=true node scripts/create_respondent_accounts.js
 // Kata sandi acak ditulis ke CSV di LUAR repositori (default %USERPROFILE%\demo_db\resp_kredensial.csv),
@@ -28,7 +28,7 @@ const Order = require('../src/modules/orders/order.model');
 const OrderItem = require('../src/modules/orders/order_item.model');
 
 const DOMAIN = 'responden.decanttemcy.test';
-const N_CUST = 15, N_ADMIN = 5;
+const N_CUST = 25, N_ADMIN = 5;
 const ALPHA = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const pwd = () => Array.from(crypto.randomBytes(10), b => ALPHA[b % ALPHA.length]).join('');
 const nn = (i) => String(i).padStart(2, '0');

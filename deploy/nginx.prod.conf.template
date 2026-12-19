@@ -42,8 +42,8 @@ server {
   add_header Referrer-Policy           "strict-origin-when-cross-origin" always;
   add_header X-Frame-Options           "SAMEORIGIN" always;
 
-  # Unggah gambar produk/avatar (multer); sesuaikan dengan batas di backend
-  client_max_body_size 6m;
+  # Unggah gambar produk/avatar (multer) dan foto scan mobile (batas Multer: 2 MB avatar, 5 MB produk/scan)
+  client_max_body_size 10m;
 
   gzip on;
   gzip_types text/css application/javascript application/json image/svg+xml;
@@ -70,6 +70,32 @@ server {
   # Gambar unggahan
   location /uploads/ {
     proxy_pass $backend;
+  }
+
+  # ---- Aplikasi mobile (layanan opsional, compose --profile mobile) ----
+  # Rute internal katalog ComVis: tidak boleh diakses dari internet. Prefix yang lebih panjang
+  # menang atas /mobile-api/ di bawah. Nginx menormalkan // dan %-encoding sebelum mencocokkan.
+  location /mobile-api/api/internal/ {
+    return 404;
+  }
+
+  # /mobile-api/api/products -> /api/products di mobile-backend. Variabel + resolver membuat Nginx
+  # tetap hidup walau mobile-backend belum jalan (hanya rute ini yang 502).
+  set $mobile http://mobile-backend:5000;
+  location /mobile-api/ {
+    rewrite ^/mobile-api/(.*)$ /$1 break;
+    proxy_pass $mobile;
+    proxy_read_timeout 130s;   # scan OCR: timeout klien 130 dtk, ComVis 120 dtk
+    proxy_send_timeout 130s;
+  }
+
+  # Berkas unduhan (APK untuk responden SUS). Taruh berkas di ./downloads pada server.
+  location /downloads/ {
+    alias /usr/share/nginx/downloads/;
+    autoindex off;
+    add_header Strict-Transport-Security "max-age=86400" always;
+    add_header Content-Disposition "attachment";
+    add_header X-Content-Type-Options "nosniff" always;
   }
 
   # Socket.io (notifikasi real-time): wajib upgrade WebSocket

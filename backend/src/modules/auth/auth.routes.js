@@ -6,6 +6,7 @@ const passport = require('../../config/passport');
 const { isGoogleReady } = require('../../config/passport');
 const jwt = require('jsonwebtoken');
 const { rateLimit } = require('../../middleware/rateLimit.middleware');
+const { googleMobile } = require('./googleMobile.controller');
 
 // Batasi percobaan berulang pada endpoint sensitif
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 20, message: 'Terlalu banyak percobaan, coba lagi nanti' });
@@ -17,6 +18,8 @@ router.post('/reset-password', authLimiter, resetPassword);
 router.post('/register', authLimiter, register);
 router.post('/login', authLimiter, login);
 router.post('/logout', logout);
+// Login Google dari aplikasi mobile (body: { idToken }), balasan { token, user } seperti /login
+router.post('/google/mobile', authLimiter, googleMobile);
 router.get('/me', authenticate, getMe);
 
 // Google OAuth routes

@@ -1,9 +1,15 @@
 backups/
 deploy/certs/
 
+# repo layanan mobile (clone terpisah) dan berkas unduhan di server
+mobile-services/
+downloads/
+
 # data uji beban
 tokens.csv
 backend/scripts/.stock_backup.json
 backend/uploads/payments/
 backend/uploads/avatars/
 *.patch
+
+deploy/certs*/
