@@ -5,16 +5,17 @@ import api from '../../api/axios'
 import toast from 'react-hot-toast'
 import AdminContactCard from '../../components/common/AdminContactCard'
 
+import { BottleIcon } from '../../components/common/Glyphs'
 const formatRupiah = (num) =>
   new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num)
 
 const STATUS_CONFIG = {
-  pending: { label: 'MENUNGGU BAYAR', color: '#f59e0b', bg: 'rgba(245,158,11,0.08)', border: 'rgba(245,158,11,0.2)', step: 1 },
-  paid: { label: 'DIBAYAR', color: '#3b82f6', bg: 'rgba(59,130,246,0.08)', border: 'rgba(59,130,246,0.2)', step: 2 },
-  processing: { label: 'DIPROSES', color: '#8b5cf6', bg: 'rgba(139,92,246,0.08)', border: 'rgba(139,92,246,0.2)', step: 3 },
-  shipped: { label: 'DIKIRIM', color: '#06b6d4', bg: 'rgba(6,182,212,0.08)', border: 'rgba(6,182,212,0.2)', step: 4 },
-  delivered: { label: 'SELESAI', color: '#22c55e', bg: 'rgba(34,197,94,0.08)', border: 'rgba(34,197,94,0.2)', step: 5 },
-  cancelled: { label: 'DIBATALKAN', color: '#ef4444', bg: 'rgba(239,68,68,0.08)', border: 'rgba(239,68,68,0.2)', step: 0 }
+  pending: { label: 'MENUNGGU BAYAR', color: 'var(--c-warn)', bg: 'rgba(245,158,11,0.08)', border: 'rgba(245,158,11,0.2)', step: 1 },
+  paid: { label: 'DIBAYAR', color: 'var(--c-info)', bg: 'rgba(59,130,246,0.08)', border: 'rgba(59,130,246,0.2)', step: 2 },
+  processing: { label: 'DIPROSES', color: 'var(--c-teal)', bg: 'rgba(20,184,166,0.08)', border: 'rgba(20,184,166,0.2)', step: 3 },
+  shipped: { label: 'DIKIRIM', color: 'var(--c-cyan)', bg: 'rgba(6,182,212,0.08)', border: 'rgba(6,182,212,0.2)', step: 4 },
+  delivered: { label: 'SELESAI', color: 'var(--c-ok)', bg: 'rgba(34,197,94,0.08)', border: 'rgba(34,197,94,0.2)', step: 5 },
+  cancelled: { label: 'DIBATALKAN', color: 'var(--c-err)', bg: 'rgba(239,68,68,0.08)', border: 'rgba(239,68,68,0.2)', step: 0 }
 }
 
 const STEPS = ['MENUNGGU', 'DIBAYAR', 'DIPROSES', 'DIKIRIM', 'SELESAI']
@@ -67,7 +68,7 @@ export default function OrderDetailPage() {
         onSuccess: () => { toast.success('Pembayaran berhasil!'); fetchOrder() },
         onPending: () => { toast('Menunggu pembayaran...', { icon: '⏳' }); fetchOrder() },
         onError: () => toast.error('Pembayaran gagal'),
-        onClose: () => toast('Pembayaran belum selesai', { icon: '⚠️' })
+        onClose: () => toast('Pembayaran belum selesai')
       })
     } catch (err) {
       toast.error(err?.response?.data?.message || 'Gagal memproses pembayaran')
@@ -103,7 +104,7 @@ export default function OrderDetailPage() {
           animation: 'rotate-slow 0.8s linear infinite',
           margin: '0 auto 14px'
         }} />
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.1em' }}>
+        <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.04em' }}>
           MEMUAT...
         </p>
       </div>
@@ -149,7 +150,7 @@ export default function OrderDetailPage() {
           display: 'inline-flex', alignItems: 'center', gap: 8,
           color: 'var(--text-muted)', marginBottom: 32,
           fontSize: '0.72rem', fontWeight: 800,
-          letterSpacing: '0.12em', textTransform: 'uppercase',
+          letterSpacing: '0.04em', textTransform: 'uppercase',
           cursor: 'pointer', transition: 'color 0.2s ease',
           background: 'none', border: 'none'
         }}
@@ -166,8 +167,8 @@ export default function OrderDetailPage() {
           <div>
             <div style={{
               fontSize: '0.62rem', fontWeight: 800,
-              letterSpacing: '0.22em', textTransform: 'uppercase',
-              color: 'var(--accent-red)', marginBottom: 8
+              letterSpacing: '0.04em', textTransform: 'uppercase',
+              color: 'var(--accent-red-text)', marginBottom: 8
             }}>Detail Pesanan</div>
             <h1 className="od-h1" style={{ fontSize: '1.5rem', fontWeight: 900, letterSpacing: '-0.02em', marginBottom: 8 }}>
               {order.order_code}
@@ -187,7 +188,7 @@ export default function OrderDetailPage() {
             background: status.bg, color: status.color,
             border: `1px solid ${status.border}`,
             borderRadius: 'var(--radius-xs)',
-            fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.15em'
+            fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.04em'
           }}>{statusText}</span>
         </div>
 
@@ -211,7 +212,7 @@ export default function OrderDetailPage() {
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 7 }}>
                     <div className="od-step-circle" style={{
                       width: 32, height: 32, borderRadius: '50%',
-                      background: i + 1 <= currentStep ? 'var(--accent-red)' : 'var(--bg-elevated)',
+                      background: i + 1 <= currentStep ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
                       border: `1px solid ${i + 1 <= currentStep ? 'var(--accent-red)' : 'var(--border-default)'}`,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       transition: '300ms ease', flexShrink: 0
@@ -224,7 +225,7 @@ export default function OrderDetailPage() {
                       }
                     </div>
                     <span className="od-step-label" style={{
-                      fontSize: '0.55rem', fontWeight: 800, letterSpacing: '0.1em',
+                      fontSize: '0.55rem', fontWeight: 800, letterSpacing: '0.04em',
                       color: i + 1 <= currentStep ? 'var(--text-primary)' : 'var(--text-muted)',
                       whiteSpace: 'nowrap'
                     }}>{step}</span>
@@ -232,7 +233,7 @@ export default function OrderDetailPage() {
                   {i < steps.length - 1 && (
                     <div className="od-step-line" style={{
                       flex: 1, height: 1, margin: '0 8px 18px',
-                      background: i + 1 < currentStep ? 'var(--accent-red)' : 'var(--border-default)',
+                      background: i + 1 < currentStep ? 'var(--accent-red-solid)' : 'var(--border-default)',
                       transition: '300ms ease'
                     }} />
                   )}
@@ -263,8 +264,8 @@ export default function OrderDetailPage() {
             <div>
               <div style={{
                 fontSize: '0.68rem', fontWeight: 800,
-                letterSpacing: '0.12em', textTransform: 'uppercase',
-                color: '#ef4444', marginBottom: 2
+                letterSpacing: '0.04em', textTransform: 'uppercase',
+                color: 'var(--c-err)', marginBottom: 2
               }}>PESANAN DIBATALKAN</div>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 400 }}>
                 Pesanan ini telah dibatalkan dan tidak dapat diproses lebih lanjut.
@@ -284,8 +285,8 @@ export default function OrderDetailPage() {
               }}>
                 <div style={{
                   fontSize: '0.62rem', fontWeight: 800,
-                  letterSpacing: '0.15em', textTransform: 'uppercase',
-                  color: '#f59e0b', marginBottom: 16
+                  letterSpacing: '0.04em', textTransform: 'uppercase',
+                  color: 'var(--c-warn)', marginBottom: 16
                 }}>SELESAIKAN PEMBAYARAN</div>
 
                 <div style={{
@@ -298,7 +299,7 @@ export default function OrderDetailPage() {
                   <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                     Total Pembayaran
                   </span>
-                  <span style={{ fontWeight: 900, fontSize: '1.1rem', color: 'var(--accent-red)', letterSpacing: '-0.02em' }}>
+                  <span style={{ fontWeight: 900, fontSize: '1.1rem', color: 'var(--accent-red-text)', letterSpacing: '-0.02em' }}>
                     {formatRupiah(order.total_price)}
                   </span>
                 </div>
@@ -306,9 +307,9 @@ export default function OrderDetailPage() {
                 <button onClick={handlePayment} disabled={paying}
                   style={{
                     width: '100%', padding: '13px',
-                    background: paying ? 'var(--border-hover)' : 'var(--accent-red)',
+                    background: paying ? 'var(--border-hover)' : 'var(--accent-red-solid)',
                     color: 'white', fontWeight: 800,
-                    fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                    fontSize: '0.72rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                     borderRadius: 'var(--radius-sm)', border: 'none',
                     cursor: paying ? 'not-allowed' : 'pointer',
                     boxShadow: paying ? 'none' : '0 4px 14px rgba(240,46,41,0.3)',
@@ -324,8 +325,8 @@ export default function OrderDetailPage() {
                     background: 'transparent',
                     border: '1px solid rgba(239,68,68,0.25)',
                     borderRadius: 'var(--radius-sm)',
-                    color: '#ef4444', fontWeight: 800,
-                    fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+                    color: 'var(--c-err)', fontWeight: 800,
+                    fontSize: '0.68rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                     cursor: 'pointer', transition: 'all 0.2s ease'
                   }}
                   onMouseEnter={e => e.currentTarget.style.background = 'rgba(239,68,68,0.06)'}
@@ -343,7 +344,7 @@ export default function OrderDetailPage() {
             }}>
               <div style={{
                 fontSize: '0.62rem', fontWeight: 800,
-                letterSpacing: '0.18em', textTransform: 'uppercase',
+                letterSpacing: '0.04em', textTransform: 'uppercase',
                 color: 'var(--text-muted)', marginBottom: 16
               }}>METODE PENGIRIMAN</div>
               <div style={{
@@ -359,8 +360,8 @@ export default function OrderDetailPage() {
                   display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
                 }}>
                   {order.delivery_method === 'pickup'
-                    ? <Store size={16} style={{ color: '#22c55e' }} />
-                    : <Truck size={16} style={{ color: 'var(--accent-red)' }} />
+                    ? <Store size={16} style={{ color: 'var(--c-ok)' }} />
+                    : <Truck size={16} style={{ color: 'var(--accent-red-text)' }} />
                   }
                 </div>
                 <div>
@@ -370,14 +371,14 @@ export default function OrderDetailPage() {
                   {order.delivery_method === 'delivery' && order.courier && (
                     <div style={{
                       fontSize: '0.72rem', fontWeight: 700,
-                      color: 'var(--accent-red)', letterSpacing: '0.06em', textTransform: 'uppercase'
+                      color: 'var(--accent-red-text)', letterSpacing: '0.06em', textTransform: 'uppercase'
                     }}>
                       {order.courier.toUpperCase()} {order.courier_service}
                       {order.shipping_cost > 0 && ` · ${formatRupiah(order.shipping_cost)}`}
                     </div>
                   )}
                   {order.delivery_method === 'pickup' && (
-                    <div style={{ fontSize: '0.72rem', color: '#22c55e', fontWeight: 600 }}>Gratis Ongkir</div>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--c-ok)', fontWeight: 600 }}>Gratis Ongkir</div>
                   )}
                 </div>
               </div>
@@ -391,8 +392,8 @@ export default function OrderDetailPage() {
               }}>
                 <div style={{
                   fontSize: '0.62rem', fontWeight: 800,
-                  letterSpacing: '0.15em', textTransform: 'uppercase',
-                  color: '#06b6d4', marginBottom: 16
+                  letterSpacing: '0.04em', textTransform: 'uppercase',
+                  color: 'var(--c-cyan)', marginBottom: 16
                 }}>INFO PENGIRIMAN</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {order.courier && (
@@ -403,7 +404,7 @@ export default function OrderDetailPage() {
                   )}
                   <div style={{ display: 'flex', gap: 14, fontSize: '0.82rem' }}>
                     <span style={{ color: 'var(--text-muted)', fontWeight: 600, minWidth: 60, fontSize: '0.72rem' }}>No. Resi</span>
-                    <span style={{ fontWeight: 900, color: '#06b6d4', letterSpacing: '0.06em', fontSize: '0.9rem' }}>
+                    <span style={{ fontWeight: 900, color: 'var(--c-cyan)', letterSpacing: '0.06em', fontSize: '0.9rem' }}>
                       {order.tracking_number}
                     </span>
                   </div>
@@ -418,7 +419,7 @@ export default function OrderDetailPage() {
             }}>
               <div style={{
                 fontSize: '0.62rem', fontWeight: 800,
-                letterSpacing: '0.18em', textTransform: 'uppercase',
+                letterSpacing: '0.04em', textTransform: 'uppercase',
                 color: 'var(--text-muted)', marginBottom: 18
               }}>PRODUK DIPESAN</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
@@ -435,12 +436,12 @@ export default function OrderDetailPage() {
                       border: '1px solid var(--border-default)',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       fontSize: '1.3rem'
-                    }}>🧴</div>
+                    }}><BottleIcon /></div>
                     <div style={{ flex: 1 }}>
                       <div style={{
                         fontSize: '0.6rem', fontWeight: 800,
-                        letterSpacing: '0.1em', textTransform: 'uppercase',
-                        color: 'var(--accent-red)', marginBottom: 3
+                        letterSpacing: '0.04em', textTransform: 'uppercase',
+                        color: 'var(--accent-red-text)', marginBottom: 3
                       }}>{item.brand}</div>
                       <div className="od-item-name" style={{ fontWeight: 700, fontSize: '0.85rem', marginBottom: 2 }}>{item.product_name}</div>
                       <div className="od-item-meta" style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>
@@ -462,7 +463,7 @@ export default function OrderDetailPage() {
             }}>
               <div style={{
                 fontSize: '0.62rem', fontWeight: 800,
-                letterSpacing: '0.18em', textTransform: 'uppercase',
+                letterSpacing: '0.04em', textTransform: 'uppercase',
                 color: 'var(--text-muted)', marginBottom: 18
               }}>
                 {order.delivery_method === 'pickup' ? 'INFORMASI PICKUP' : 'INFORMASI PENGIRIMAN'}
@@ -484,7 +485,7 @@ export default function OrderDetailPage() {
             </div>
           </div>
 
-          {/* RIGHT — Summary */}
+          {/* RIGHT - Summary */}
           <div className="od-summary" style={{
             background: 'var(--bg-card)',
             border: '1px solid var(--border-default)',
@@ -494,7 +495,7 @@ export default function OrderDetailPage() {
           }}>
             <div style={{
               fontSize: '0.62rem', fontWeight: 800,
-              letterSpacing: '0.18em', textTransform: 'uppercase',
+              letterSpacing: '0.04em', textTransform: 'uppercase',
               color: 'var(--text-muted)', marginBottom: 18
             }}>RINGKASAN</div>
 
@@ -528,9 +529,9 @@ export default function OrderDetailPage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>
               <span style={{
                 fontSize: '0.62rem', fontWeight: 800,
-                letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)'
+                letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--text-muted)'
               }}>TOTAL</span>
-              <span style={{ fontWeight: 900, fontSize: '1.15rem', color: 'var(--accent-red)', letterSpacing: '-0.02em' }}>
+              <span style={{ fontWeight: 900, fontSize: '1.15rem', color: 'var(--accent-red-text)', letterSpacing: '-0.02em' }}>
                 {formatRupiah(order.total_price)}
               </span>
             </div>
@@ -542,7 +543,7 @@ export default function OrderDetailPage() {
                 border: '1px solid rgba(34,197,94,0.15)',
                 borderRadius: 'var(--radius-sm)',
                 fontSize: '0.68rem', fontWeight: 700,
-                color: '#22c55e', letterSpacing: '0.04em', marginBottom: 10
+                color: 'var(--c-ok)', letterSpacing: '0.04em', marginBottom: 10
               }}>
                 DIBAYAR {new Date(order.paid_at).toLocaleDateString('id-ID', {
                   day: 'numeric', month: 'long', year: 'numeric'
@@ -553,11 +554,11 @@ export default function OrderDetailPage() {
             {order.voucher_code && (
               <div style={{
                 padding: '10px 12px',
-                background: 'rgba(139,92,246,0.06)',
-                border: '1px solid rgba(139,92,246,0.15)',
+                background: 'var(--accent-red-light)',
+                border: '1px solid var(--border-default)',
                 borderRadius: 'var(--radius-sm)',
                 fontSize: '0.68rem', fontWeight: 700,
-                color: '#8b5cf6', letterSpacing: '0.04em'
+                color: 'var(--accent-red-text)', letterSpacing: '0.04em'
               }}>
                 VOUCHER: {order.voucher_code}
               </div>
@@ -586,7 +587,7 @@ export default function OrderDetailPage() {
               background: 'rgba(239,68,68,0.1)',
               border: '1px solid rgba(239,68,68,0.2)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              margin: '0 auto 20px', fontSize: '1.4rem', color: '#ef4444', fontWeight: 900
+              margin: '0 auto 20px', fontSize: '1.4rem', color: 'var(--c-err)', fontWeight: 900
             }}>!</div>
             <h3 style={{
               fontWeight: 900, fontSize: '1rem',
@@ -606,7 +607,7 @@ export default function OrderDetailPage() {
                 border: '1px solid var(--border-default)',
                 borderRadius: 'var(--radius-sm)',
                 color: 'var(--text-secondary)', fontWeight: 800,
-                fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                fontSize: '0.72rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                 cursor: 'pointer'
               }}>TIDAK</button>
               <button onClick={handleCancelOrder} disabled={cancelling} style={{
@@ -614,7 +615,7 @@ export default function OrderDetailPage() {
                 background: cancelling ? 'var(--border-hover)' : '#ef4444',
                 color: 'white', borderRadius: 'var(--radius-sm)',
                 fontWeight: 800, fontSize: '0.72rem',
-                letterSpacing: '0.1em', textTransform: 'uppercase',
+                letterSpacing: '0.04em', textTransform: 'uppercase',
                 border: 'none', cursor: cancelling ? 'not-allowed' : 'pointer',
                 transition: 'all 0.2s ease'
               }}>

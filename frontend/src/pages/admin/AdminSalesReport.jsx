@@ -626,7 +626,7 @@ export default function AdminSalesReport() {
   const inputStyle = {
     padding: '10px 14px',
     background: 'var(--bg-input)',
-    border: '1px solid var(--border-default)',
+    border: '1px solid var(--border-input)',
     borderRadius: 'var(--radius-sm)',
     color: 'var(--text-primary)', fontSize: '0.85rem',
     outline: 'none', fontFamily: 'var(--font-sans)', fontWeight: 500
@@ -688,7 +688,7 @@ export default function AdminSalesReport() {
           <div style={{
             fontSize: '0.62rem', fontWeight: 800,
             letterSpacing: '0.01em', textTransform: 'none',
-            color: 'var(--accent-red)', marginBottom: 8
+            color: 'var(--accent-red-text)', marginBottom: 8
           }}>Analitik</div>
           <h1 className="sales-h1">Laporan penjualan</h1>
         </div>
@@ -702,7 +702,7 @@ export default function AdminSalesReport() {
                 background: exporting ? 'var(--border-hover)' : 'rgba(34,197,94,0.08)',
                 border: '1px solid rgba(34,197,94,0.25)',
                 borderRadius: 'var(--radius-sm)',
-                color: '#22c55e', fontWeight: 800,
+                color: 'var(--c-ok)', fontWeight: 800,
                 fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none',
                 cursor: exporting ? 'not-allowed' : 'pointer',
                 transition: 'all 0.2s ease'
@@ -717,7 +717,7 @@ export default function AdminSalesReport() {
                 background: exporting ? 'var(--border-hover)' : 'rgba(239,68,68,0.08)',
                 border: '1px solid rgba(239,68,68,0.25)',
                 borderRadius: 'var(--radius-sm)',
-                color: '#ef4444', fontWeight: 800,
+                color: 'var(--c-err)', fontWeight: 800,
                 fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none',
                 cursor: exporting ? 'not-allowed' : 'pointer',
                 transition: 'all 0.2s ease'
@@ -750,7 +750,7 @@ export default function AdminSalesReport() {
               onChange={e => setDateRange(prev => ({ ...prev, [key]: e.target.value }))}
               style={inputStyle}
               onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-              onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+              onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
             />
           </div>
         ))}
@@ -758,7 +758,7 @@ export default function AdminSalesReport() {
           style={{
             display: 'flex', alignItems: 'center', gap: 8,
             padding: '10px 22px',
-            background: 'var(--accent-red)', color: 'white',
+            background: 'var(--accent-red-solid)', color: 'white',
             borderRadius: 'var(--radius-sm)', fontWeight: 800,
             fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none',
             border: 'none', cursor: 'pointer',
@@ -782,11 +782,11 @@ export default function AdminSalesReport() {
           {/* Summary Cards */}
           <div className="sales-summary-grid">
             {[
-              { label: 'Total revenue', value: formatRupiah(report?.totalRevenue || 0), color: '#22c55e' },
-              { label: 'Total HPP', value: formatRupiah(totalHPP), color: '#f59e0b' },
+              { label: 'Total revenue', value: formatRupiah(report?.totalRevenue || 0), color: 'var(--c-ok)' },
+              { label: 'Total HPP', value: formatRupiah(totalHPP), color: 'var(--c-warn)' },
               { label: 'Laba kotor', value: formatRupiah(laba), color: laba >= 0 ? '#3b82f6' : '#ef4444' },
-              { label: 'Margin', value: `${marginPct}%`, color: '#8b5cf6' },
-              { label: 'Pesanan selesai', value: `${report?.totalOrders || 0} order`, color: '#06b6d4' }
+              { label: 'Margin', value: `${marginPct}%`, color: 'var(--accent-red-text)' },
+              { label: 'Pesanan selesai', value: `${report?.totalOrders || 0} order`, color: 'var(--c-cyan)' }
             ].map(({ label, value, color }) => (
               <div key={label} style={{
                 background: 'var(--bg-card)',
@@ -841,7 +841,7 @@ export default function AdminSalesReport() {
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1 }}>
                           <div style={{
                             width: 22, height: 22, borderRadius: 'var(--radius-xs)',
-                            background: i < 3 ? 'var(--accent-red)' : 'var(--bg-elevated)',
+                            background: i < 3 ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
                             color: i < 3 ? 'white' : 'var(--text-muted)',
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                             fontSize: '0.62rem', fontWeight: 900, flexShrink: 0
@@ -851,18 +851,18 @@ export default function AdminSalesReport() {
                             <div style={{
                               fontSize: '0.62rem', fontWeight: 800,
                               letterSpacing: '0.01em', textTransform: 'none',
-                              color: 'var(--accent-red)', marginTop: 2
+                              color: 'var(--accent-red-text)', marginTop: 2
                             }}>{p.brand} · {p.qty} terjual</div>
                           </div>
                         </div>
                         <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                          <div style={{ fontWeight: 800, fontSize: '0.78rem', color: '#22c55e' }}>
+                          <div style={{ fontWeight: 800, fontSize: '0.78rem', color: 'var(--c-ok)' }}>
                             {formatRupiah(p.revenue)}
                           </div>
-                          <div style={{ fontSize: '0.68rem', color: '#f59e0b', fontWeight: 600 }}>
+                          <div style={{ fontSize: '0.68rem', color: 'var(--c-warn)', fontWeight: 600 }}>
                             HPP: {formatRupiah(p.hpp)}
                           </div>
-                          <div style={{ fontSize: '0.68rem', color: '#3b82f6', fontWeight: 700 }}>
+                          <div style={{ fontSize: '0.68rem', color: 'var(--c-info)', fontWeight: 700 }}>
                             Laba: {formatRupiah(p.revenue - p.hpp)}
                           </div>
                         </div>
@@ -871,7 +871,7 @@ export default function AdminSalesReport() {
                         <div style={{
                           width: `${(p.revenue / topProducts[0].revenue) * 100}%`,
                           height: '100%',
-                          background: i < 3 ? 'var(--accent-red)' : 'var(--border-hover)',
+                          background: i < 3 ? 'var(--accent-red-solid)' : 'var(--border-hover)',
                           borderRadius: 2
                         }} />
                       </div>
@@ -914,13 +914,13 @@ export default function AdminSalesReport() {
                             day: 'numeric', month: 'short', year: 'numeric'
                           })}
                           {order.discount_amount > 0 && (
-                            <span style={{ color: '#22c55e', marginLeft: 6 }}>
+                            <span style={{ color: 'var(--c-ok)', marginLeft: 6 }}>
                               diskon {formatRupiah(order.discount_amount)}
                             </span>
                           )}
                         </div>
                       </div>
-                      <div style={{ fontWeight: 800, color: '#22c55e', fontSize: '0.85rem' }}>
+                      <div style={{ fontWeight: 800, color: 'var(--c-ok)', fontSize: '0.85rem' }}>
                         {formatRupiah(order.total_price)}
                       </div>
                     </div>

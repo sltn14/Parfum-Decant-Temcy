@@ -69,7 +69,7 @@ export default function SysAdminConfig() {
   const inputStyle = {
     width: '100%', padding: '11px 14px',
     background: 'var(--bg-input)',
-    border: '1px solid var(--border-default)',
+    border: '1px solid var(--border-input)',
     borderRadius: 'var(--radius-sm)',
     color: 'var(--text-primary)', fontSize: '0.85rem',
     outline: 'none', fontFamily: 'var(--font-sans)',
@@ -91,7 +91,7 @@ export default function SysAdminConfig() {
 
   if (loading) return (
     <div style={{ display: 'flex', justifyContent: 'center', padding: 48 }}>
-      <div style={{ width: 40, height: 40, borderRadius: '50%', border: '2px solid var(--border-default)', borderTopColor: '#8b5cf6', animation: 'rotate-slow 0.8s linear infinite' }} />
+      <div style={{ width: 40, height: 40, borderRadius: '50%', border: '2px solid var(--border-default)', borderTopColor: '#F02E29', animation: 'rotate-slow 0.8s linear infinite' }} />
     </div>
   )
 
@@ -124,15 +124,15 @@ export default function SysAdminConfig() {
           <div style={{
             fontSize: '0.62rem', fontWeight: 800,
             letterSpacing: '0.01em', textTransform: 'none',
-            color: '#8b5cf6', marginBottom: 8
+            color: 'var(--accent-red-text)', marginBottom: 8
           }}>Administrator Sistem</div>
           <h1 className="syscfg-h1">Konfigurasi sistem</h1>
         </div>
         <button onClick={handleSave} disabled={saving} className="syscfg-save-btn"
           style={{
-            background: saving ? 'var(--border-hover)' : '#8b5cf6',
+            background: saving ? 'var(--border-hover)' : 'var(--accent-red-solid)',
             cursor: saving ? 'not-allowed' : 'pointer',
-            boxShadow: saving ? 'none' : '0 4px 14px rgba(139,92,246,0.3)'
+            boxShadow: saving ? 'none' : '0 4px 14px rgba(240,46,41,0.3)'
           }}>
           <Save size={14} />
           {saving ? 'Menyimpan...' : 'Simpan semua'}
@@ -143,7 +143,7 @@ export default function SysAdminConfig() {
       <div style={sectionStyle}>
         <div className="syscfg-section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, paddingBottom: 14, borderBottom: '1px solid var(--border-default)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 36, height: 36, borderRadius: 'var(--radius-sm)', background: 'rgba(245,158,11,0.1)', color: '#f59e0b', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 36, height: 36, borderRadius: 'var(--radius-sm)', background: 'rgba(245,158,11,0.1)', color: 'var(--c-warn)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Mail size={18} />
             </div>
             <div>
@@ -162,7 +162,7 @@ export default function SysAdminConfig() {
               style={{
                 padding: '7px 16px',
                 background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.25)',
-                borderRadius: 'var(--radius-sm)', color: '#f59e0b',
+                borderRadius: 'var(--radius-sm)', color: 'var(--c-warn)',
                 fontWeight: 800, fontSize: '0.65rem', letterSpacing: '0.01em', textTransform: 'none',
                 cursor: testingSmtp ? 'not-allowed' : 'pointer', transition: 'all 0.2s ease'
               }}>
@@ -177,8 +177,8 @@ export default function SysAdminConfig() {
             <input type="text" value={form.SMTP_HOST || ''}
               onChange={e => setForm(prev => ({ ...prev, SMTP_HOST: e.target.value }))}
               placeholder="smtp.gmail.com" style={inputStyle}
-              onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-              onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+              onFocus={e => e.target.style.borderColor = '#F02E29'}
+              onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
             />
           </div>
           <div>
@@ -186,8 +186,8 @@ export default function SysAdminConfig() {
             <input type="text" value={form.SMTP_PORT || ''}
               onChange={e => setForm(prev => ({ ...prev, SMTP_PORT: e.target.value }))}
               placeholder="587" style={inputStyle}
-              onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-              onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+              onFocus={e => e.target.style.borderColor = '#F02E29'}
+              onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
             />
           </div>
           <div>
@@ -195,8 +195,8 @@ export default function SysAdminConfig() {
             <input type="email" value={form.SMTP_USER || ''}
               onChange={e => setForm(prev => ({ ...prev, SMTP_USER: e.target.value }))}
               placeholder="email@domain.com" style={inputStyle}
-              onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-              onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+              onFocus={e => e.target.style.borderColor = '#F02E29'}
+              onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
             />
           </div>
           <div>
@@ -205,8 +205,8 @@ export default function SysAdminConfig() {
               <input type={showPass.SMTP_PASS ? 'text' : 'password'} value={form.SMTP_PASS || ''}
                 onChange={e => setForm(prev => ({ ...prev, SMTP_PASS: e.target.value }))}
                 placeholder="App password Gmail" style={{ ...inputStyle, paddingRight: 44 }}
-                onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-                onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                onFocus={e => e.target.style.borderColor = '#F02E29'}
+                onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
               />
               <button type="button" onClick={() => toggleShowPass('SMTP_PASS')}
                 style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
@@ -220,7 +220,7 @@ export default function SysAdminConfig() {
       {/* Google OAuth Config */}
       <div style={sectionStyle}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20, paddingBottom: 14, borderBottom: '1px solid var(--border-default)' }}>
-          <div style={{ width: 36, height: 36, borderRadius: 'var(--radius-sm)', background: 'rgba(59,130,246,0.1)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: 36, height: 36, borderRadius: 'var(--radius-sm)', background: 'rgba(59,130,246,0.1)', color: 'var(--c-info)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Globe size={18} />
           </div>
           <div>
@@ -235,8 +235,8 @@ export default function SysAdminConfig() {
             <input type="text" value={form.GOOGLE_CLIENT_ID || ''}
               onChange={e => setForm(prev => ({ ...prev, GOOGLE_CLIENT_ID: e.target.value }))}
               placeholder="xxxx.apps.googleusercontent.com" style={inputStyle}
-              onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-              onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+              onFocus={e => e.target.style.borderColor = '#F02E29'}
+              onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
             />
           </div>
           <div>
@@ -245,8 +245,8 @@ export default function SysAdminConfig() {
               <input type={showPass.GOOGLE_CLIENT_SECRET ? 'text' : 'password'} value={form.GOOGLE_CLIENT_SECRET || ''}
                 onChange={e => setForm(prev => ({ ...prev, GOOGLE_CLIENT_SECRET: e.target.value }))}
                 placeholder="GOCSPX-xxxxxxxxxxxx" style={{ ...inputStyle, paddingRight: 44 }}
-                onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-                onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                onFocus={e => e.target.style.borderColor = '#F02E29'}
+                onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
               />
               <button type="button" onClick={() => toggleShowPass('GOOGLE_CLIENT_SECRET')}
                 style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
@@ -261,7 +261,7 @@ export default function SysAdminConfig() {
       <div style={sectionStyle}>
         <div className="syscfg-section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, paddingBottom: 14, borderBottom: '1px solid var(--border-default)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 36, height: 36, borderRadius: 'var(--radius-sm)', background: 'rgba(139,92,246,0.1)', color: '#8b5cf6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 36, height: 36, borderRadius: 'var(--radius-sm)', background: 'rgba(240,46,41,0.1)', color: 'var(--accent-red-text)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <MessageCircle size={18} />
             </div>
             <div>
@@ -279,8 +279,8 @@ export default function SysAdminConfig() {
             <button onClick={handleTestAi} disabled={testingAi}
               style={{
                 padding: '7px 16px',
-                background: 'rgba(139,92,246,0.08)', border: '1px solid rgba(139,92,246,0.25)',
-                borderRadius: 'var(--radius-sm)', color: '#8b5cf6',
+                background: 'rgba(240,46,41,0.08)', border: '1px solid rgba(240,46,41,0.25)',
+                borderRadius: 'var(--radius-sm)', color: 'var(--accent-red-text)',
                 fontWeight: 800, fontSize: '0.65rem', letterSpacing: '0.01em', textTransform: 'none',
                 cursor: testingAi ? 'not-allowed' : 'pointer', transition: 'all 0.2s ease'
               }}>
@@ -301,8 +301,8 @@ export default function SysAdminConfig() {
             <input type="text" value={form.CHATBOT_API_URL || ''}
               onChange={e => setForm(prev => ({ ...prev, CHATBOT_API_URL: e.target.value }))}
               placeholder="http://chatbot:8000" style={inputStyle}
-              onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-              onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+              onFocus={e => e.target.style.borderColor = '#F02E29'}
+              onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
             />
           </div>
           <div>
@@ -311,8 +311,8 @@ export default function SysAdminConfig() {
               <input type={showPass.CHATBOT_API_KEY ? 'text' : 'password'} value={form.CHATBOT_API_KEY || ''}
                 onChange={e => setForm(prev => ({ ...prev, CHATBOT_API_KEY: e.target.value }))}
                 placeholder="Kunci akses dari tim chatbot" style={{ ...inputStyle, paddingRight: 44 }}
-                onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-                onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                onFocus={e => e.target.style.borderColor = '#F02E29'}
+                onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
               />
               <button type="button" onClick={() => toggleShowPass('CHATBOT_API_KEY')}
                 style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
@@ -324,8 +324,8 @@ export default function SysAdminConfig() {
 
         <div style={{
           marginTop: 14, padding: '12px 14px',
-          background: 'rgba(139,92,246,0.06)',
-          border: '1px solid rgba(139,92,246,0.15)',
+          background: 'rgba(240,46,41,0.06)',
+          border: '1px solid rgba(240,46,41,0.15)',
           borderRadius: 'var(--radius-sm)',
           fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 400, lineHeight: 1.6
         }}>

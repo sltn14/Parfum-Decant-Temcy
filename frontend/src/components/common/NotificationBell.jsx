@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Bell, ChevronRight, CheckCheck } from 'lucide-react'
+import { Bell, ChevronRight, CheckCheck, Package, Tag } from 'lucide-react'
 import { io } from 'socket.io-client'
 import api from '../../api/axios'
 import { API_URL } from '../../config/env'
@@ -94,9 +94,9 @@ export default function NotificationBell({ mobile = false }) {
   const hasTarget = (n) => !!(n.link || n.type === 'order')
 
   const TYPE_CONFIG = {
-    order: { icon: '📦', color: '#3b82f6' },
-    promo: { icon: '🎁', color: '#f59e0b' },
-    system: { icon: '🔔', color: '#8b5cf6' }
+    order: { icon: <Package size={16} aria-hidden="true" />, color: 'var(--c-info)' },
+    promo: { icon: <Tag size={16} aria-hidden="true" />, color: 'var(--c-warn)' },
+    system: { icon: <Bell size={16} aria-hidden="true" />, color: '#8b8584' }
   }
 
   if (!isAuthenticated) return null
@@ -105,8 +105,9 @@ export default function NotificationBell({ mobile = false }) {
     <div ref={dropdownRef} style={{ position: 'relative' }}>
       <button
         onClick={handleOpen}
+        aria-label={unreadCount > 0 ? `Notifikasi, ${unreadCount} belum dibaca` : 'Notifikasi'} aria-expanded={open}
         style={{
-          width: 38, height: 38, borderRadius: 'var(--radius-full)',
+          width: 44, height: 44, borderRadius: 'var(--radius-full)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           color: open ? 'var(--text-primary)' : 'var(--text-muted)',
           background: open ? 'rgba(240,46,41,0.1)' : 'transparent',
@@ -119,10 +120,10 @@ export default function NotificationBell({ mobile = false }) {
           <span style={{
             position: 'absolute', top: 5, right: 5,
             width: 15, height: 15, borderRadius: '50%',
-            background: 'var(--accent-red)', color: 'white',
+            background: 'var(--accent-red-solid)', color: 'white',
             fontSize: '0.55rem', fontWeight: 800,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            lineHeight: 1, animation: 'pulse-glow-sm 2s infinite'
+            lineHeight: 1
           }}>
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
@@ -135,8 +136,7 @@ export default function NotificationBell({ mobile = false }) {
             // Di bilah ikon mobile, lonceng tidak di tepi kanan: tempel ke lebar layar
             ? { position: 'fixed', top: 64, left: 16, right: 16 }
             : { position: 'absolute', top: 'calc(100% + 10px)', right: 0, width: 'min(340px, calc(100vw - 32px))' }),
-          background: 'var(--glass-panel)',
-          backdropFilter: 'blur(24px)',
+          background: 'var(--bg-modal)',
           border: '1px solid var(--border-default)',
           borderRadius: 'var(--radius-lg)',
           boxShadow: '0 16px 48px rgba(0,0,0,0.7)',
@@ -156,7 +156,7 @@ export default function NotificationBell({ mobile = false }) {
             {unreadCount > 0 && (
               <button onClick={handleMarkAllRead}
                 style={{
-                  fontSize: '0.68rem', color: 'var(--accent-red)',
+                  fontSize: '0.68rem', color: 'var(--accent-red-text)',
                   cursor: 'pointer', fontWeight: 700,
                   background: 'none', border: 'none',
                   letterSpacing: '0.04em',
@@ -227,7 +227,7 @@ export default function NotificationBell({ mobile = false }) {
 
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, flexShrink: 0, marginTop: 5 }}>
                       {!notif.is_read && (
-                        <div style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--accent-red)' }} />
+                        <div style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--accent-red-solid)' }} />
                       )}
                       {hasTarget(notif) && <ChevronRight size={14} style={{ color: 'var(--text-muted)' }} />}
                     </div>

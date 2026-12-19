@@ -154,15 +154,15 @@ export default function SysAdminUsers() {
   }
 
   const getRoleColor = (role) => {
-    if (role === 'sysadmin') return { color: '#8b5cf6', bg: 'rgba(139,92,246,0.08)', border: 'rgba(139,92,246,0.2)' }
-    if (role === 'admin') return { color: 'var(--accent-red)', bg: 'rgba(240,46,41,0.08)', border: 'rgba(240,46,41,0.2)' }
-    return { color: '#3b82f6', bg: 'rgba(59,130,246,0.08)', border: 'rgba(59,130,246,0.2)' }
+    if (role === 'sysadmin') return { color: 'var(--accent-red-text)', bg: 'rgba(240,46,41,0.08)', border: 'rgba(240,46,41,0.2)' }
+    if (role === 'admin') return { color: 'var(--accent-red-text)', bg: 'rgba(240,46,41,0.08)', border: 'rgba(240,46,41,0.2)' }
+    return { color: 'var(--c-info)', bg: 'rgba(59,130,246,0.08)', border: 'rgba(59,130,246,0.2)' }
   }
 
   const inputStyle = {
     width: '100%', padding: '11px 14px',
     background: 'var(--bg-input)',
-    border: '1px solid var(--border-default)',
+    border: '1px solid var(--border-input)',
     borderRadius: 'var(--radius-sm)',
     color: 'var(--text-primary)', fontSize: '0.85rem',
     outline: 'none', fontFamily: 'var(--font-sans)',
@@ -179,7 +179,7 @@ export default function SysAdminUsers() {
     position: 'fixed', inset: 0, zIndex: 1000,
     background: 'rgba(0,0,0,0.85)',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
-    padding: 24, backdropFilter: 'blur(8px)'
+    padding: 24,
   }
 
   // Dialog konfirmasi (nonaktifkan/aktifkan): tanpa latar redup
@@ -202,10 +202,10 @@ export default function SysAdminUsers() {
         .sysusers-h1 { font-weight: 900; font-size: 1.8rem; letter-spacing: -0.02em; text-transform: uppercase; margin: 0; }
         .sysusers-add-btn {
           display: flex; align-items: center; gap: 8px;
-          padding: 11px 20px; background: #8b5cf6; color: white;
+          padding: 11px 20px; background: #F02E29; color: white;
           border-radius: var(--radius-sm); font-weight: 800;
           font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
-          border: none; cursor: pointer; box-shadow: 0 4px 14px rgba(139,92,246,0.3);
+          border: none; cursor: pointer; box-shadow: 0 4px 14px rgba(240,46,41,0.3);
         }
         .sysusers-search-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
         .sysusers-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -235,7 +235,7 @@ export default function SysAdminUsers() {
             display: 'flex', alignItems: 'center', gap: 6,
             fontSize: '0.62rem', fontWeight: 800,
             letterSpacing: '0.01em', textTransform: 'none',
-            color: '#8b5cf6', marginBottom: 8
+            color: 'var(--accent-red-text)', marginBottom: 8
           }}>
             <Shield size={12} /> Administrator Sistem
           </div>
@@ -312,9 +312,9 @@ export default function SysAdminUsers() {
                       <div style={{
                         width: 32, height: 32, borderRadius: '50%', flexShrink: 0,
                         background: user.role === 'sysadmin'
-                          ? 'linear-gradient(135deg, #8b5cf6, #6d28d9)'
+                          ? 'var(--accent-red-solid)'
                           : user.role === 'admin'
-                          ? 'linear-gradient(135deg, var(--accent-red), #A2120E)'
+                          ? 'var(--accent-red-solid)'
                           : 'linear-gradient(135deg, #3b82f6, #1d4ed8)',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         fontSize: '0.68rem', fontWeight: 800, color: 'white'
@@ -325,7 +325,7 @@ export default function SysAdminUsers() {
                     </div>
                   </td>
                   <td style={{ padding: '12px 16px', fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>{user.email}</td>
-                  <td style={{ padding: '12px 16px', fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>{user.phone || '—'}</td>
+                  <td style={{ padding: '12px 16px', fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>{user.phone || '-'}</td>
                   <td style={{ padding: '12px 16px' }}>
                     <span style={{
                       padding: '3px 10px', borderRadius: 'var(--radius-xs)',
@@ -352,7 +352,7 @@ export default function SysAdminUsers() {
                         style={{
                           display: 'flex', alignItems: 'center', gap: 4, padding: '5px 9px',
                           background: 'rgba(59,130,246,0.08)', border: '1px solid rgba(59,130,246,0.2)',
-                          borderRadius: 'var(--radius-xs)', color: '#3b82f6',
+                          borderRadius: 'var(--radius-xs)', color: 'var(--c-info)',
                           cursor: 'pointer', fontSize: '0.62rem', fontWeight: 800, transition: 'all 0.15s ease'
                         }}>
                         <Edit size={10} /> EDIT
@@ -362,7 +362,7 @@ export default function SysAdminUsers() {
                         style={{
                           display: 'flex', alignItems: 'center', gap: 4, padding: '5px 9px',
                           background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)',
-                          borderRadius: 'var(--radius-xs)', color: '#f59e0b',
+                          borderRadius: 'var(--radius-xs)', color: 'var(--c-warn)',
                           cursor: 'pointer', fontSize: '0.62rem', fontWeight: 800, transition: 'all 0.15s ease'
                         }}>
                         <Key size={10} /> RESET PW
@@ -375,8 +375,8 @@ export default function SysAdminUsers() {
                       }}
                         style={{
                           display: 'flex', alignItems: 'center', gap: 4, padding: '5px 9px',
-                          background: 'rgba(139,92,246,0.08)', border: '1px solid rgba(139,92,246,0.2)',
-                          borderRadius: 'var(--radius-xs)', color: '#8b5cf6',
+                          background: 'rgba(240,46,41,0.08)', border: '1px solid rgba(240,46,41,0.2)',
+                          borderRadius: 'var(--radius-xs)', color: 'var(--accent-red-text)',
                           opacity: isSelf ? 0.35 : 1,
                           cursor: isSelf ? 'not-allowed' : 'pointer', fontSize: '0.62rem', fontWeight: 800, transition: 'all 0.15s ease'
                         }}>
@@ -434,8 +434,8 @@ export default function SysAdminUsers() {
                   <input type="text" value={form.full_name}
                     onChange={e => setForm({ ...form, full_name: e.target.value })}
                     required={!editUser} placeholder="Nama lengkap" style={inputStyle}
-                    onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-                    onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                    onFocus={e => e.target.style.borderColor = '#F02E29'}
+                    onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                   />
                 </div>
                 <div>
@@ -443,8 +443,8 @@ export default function SysAdminUsers() {
                   <input type="email" value={form.email}
                     onChange={e => setForm({ ...form, email: e.target.value })}
                     required={!editUser} placeholder="email@example.com" style={inputStyle}
-                    onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-                    onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                    onFocus={e => e.target.style.borderColor = '#F02E29'}
+                    onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                   />
                 </div>
                 <div>
@@ -452,8 +452,8 @@ export default function SysAdminUsers() {
                   <input type="tel" value={form.phone}
                     onChange={e => setForm({ ...form, phone: e.target.value })}
                     placeholder="08xxxxxxxxxx" style={inputStyle}
-                    onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-                    onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                    onFocus={e => e.target.style.borderColor = '#F02E29'}
+                    onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                   />
                 </div>
                 {/* Role dan password hanya diubah lewat dialog ROLE / RESET PW (butuh password sysadmin) */}
@@ -467,8 +467,8 @@ export default function SysAdminUsers() {
                       onChange={e => setForm({ ...form, password: e.target.value })}
                       required={!editUser} placeholder={editUser ? 'Isi untuk mengganti' : 'Min. 8 karakter'}
                       style={{ ...inputStyle, paddingRight: 44 }}
-                      onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-                      onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                      onFocus={e => e.target.style.borderColor = '#F02E29'}
+                      onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                     />
                     <button type="button" onClick={() => setShowPass(!showPass)}
                       style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
@@ -480,8 +480,8 @@ export default function SysAdminUsers() {
                   <label style={labelStyle}>Role</label>
                   <select value={form.role} onChange={e => setForm({ ...form, role: e.target.value })}
                     style={{ ...inputStyle, appearance: 'none', cursor: 'pointer' }}
-                    onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-                    onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                    onFocus={e => e.target.style.borderColor = '#F02E29'}
+                    onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                   >
                     <option value="customer">Customer</option>
                     <option value="admin">Admin Toko</option>
@@ -495,8 +495,8 @@ export default function SysAdminUsers() {
                       onChange={e => setForm({ ...form, sysadmin_password: e.target.value })}
                       required placeholder="Password akun Anda" autoComplete="current-password"
                       style={inputStyle}
-                      onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-                      onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                      onFocus={e => e.target.style.borderColor = '#F02E29'}
+                      onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                     />
                   </div>
                 )}
@@ -508,7 +508,7 @@ export default function SysAdminUsers() {
                   BATAL
                 </button>
                 <button type="submit" disabled={saving}
-                  style={{ flex: 2, padding: '12px', background: saving ? 'var(--border-hover)' : '#8b5cf6', color: 'white', fontWeight: 800, fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none', borderRadius: 'var(--radius-sm)', border: 'none', cursor: saving ? 'not-allowed' : 'pointer', transition: 'all 0.2s ease' }}>
+                  style={{ flex: 2, padding: '12px', background: saving ? 'var(--border-hover)' : 'var(--accent-red-solid)', color: 'white', fontWeight: 800, fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none', borderRadius: 'var(--radius-sm)', border: 'none', cursor: saving ? 'not-allowed' : 'pointer', transition: 'all 0.2s ease' }}>
                   {saving ? 'Menyimpan...' : editUser ? 'Update akun' : 'Buat akun'}
                 </button>
               </div>
@@ -529,7 +529,7 @@ export default function SysAdminUsers() {
                 <X size={18} />
               </button>
             </div>
-            <div style={{ padding: '10px 14px', marginBottom: 20, background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)', borderRadius: 'var(--radius-sm)', fontSize: '0.82rem', color: '#f59e0b', fontWeight: 600 }}>
+            <div style={{ padding: '10px 14px', marginBottom: 20, background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)', borderRadius: 'var(--radius-sm)', fontSize: '0.82rem', color: 'var(--c-warn)', fontWeight: 600 }}>
               Reset password untuk: <strong>{resetTarget?.full_name}</strong> ({resetTarget?.email})
             </div>
             <form onSubmit={handleResetPassword}>
@@ -541,8 +541,8 @@ export default function SysAdminUsers() {
                       onChange={e => setResetForm(prev => ({ ...prev, new_password: e.target.value }))}
                       required placeholder="Min. 8 karakter"
                       style={{ ...inputStyle, paddingRight: 44 }}
-                      onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-                      onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                      onFocus={e => e.target.style.borderColor = '#F02E29'}
+                      onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                     />
                     <button type="button" onClick={() => setShowResetPass(!showResetPass)}
                       style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
@@ -557,8 +557,8 @@ export default function SysAdminUsers() {
                       onChange={e => setResetForm(prev => ({ ...prev, sysadmin_password: e.target.value }))}
                       required placeholder="Password akun sysadmin Anda"
                       style={{ ...inputStyle, paddingRight: 44 }}
-                      onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-                      onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                      onFocus={e => e.target.style.borderColor = '#F02E29'}
+                      onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                     />
                     <button type="button" onClick={() => setShowSysPass(!showSysPass)}
                       style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
@@ -608,8 +608,8 @@ export default function SysAdminUsers() {
                     onChange={e => setToggleSysPass(e.target.value)}
                     required placeholder="Password akun sysadmin Anda"
                     style={{ ...inputStyle, paddingRight: 44 }}
-                    onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-                    onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                    onFocus={e => e.target.style.borderColor = '#F02E29'}
+                    onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                   />
                   <button type="button" onClick={() => setShowToggleSysPass(!showToggleSysPass)}
                     style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
@@ -642,7 +642,7 @@ export default function SysAdminUsers() {
                 <X size={18} />
               </button>
             </div>
-            <div style={{ padding: '10px 14px', marginBottom: 20, background: 'rgba(139,92,246,0.08)', border: '1px solid rgba(139,92,246,0.2)', borderRadius: 'var(--radius-sm)', fontSize: '0.82rem', color: '#8b5cf6', fontWeight: 600 }}>
+            <div style={{ padding: '10px 14px', marginBottom: 20, background: 'rgba(240,46,41,0.08)', border: '1px solid rgba(240,46,41,0.2)', borderRadius: 'var(--radius-sm)', fontSize: '0.82rem', color: 'var(--accent-red-text)', fontWeight: 600 }}>
               Mengubah role: <strong>{roleTarget?.full_name}</strong> (saat ini: {roleTarget?.role})
             </div>
             <form onSubmit={handleSetRole}>
@@ -651,8 +651,8 @@ export default function SysAdminUsers() {
                   <label style={labelStyle}>Role Baru</label>
                   <select value={roleForm.role} onChange={e => setRoleForm(prev => ({ ...prev, role: e.target.value }))}
                     style={{ ...inputStyle, appearance: 'none', cursor: 'pointer' }}
-                    onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-                    onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                    onFocus={e => e.target.style.borderColor = '#F02E29'}
+                    onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                   >
                     <option value="customer">Customer</option>
                     <option value="admin">Admin Toko</option>
@@ -666,8 +666,8 @@ export default function SysAdminUsers() {
                       onChange={e => setRoleForm(prev => ({ ...prev, sysadmin_password: e.target.value }))}
                       required placeholder="Password akun sysadmin Anda"
                       style={{ ...inputStyle, paddingRight: 44 }}
-                      onFocus={e => e.target.style.borderColor = '#8b5cf6'}
-                      onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                      onFocus={e => e.target.style.borderColor = '#F02E29'}
+                      onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                     />
                     <button type="button" onClick={() => setShowRoleSysPass(!showRoleSysPass)}
                       style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
@@ -682,7 +682,7 @@ export default function SysAdminUsers() {
                   BATAL
                 </button>
                 <button type="submit" disabled={settingRole}
-                  style={{ flex: 2, padding: '12px', background: settingRole ? 'var(--border-hover)' : '#8b5cf6', color: 'white', fontWeight: 800, fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none', borderRadius: 'var(--radius-sm)', border: 'none', cursor: settingRole ? 'not-allowed' : 'pointer' }}>
+                  style={{ flex: 2, padding: '12px', background: settingRole ? 'var(--border-hover)' : 'var(--accent-red-solid)', color: 'white', fontWeight: 800, fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none', borderRadius: 'var(--radius-sm)', border: 'none', cursor: settingRole ? 'not-allowed' : 'pointer' }}>
                   {settingRole ? 'Menyimpan...' : 'Ubah role'}
                 </button>
               </div>

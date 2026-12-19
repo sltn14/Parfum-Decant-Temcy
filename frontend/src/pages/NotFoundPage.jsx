@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, Home, Search } from 'lucide-react'
 
+import { BottleIcon } from '../components/common/Glyphs'
 export default function NotFoundPage() {
   const navigate = useNavigate()
 
@@ -11,24 +12,6 @@ export default function NotFoundPage() {
       background: 'var(--bg-primary)', padding: 32,
       position: 'relative', overflow: 'hidden'
     }}>
-      {/* BG */}
-      <div style={{
-        position: 'absolute', inset: 0,
-        background: 'radial-gradient(ellipse at 50% 40%, rgba(240,46,41,0.06) 0%, transparent 60%)'
-      }} />
-
-      {/* Decorative rings */}
-      <div style={{
-        position: 'absolute', width: 500, height: 500,
-        borderRadius: '50%', border: '1px solid rgba(240,46,41,0.06)',
-        animation: 'rotate-slow 30s linear infinite'
-      }} />
-      <div style={{
-        position: 'absolute', width: 350, height: 350,
-        borderRadius: '50%', border: '1px solid rgba(240,46,41,0.04)',
-        animation: 'rotate-reverse 20s linear infinite'
-      }} />
-
       <div style={{
         textAlign: 'center', position: 'relative', zIndex: 1,
         animation: 'fadeInUp 0.6s ease'
@@ -38,23 +21,18 @@ export default function NotFoundPage() {
           fontSize: 'clamp(6rem, 18vw, 10rem)',
           fontWeight: 900, lineHeight: 1,
           letterSpacing: '-0.05em',
-          background: 'linear-gradient(135deg, var(--accent-red), #A2120E, var(--accent-red))',
-          backgroundSize: '200% auto',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          backgroundClip: 'text',
-          animation: 'redShimmer 3s linear infinite',
+          color: 'var(--accent-red-text)',
           marginBottom: 8
         }}>404</div>
 
-        <div style={{ fontSize: '2.5rem', marginBottom: 24, animation: 'float 4s ease-in-out infinite' }}>
-          🧴
+        <div style={{ fontSize: '2.5rem', marginBottom: 24, color: 'var(--text-muted)' }}>
+          <BottleIcon />
         </div>
 
         <div style={{
           fontSize: '0.62rem', fontWeight: 800,
-          letterSpacing: '0.25em', textTransform: 'uppercase',
-          color: 'var(--accent-red)', marginBottom: 14
+          letterSpacing: '0.04em', textTransform: 'uppercase',
+          color: 'var(--accent-red-text)', marginBottom: 14
         }}>Halaman Tidak Ditemukan</div>
 
         <h1 style={{
@@ -83,7 +61,7 @@ export default function NotFoundPage() {
               border: '1px solid var(--border-default)',
               borderRadius: 'var(--radius-sm)',
               color: 'var(--text-secondary)', fontWeight: 800,
-              fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+              fontSize: '0.68rem', letterSpacing: '0.04em', textTransform: 'uppercase',
               cursor: 'pointer', transition: 'all 0.2s ease'
             }}
             onMouseEnter={e => {
@@ -105,7 +83,7 @@ export default function NotFoundPage() {
               border: '1px solid var(--border-default)',
               borderRadius: 'var(--radius-sm)',
               color: 'var(--text-secondary)', fontWeight: 800,
-              fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+              fontSize: '0.68rem', letterSpacing: '0.04em', textTransform: 'uppercase',
               cursor: 'pointer', transition: 'all 0.2s ease'
             }}
             onMouseEnter={e => {
@@ -123,9 +101,9 @@ export default function NotFoundPage() {
             style={{
               display: 'flex', alignItems: 'center', gap: 8,
               padding: '12px 22px',
-              background: 'var(--accent-red)', color: 'white',
+              background: 'var(--accent-red-solid)', color: 'white',
               borderRadius: 'var(--radius-sm)', fontWeight: 800,
-              fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+              fontSize: '0.68rem', letterSpacing: '0.04em', textTransform: 'uppercase',
               border: 'none', cursor: 'pointer',
               boxShadow: '0 4px 16px rgba(240,46,41,0.35)',
               transition: 'all 0.3s ease'

@@ -61,7 +61,7 @@ export default function AdminContactCard({ orderCode, storeId }) {
         onClick={e => e.stopPropagation()}
         style={{
           padding: '10px 18px', background: '#25D366', color: '#fff', borderRadius: 'var(--radius-sm)',
-          fontWeight: 800, fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+          fontWeight: 800, fontSize: '0.72rem', letterSpacing: '0.04em', textTransform: 'uppercase',
           textDecoration: 'none', whiteSpace: 'nowrap'
         }}>
         Chat Admin

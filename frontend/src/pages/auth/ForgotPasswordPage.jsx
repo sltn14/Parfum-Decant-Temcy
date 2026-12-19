@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import api from '../../api/axios'
 import toast from 'react-hot-toast'
 
+import { MailGlyph } from '../../components/common/Glyphs'
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('')
   const [loading, setLoading] = useState(false)
@@ -45,9 +46,9 @@ export default function ForgotPasswordPage() {
               style={{ width: 100, height: 100, filter: 'brightness(0) invert(1)', transform: 'scale(2.2)', objectFit: 'contain' }}
             />
           </div>
-          <span style={{ fontWeight: 900, fontSize: '0.82rem', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+          <span style={{ fontWeight: 900, fontSize: '0.82rem', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
             <span style={{ color: 'var(--text-primary)' }}>DECANT </span>
-            <span style={{ color: 'var(--accent-red)' }}>TEMCY</span>
+            <span style={{ color: 'var(--accent-red-text)' }}>TEMCY</span>
           </span>
         </Link>
 
@@ -67,7 +68,7 @@ export default function ForgotPasswordPage() {
               <div style={{ marginBottom: 24 }}>
                 <label style={{
                   display: 'block', fontSize: '0.65rem', fontWeight: 800,
-                  letterSpacing: '0.18em', textTransform: 'uppercase',
+                  letterSpacing: '0.04em', textTransform: 'uppercase',
                   color: 'var(--text-muted)', marginBottom: 8
                 }}>Email</label>
                 <input
@@ -84,16 +85,16 @@ export default function ForgotPasswordPage() {
                     outline: 'none', fontFamily: 'var(--font-sans)', fontWeight: 500
                   }}
                   onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                  onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                  onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                 />
               </div>
 
               <button type="submit" disabled={loading}
                 style={{
                   width: '100%', padding: '15px',
-                  background: loading ? 'var(--border-hover)' : 'var(--accent-red)',
+                  background: loading ? 'var(--border-hover)' : 'var(--accent-red-solid)',
                   color: 'white', fontWeight: 800, fontSize: '0.78rem',
-                  letterSpacing: '0.15em', textTransform: 'uppercase',
+                  letterSpacing: '0.04em', textTransform: 'uppercase',
                   borderRadius: 'var(--radius-sm)', border: 'none',
                   cursor: loading ? 'not-allowed' : 'pointer',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
@@ -106,7 +107,7 @@ export default function ForgotPasswordPage() {
               <Link to="/login" style={{
                 display: 'inline-flex', alignItems: 'center', gap: 8,
                 fontSize: '0.75rem', fontWeight: 700,
-                letterSpacing: '0.1em', textTransform: 'uppercase',
+                letterSpacing: '0.04em', textTransform: 'uppercase',
                 color: 'var(--text-muted)', textDecoration: 'none',
                 transition: 'color 0.2s ease'
               }}
@@ -125,7 +126,7 @@ export default function ForgotPasswordPage() {
               border: '1px solid rgba(240,46,41,0.2)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               margin: '0 auto 24px', fontSize: '1.8rem'
-            }}>📧</div>
+            }}><MailGlyph /></div>
             <h2 style={{
               fontSize: '1.5rem', fontWeight: 900,
               letterSpacing: '-0.02em', textTransform: 'uppercase', marginBottom: 12
@@ -140,8 +141,8 @@ export default function ForgotPasswordPage() {
             <Link to="/login" style={{
               display: 'inline-flex', alignItems: 'center', gap: 8,
               fontSize: '0.75rem', fontWeight: 800,
-              letterSpacing: '0.12em', textTransform: 'uppercase',
-              color: 'var(--accent-red)', textDecoration: 'none'
+              letterSpacing: '0.04em', textTransform: 'uppercase',
+              color: 'var(--accent-red-text)', textDecoration: 'none'
             }}>
               <ArrowLeft size={14} /> KEMBALI KE LOGIN
             </Link>

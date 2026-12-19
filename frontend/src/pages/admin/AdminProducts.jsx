@@ -9,6 +9,7 @@ const formatRupiah = (num) =>
 
 import { API_URL } from '../../config/env'
 
+import { BottleIcon } from '../../components/common/Glyphs'
 const EMPTY_FORM = {
   brand: '', product_name: '', concentration: '', gender: 'Unisex',
   top_notes: '', middle_notes: '', base_notes: '', main_accords: '',
@@ -209,7 +210,7 @@ export default function AdminProducts() {
   const inputStyle = {
     width: '100%', padding: '10px 12px',
     background: 'var(--bg-input)',
-    border: '1px solid var(--border-default)',
+    border: '1px solid var(--border-input)',
     borderRadius: 'var(--radius-sm)',
     color: 'var(--text-primary)', fontSize: '0.82rem',
     outline: 'none', fontFamily: 'var(--font-sans)', fontWeight: 500,
@@ -242,7 +243,7 @@ export default function AdminProducts() {
           font-weight: 800;
           letter-spacing: 0.22em;
           text-transform: uppercase;
-          color: var(--accent-red);
+          color: var(--accent-red-text);
           margin-bottom: 8px;
         }
         .ap-h1 {
@@ -258,7 +259,7 @@ export default function AdminProducts() {
           align-items: center;
           gap: 8px;
           padding: 11px 20px;
-          background: var(--accent-red);
+          background: var(--accent-red-solid);
           color: white;
           border-radius: var(--radius-sm);
           font-weight: 800;
@@ -403,7 +404,6 @@ export default function AdminProducts() {
           align-items: center;
           justify-content: center;
           padding: 24px;
-          backdrop-filter: blur(8px);
         }
         .ap-modal {
           background: var(--bg-card);
@@ -433,7 +433,7 @@ export default function AdminProducts() {
           font-weight: 800;
           letter-spacing: 0.15em;
           text-transform: uppercase;
-          color: var(--accent-red);
+          color: var(--accent-red-text);
           margin-bottom: 12px;
           display: flex;
           align-items: center;
@@ -571,7 +571,7 @@ export default function AdminProducts() {
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       />
                     ) : (
-                      <span style={{ fontSize: '1.2rem' }}>🧴</span>
+                      <span style={{ fontSize: '1.2rem' }}><BottleIcon /></span>
                     )}
                   </div>
                 </td>
@@ -584,7 +584,7 @@ export default function AdminProducts() {
                   <span style={{
                     fontSize: '0.62rem', fontWeight: 800,
                     letterSpacing: '0.01em', textTransform: 'none',
-                    color: 'var(--accent-red)'
+                    color: 'var(--accent-red-text)'
                   }}>{product.brand}</span>
                 </td>
                 <td className="ap-td" style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 500 }}>
@@ -602,7 +602,7 @@ export default function AdminProducts() {
                       compact
                     />
                   ) : (
-                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>—</span>
+                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>-</span>
                   )}
                 </td>
                 <td className="ap-td">
@@ -624,7 +624,7 @@ export default function AdminProducts() {
                         background: 'rgba(59,130,246,0.08)',
                         border: '1px solid rgba(59,130,246,0.2)',
                         borderRadius: 'var(--radius-xs)',
-                        color: '#3b82f6', cursor: 'pointer',
+                        color: 'var(--c-info)', cursor: 'pointer',
                         fontSize: '0.62rem', fontWeight: 800,
                         display: 'flex', alignItems: 'center', gap: 4,
                         transition: 'all 0.15s ease'
@@ -638,7 +638,7 @@ export default function AdminProducts() {
                           background: 'rgba(34,197,94,0.08)',
                           border: '1px solid rgba(34,197,94,0.2)',
                           borderRadius: 'var(--radius-xs)',
-                          color: '#22c55e', cursor: 'pointer',
+                          color: 'var(--c-ok)', cursor: 'pointer',
                           fontSize: '0.62rem', fontWeight: 800,
                           display: 'flex', alignItems: 'center', gap: 4
                         }}>
@@ -651,7 +651,7 @@ export default function AdminProducts() {
                         background: 'rgba(239,68,68,0.08)',
                         border: '1px solid rgba(239,68,68,0.2)',
                         borderRadius: 'var(--radius-xs)',
-                        color: '#ef4444', cursor: 'pointer',
+                        color: 'var(--c-err)', cursor: 'pointer',
                         fontSize: '0.62rem', fontWeight: 800,
                         display: 'flex', alignItems: 'center', gap: 4,
                         transition: 'all 0.15s ease'
@@ -677,7 +677,7 @@ export default function AdminProducts() {
               color: page === 1 ? 'var(--text-muted)' : 'var(--text-primary)',
               cursor: page === 1 ? 'not-allowed' : 'pointer',
               fontWeight: 700, fontSize: '0.75rem'
-            }}>← PREV</button>
+            }}>Sebelumnya</button>
           <span style={{ padding: '8px 16px', color: 'var(--text-muted)', fontSize: '0.75rem', fontWeight: 700 }}>
             {page} / {totalPages}
           </span>
@@ -689,7 +689,7 @@ export default function AdminProducts() {
               color: page === totalPages ? 'var(--text-muted)' : 'var(--text-primary)',
               cursor: page === totalPages ? 'not-allowed' : 'pointer',
               fontWeight: 700, fontSize: '0.75rem'
-            }}>NEXT →</button>
+            }}>Berikutnya</button>
         </div>
       )}
 
@@ -746,12 +746,12 @@ export default function AdminProducts() {
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       />
                     ) : (
-                      <span style={{ fontSize: '1.5rem' }}>🧴</span>
+                      <span style={{ fontSize: '1.5rem' }}><BottleIcon /></span>
                     )}
                   </div>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 3 }}>
-                      {imagePreview ? 'Foto dipilih — klik untuk ganti' : editProduct?.image_filename ? 'Ada foto — klik untuk ganti' : 'Klik untuk pilih foto produk'}
+                      {imagePreview ? 'Foto dipilih, klik untuk ganti' : editProduct?.image_filename ? 'Ada foto, klik untuk ganti' : 'Klik untuk pilih foto produk'}
                     </div>
                     <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 400 }}>
                       JPG, PNG, WEBP · Maks 5MB
@@ -761,7 +761,7 @@ export default function AdminProducts() {
                 </div>
               </div>
 
-              {/* Stok ML Section — di atas form utama supaya keliatan duluan */}
+              {/* Stok ML Section - di atas form utama supaya keliatan duluan */}
               <div className="ap-stock-section" style={{ marginBottom: 20 }}>
                 <div className="ap-stock-section-title">
                   <Droplets size={12} /> Stok Parfum (ml)
@@ -787,7 +787,7 @@ export default function AdminProducts() {
                         placeholder="Contoh: 100"
                         style={inputStyle}
                         onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                        onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                        onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                       />
                       <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', marginTop: 4, fontWeight: 500 }}>
                         Sisa ml botol besar saat ini. Bisa diubah lagi di menu Inventaris
@@ -802,7 +802,7 @@ export default function AdminProducts() {
                       placeholder="Contoh: 100"
                       style={inputStyle}
                       onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                      onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                      onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                     />
                     <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', marginTop: 4, fontWeight: 500 }}>
                       {editProduct
@@ -832,7 +832,6 @@ export default function AdminProducts() {
                   { label: 'Konsentrasi', name: 'concentration', placeholder: 'EDP / EDT / Extrait' },
                   { label: 'Ketahanan', name: 'longevity_display', placeholder: '6-8 jam' },
                   { label: 'Harga 1ml', name: 'price_1ml', type: 'number' },
-                  { label: 'Harga 2ml', name: 'price_2ml', type: 'number' },
                   { label: 'Harga 3ml', name: 'price_3ml', type: 'number' },
                   { label: 'Harga 5ml', name: 'price_5ml', type: 'number' },
                   { label: 'Harga 10ml', name: 'price_10ml', type: 'number' },
@@ -844,7 +843,7 @@ export default function AdminProducts() {
                       required={required} placeholder={placeholder}
                       style={inputStyle}
                       onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                      onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                      onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                     />
                   </div>
                 ))}
@@ -888,7 +887,7 @@ export default function AdminProducts() {
                     rows={2}
                     style={{ ...inputStyle, resize: 'vertical' }}
                     onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                    onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                    onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                   />
                 </div>
               ))}
@@ -908,7 +907,7 @@ export default function AdminProducts() {
                 <button type="submit" disabled={saving}
                   style={{
                     flex: 2, padding: '12px',
-                    background: saving ? 'var(--border-hover)' : 'var(--accent-red)',
+                    background: saving ? 'var(--border-hover)' : 'var(--accent-red-solid)',
                     color: 'white', fontWeight: 800,
                     fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none',
                     borderRadius: 'var(--radius-sm)', border: 'none',

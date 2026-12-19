@@ -71,7 +71,7 @@ export default function GoogleCallbackPage() {
         }} />
         <div style={{
           fontSize: '0.72rem', fontWeight: 800,
-          letterSpacing: '0.15em', textTransform: 'uppercase',
+          letterSpacing: '0.04em', textTransform: 'uppercase',
           color: 'var(--text-muted)'
         }}>MEMPROSES LOGIN GOOGLE...</div>
       </div>

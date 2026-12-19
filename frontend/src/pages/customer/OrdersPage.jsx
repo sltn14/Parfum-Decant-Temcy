@@ -9,12 +9,12 @@ const formatRupiah = (num) =>
   new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num)
 
 const STATUS_CONFIG = {
-  pending: { label: 'MENUNGGU BAYAR', color: '#f59e0b', bg: 'rgba(245,158,11,0.08)', border: 'rgba(245,158,11,0.2)' },
-  paid: { label: 'DIBAYAR', color: '#3b82f6', bg: 'rgba(59,130,246,0.08)', border: 'rgba(59,130,246,0.2)' },
-  processing: { label: 'DIPROSES', color: '#8b5cf6', bg: 'rgba(139,92,246,0.08)', border: 'rgba(139,92,246,0.2)' },
-  shipped: { label: 'DIKIRIM', color: '#06b6d4', bg: 'rgba(6,182,212,0.08)', border: 'rgba(6,182,212,0.2)' },
-  delivered: { label: 'SELESAI', color: '#22c55e', bg: 'rgba(34,197,94,0.08)', border: 'rgba(34,197,94,0.2)' },
-  cancelled: { label: 'DIBATALKAN', color: '#ef4444', bg: 'rgba(239,68,68,0.08)', border: 'rgba(239,68,68,0.2)' }
+  pending: { label: 'MENUNGGU BAYAR', color: 'var(--c-warn)', bg: 'rgba(245,158,11,0.08)', border: 'rgba(245,158,11,0.2)' },
+  paid: { label: 'DIBAYAR', color: 'var(--c-info)', bg: 'rgba(59,130,246,0.08)', border: 'rgba(59,130,246,0.2)' },
+  processing: { label: 'DIPROSES', color: 'var(--c-teal)', bg: 'rgba(20,184,166,0.08)', border: 'rgba(20,184,166,0.2)' },
+  shipped: { label: 'DIKIRIM', color: 'var(--c-cyan)', bg: 'rgba(6,182,212,0.08)', border: 'rgba(6,182,212,0.2)' },
+  delivered: { label: 'SELESAI', color: 'var(--c-ok)', bg: 'rgba(34,197,94,0.08)', border: 'rgba(34,197,94,0.2)' },
+  cancelled: { label: 'DIBATALKAN', color: 'var(--c-err)', bg: 'rgba(239,68,68,0.08)', border: 'rgba(239,68,68,0.2)' }
 }
 
 const FILTER_TABS = [
@@ -74,7 +74,7 @@ export default function OrdersPage() {
           animation: 'rotate-slow 0.8s linear infinite',
           margin: '0 auto 14px'
         }} />
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.1em' }}>
+        <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.04em' }}>
           MEMUAT...
         </p>
       </div>
@@ -92,9 +92,9 @@ export default function OrdersPage() {
         .orders-label-tag {
           font-size: 0.65rem;
           font-weight: 800;
-          letter-spacing: 0.22em;
+          letter-spacing: 0.04em;
           text-transform: uppercase;
-          color: var(--accent-red);
+          color: var(--accent-red-text);
           margin-bottom: 10px;
         }
         .orders-header-row {
@@ -135,7 +135,7 @@ export default function OrdersPage() {
           font-weight: 800;
           cursor: pointer;
           font-size: 0.6rem;
-          letter-spacing: 0.1em;
+          letter-spacing: 0.04em;
           transition: all 0.2s ease;
           display: flex;
           align-items: center;
@@ -183,7 +183,7 @@ export default function OrdersPage() {
           border-radius: var(--radius-xs);
           font-size: 0.58rem;
           font-weight: 800;
-          letter-spacing: 0.12em;
+          letter-spacing: 0.04em;
         }
         .orders-chips-row {
           display: flex;
@@ -214,7 +214,7 @@ export default function OrdersPage() {
         }
         .orders-total {
           font-weight: 900;
-          color: var(--accent-red);
+          color: var(--accent-red-text);
           font-size: 0.95rem;
           letter-spacing: -0.01em;
         }
@@ -250,7 +250,7 @@ export default function OrdersPage() {
           }
           .orders-label-tag {
             font-size: 0.55rem !important;
-            letter-spacing: 0.15em !important;
+            letter-spacing: 0.04em !important;
           }
           .orders-header-row {
             flex-direction: column !important;
@@ -390,9 +390,9 @@ export default function OrdersPage() {
               <button onClick={() => navigate('/catalog')}
                 style={{
                   padding: '13px 28px',
-                  background: 'var(--accent-red)', color: 'white',
+                  background: 'var(--accent-red-solid)', color: 'white',
                   borderRadius: 'var(--radius-sm)', fontWeight: 800,
-                  fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+                  fontSize: '0.75rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                   border: 'none', cursor: 'pointer',
                   boxShadow: '0 4px 16px rgba(240,46,41,0.3)'
                 }}>
@@ -423,7 +423,7 @@ export default function OrdersPage() {
                         {order.delivery_method === 'pickup' && (
                           <span style={{
                             marginLeft: 6, fontSize: '0.6rem', fontWeight: 800,
-                            color: '#22c55e', letterSpacing: '0.1em',
+                            color: 'var(--c-ok)', letterSpacing: '0.04em',
                             padding: '1px 6px',
                             background: 'rgba(34,197,94,0.1)',
                             borderRadius: 'var(--radius-xs)'
@@ -472,7 +472,7 @@ export default function OrdersPage() {
                   marginTop: 6, padding: '13px', width: '100%',
                   background: 'var(--bg-card)', border: '1px solid var(--border-default)',
                   borderRadius: 'var(--radius-md)', color: 'var(--text-secondary)',
-                  fontWeight: 800, fontSize: '0.7rem', letterSpacing: '0.1em',
+                  fontWeight: 800, fontSize: '0.7rem', letterSpacing: '0.04em',
                   cursor: loadingMore ? 'not-allowed' : 'pointer'
                 }}>
                 {loadingMore ? 'MEMUAT...' : 'MUAT LEBIH BANYAK'}

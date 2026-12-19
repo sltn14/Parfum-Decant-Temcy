@@ -82,7 +82,7 @@ export default function SysAdminDashboard() {
       <div style={{
         width: 40, height: 40, borderRadius: '50%',
         border: '2px solid var(--border-default)',
-        borderTopColor: '#8b5cf6',
+        borderTopColor: '#F02E29',
         animation: 'rotate-slow 0.8s linear infinite'
       }} />
     </div>
@@ -94,19 +94,19 @@ export default function SysAdminDashboard() {
       icon: <Database size={20} />,
       status: status?.status?.database?.status,
       extra: status?.status?.database?.latency,
-      color: '#3b82f6'
+      color: 'var(--c-info)'
     },
     {
       label: 'EMAIL (SMTP)',
       icon: <Mail size={20} />,
       status: status?.status?.smtp?.status,
-      color: '#f59e0b'
+      color: 'var(--c-warn)'
     },
     {
       label: 'Chatbot Mincy',
       icon: <MessageCircle size={20} />,
       status: status?.status?.chatbot?.status,
-      color: '#8b5cf6'
+      color: 'var(--accent-red-text)'
     }
   ]
 
@@ -138,7 +138,7 @@ export default function SysAdminDashboard() {
           display: 'flex', alignItems: 'center', gap: 8,
           fontSize: '0.62rem', fontWeight: 800,
           letterSpacing: '0.01em', textTransform: 'none',
-          color: '#8b5cf6', marginBottom: 8
+          color: 'var(--accent-red-text)', marginBottom: 8
         }}>
           <Shield size={14} /> Administrator Sistem
         </div>
@@ -155,21 +155,21 @@ export default function SysAdminDashboard() {
             label: 'User aktif hari ini',
             value: status?.stats?.active_users_today || 0,
             icon: <Users size={18} />,
-            color: '#22c55e',
+            color: 'var(--c-ok)',
             display: `${status?.stats?.active_users_today || 0} user`
           },
           {
             label: 'Total customer',
             value: status?.stats?.total_users || 0,
             icon: <Users size={18} />,
-            color: '#3b82f6',
+            color: 'var(--c-info)',
             display: `${status?.stats?.total_users || 0} user`
           },
           {
             label: 'Server uptime',
             value: formatUptime(uptimeSeconds),
             icon: <Clock size={18} />,
-            color: '#8b5cf6',
+            color: 'var(--accent-red-text)',
             isText: true
           }
         ].map(({ label, value, icon, color, display, isText }, i) => (
@@ -282,7 +282,7 @@ export default function SysAdminDashboard() {
               <span style={{
                 fontSize: '0.82rem', fontWeight: 700,
                 fontVariantNumeric: 'tabular-nums'
-              }}>{value || '—'}</span>
+              }}>{value || '-'}</span>
             </div>
           ))}
         </div>

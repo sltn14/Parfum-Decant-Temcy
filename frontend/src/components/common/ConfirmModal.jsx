@@ -49,7 +49,7 @@ export default function ConfirmModal({
               border: '1px solid var(--border-default)',
               borderRadius: 'var(--radius-sm)',
               color: 'var(--text-secondary)', fontWeight: 800,
-              fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+              fontSize: '0.7rem', letterSpacing: '0.04em', textTransform: 'uppercase',
               cursor: 'pointer'
             }}>BATAL</button>
           <button onClick={onConfirm} disabled={loading}
@@ -58,7 +58,7 @@ export default function ConfirmModal({
               background: loading ? 'var(--border-hover)' : confirmColor,
               color: 'white', borderRadius: 'var(--radius-sm)',
               fontWeight: 800, fontSize: '0.7rem',
-              letterSpacing: '0.1em', textTransform: 'uppercase',
+              letterSpacing: '0.04em', textTransform: 'uppercase',
               border: 'none', cursor: loading ? 'not-allowed' : 'pointer',
               transition: 'all 0.2s ease'
             }}>

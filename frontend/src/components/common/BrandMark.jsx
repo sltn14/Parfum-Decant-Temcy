@@ -15,10 +15,10 @@ export default function BrandMark({ size = 40, showName = true, nameSize = '0.85
       {showName && (
         <span style={{
           fontFamily: 'var(--font-sans)', fontWeight: 900, fontSize: nameSize,
-          letterSpacing: '0.1em', textTransform: 'uppercase', lineHeight: 1.1
+          letterSpacing: '0.04em', textTransform: 'uppercase', lineHeight: 1.1
         }}>
           <span style={{ color: 'var(--text-primary)' }}>DECANT </span>
-          <span style={{ color: 'var(--accent-red)' }}>TEMCY</span>
+          <span style={{ color: 'var(--accent-red-text)' }}>TEMCY</span>
         </span>
       )}
     </span>

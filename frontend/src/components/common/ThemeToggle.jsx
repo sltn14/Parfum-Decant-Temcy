@@ -1,7 +1,7 @@
 import { Sun, Moon } from 'lucide-react'
 import useThemeStore from '../../store/themeStore'
 
-export default function ThemeToggle({ size = 38 }) {
+export default function ThemeToggle({ size = 44 }) {
   const { theme, toggleTheme } = useThemeStore()
   const isDark = theme === 'dark'
   return (

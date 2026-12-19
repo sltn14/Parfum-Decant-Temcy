@@ -5,22 +5,23 @@ import toast from 'react-hot-toast'
 import ConfirmModal from '../../components/common/ConfirmModal'
 
 import { API_URL } from '../../config/env'
+import { BottleIcon } from '../../components/common/Glyphs'
 const STOCK_MIN_ML = 20 // sama dengan batas menipis di backend (STOCK_LOW_THRESHOLD)
 
 const formatRupiah = (num) =>
   new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num)
 
-const SIZES = [1, 2, 3, 5, 10]
+const SIZES = [1, 3, 5, 10]
 
 // Stok = sisa ml botol besar (products.stock_ml)
 const getTotalStock = (product) => Number(product.stock_ml) || 0
 
-// Status config — dot + label only, no icon clutter
+// Status config - dot + label only, no icon clutter
 const getStokStatus = (product) => {
   const total = getTotalStock(product)
-  if (total <= 0) return { label: 'Habis', color: '#ef4444', dot: '#ef4444', bg: 'rgba(239,68,68,0.07)', tier: 0 }
-  if (total <= STOCK_MIN_ML) return { label: 'Menipis', color: '#f59e0b', dot: '#f59e0b', bg: 'rgba(245,158,11,0.07)', tier: 1 }
-  return { label: 'Aman', color: '#22c55e', dot: '#22c55e', bg: 'rgba(34,197,94,0.07)', tier: 2 }
+  if (total <= 0) return { label: 'Habis', color: 'var(--c-err)', dot: '#ef4444', bg: 'rgba(239,68,68,0.07)', tier: 0 }
+  if (total <= STOCK_MIN_ML) return { label: 'Menipis', color: 'var(--c-warn)', dot: '#f59e0b', bg: 'rgba(245,158,11,0.07)', tier: 1 }
+  return { label: 'Aman', color: 'var(--c-ok)', dot: '#22c55e', bg: 'rgba(34,197,94,0.07)', tier: 2 }
 }
 
 export default function AdminInventory() {
@@ -104,11 +105,11 @@ export default function AdminInventory() {
   }
 
   const summaryCards = [
-    { label: 'Stok Habis', value: summary.habis, color: '#ef4444', f: 'habis',
+    { label: 'Stok Habis', value: summary.habis, color: 'var(--c-err)', f: 'habis',
       desc: 'produk kosong' },
-    { label: 'Stok Menipis', value: summary.menipis, color: '#f59e0b', f: 'menipis',
+    { label: 'Stok Menipis', value: summary.menipis, color: 'var(--c-warn)', f: 'menipis',
       desc: `≤ ${STOCK_MIN_ML} ml tersisa` },
-    { label: 'Stok Aman', value: summary.aman, color: '#22c55e', f: 'aman',
+    { label: 'Stok Aman', value: summary.aman, color: 'var(--c-ok)', f: 'aman',
       desc: 'siap jual' },
   ]
 
@@ -119,7 +120,7 @@ export default function AdminInventory() {
         .inv-label-tag {
           font-size: 0.62rem; font-weight: 800;
           letter-spacing: 0.22em; text-transform: uppercase;
-          color: var(--accent-red); margin-bottom: 8px;
+          color: var(--accent-red-text); margin-bottom: 8px;
         }
         .inv-h1 {
           font-weight: 900; font-size: 1.8rem;
@@ -258,7 +259,7 @@ export default function AdminInventory() {
             <button key={key} onClick={() => { setFilter(key); setPage(1) }}
               style={{
                 padding: '8px 16px',
-                background: filter === key ? 'var(--accent-red)' : 'var(--bg-card)',
+                background: filter === key ? 'var(--accent-red-solid)' : 'var(--bg-card)',
                 border: `1px solid ${filter === key ? 'transparent' : 'var(--border-default)'}`,
                 borderRadius: 100,
                 color: filter === key ? 'white' : 'var(--text-muted)',
@@ -345,7 +346,7 @@ export default function AdminInventory() {
                           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                         />
                       ) : (
-                        <span style={{ fontSize: '1.1rem' }}>🧴</span>
+                        <span style={{ fontSize: '1.1rem' }}><BottleIcon /></span>
                       )}
                     </div>
                   </td>
@@ -357,7 +358,7 @@ export default function AdminInventory() {
                     </div>
                     <div style={{
                       fontSize: '0.7rem', fontWeight: 700,
-                      color: 'var(--accent-red)', marginBottom: 2
+                      color: 'var(--accent-red-text)', marginBottom: 2
                     }}>{product.brand}</div>
                     <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 500 }}>
                       {[product.concentration, product.gender].filter(Boolean).join(' · ')}
@@ -374,7 +375,7 @@ export default function AdminInventory() {
                         <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginLeft: 2 }}>/ml</span>
                       </div>
                     ) : (
-                      <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>—</span>
+                      <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>-</span>
                     )}
                   </td>
 
@@ -401,7 +402,7 @@ export default function AdminInventory() {
                     })()}
                   </td>
 
-                  {/* Status — dot + label, clean */}
+                  {/* Status - dot + label, clean */}
                   <td style={{ padding: '12px 16px' }}>
                     <span style={{
                       display: 'inline-flex', alignItems: 'center', gap: 6,
@@ -440,7 +441,7 @@ export default function AdminInventory() {
                         }}
                         onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
                         onBlur={e => {
-                          if (edit === undefined || edit === '') e.target.style.borderColor = 'var(--border-default)'
+                          if (edit === undefined || edit === '') e.target.style.borderColor = 'var(--border-input)'
                         }}
                       />
                       <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)' }}>ml</span>
@@ -454,7 +455,7 @@ export default function AdminInventory() {
                       disabled={!changed || isSaving}
                       style={{
                         padding: '7px 16px',
-                        background: changed && !isSaving ? 'var(--accent-red)' : 'var(--bg-elevated)',
+                        background: changed && !isSaving ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
                         border: `1px solid ${changed && !isSaving ? 'transparent' : 'var(--border-default)'}`,
                         borderRadius: 6,
                         color: changed && !isSaving ? 'white' : 'var(--text-muted)',
@@ -482,7 +483,7 @@ export default function AdminInventory() {
               border: '1px solid var(--border-default)', borderRadius: 6,
               color: page === 1 ? 'var(--text-muted)' : 'var(--text-primary)',
               cursor: page === 1 ? 'not-allowed' : 'pointer', fontWeight: 700, fontSize: '0.78rem'
-            }}>← Prev</button>
+            }}>Sebelumnya</button>
           <span style={{ padding: '8px 16px', color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 600 }}>
             {page} / {totalPages}
           </span>
@@ -492,7 +493,7 @@ export default function AdminInventory() {
               border: '1px solid var(--border-default)', borderRadius: 6,
               color: page === totalPages ? 'var(--text-muted)' : 'var(--text-primary)',
               cursor: page === totalPages ? 'not-allowed' : 'pointer', fontWeight: 700, fontSize: '0.78rem'
-            }}>Next →</button>
+            }}>Berikutnya</button>
         </div>
       )}
 

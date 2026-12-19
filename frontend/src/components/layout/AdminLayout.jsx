@@ -1,7 +1,6 @@
 import { useState, useRef } from 'react'
 import { Outlet, Link, useLocation } from 'react-router-dom'
 import { useResponsiveTables, RESPONSIVE_TABLE_CSS } from './responsiveTables'
-import { Toaster } from 'react-hot-toast'
 import { LayoutDashboard, Package, ShoppingBag, BarChart2, Star, Tag, Lightbulb, Archive, MapPin, Truck, LogOut, Menu, X } from 'lucide-react'
 import useAuthStore from '../../store/authStore'
 import api from '../../api/axios'
@@ -69,7 +68,7 @@ export default function AdminLayout() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
           <div style={{
             width: 32, height: 32, borderRadius: '50%', flexShrink: 0,
-            background: 'linear-gradient(135deg, var(--accent-red), #A2120E)',
+            background: 'var(--accent-red-solid)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontSize: '0.68rem', fontWeight: 800, color: 'white'
           }}>
@@ -79,7 +78,7 @@ export default function AdminLayout() {
             <div style={{ fontWeight: 700, fontSize: '0.82rem', color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {user?.full_name}
             </div>
-            <div style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--accent-red)' }}>
+            <div style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--accent-red-text)' }}>
               Admin toko
             </div>
           </div>
@@ -92,7 +91,7 @@ export default function AdminLayout() {
             width: '100%', padding: '9px',
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
             background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.15)',
-            borderRadius: 'var(--radius-sm)', color: '#ef4444', fontWeight: 800,
+            borderRadius: 'var(--radius-sm)', color: 'var(--c-err)', fontWeight: 800,
             fontSize: '0.65rem', letterSpacing: '0.12em', textTransform: 'uppercase',
             cursor: 'pointer', transition: 'all 0.2s ease'
           }}
@@ -120,20 +119,6 @@ export default function AdminLayout() {
         }
       `}</style>
 
-      <Toaster
-        position="top-right"
-        toastOptions={{
-          duration: 3000,
-          style: {
-            background: 'var(--bg-card)', color: 'var(--text-primary)',
-            border: '1px solid var(--border-default)',
-            fontFamily: 'var(--font-sans)', fontSize: '0.85rem',
-            fontWeight: 600, borderRadius: '8px'
-          },
-          success: { iconTheme: { primary: '#22c55e', secondary: 'white' } },
-          error: { iconTheme: { primary: '#ef4444', secondary: 'white' } }
-        }}
-      />
 
       {/* Desktop Sidebar */}
       <aside className="admin-sidebar-desktop" style={{ '--cn-accent': 'var(--accent-red)',
@@ -159,15 +144,15 @@ export default function AdminLayout() {
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           background: sidebarOpen ? 'rgba(240,46,41,0.1)' : 'transparent',
           border: 'none', cursor: 'pointer',
-          color: sidebarOpen ? 'var(--accent-red)' : 'var(--text-muted)'
+          color: sidebarOpen ? 'var(--accent-red-text)' : 'var(--text-muted)'
         }}>
           {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
         <div style={{ fontWeight: 900, fontSize: '0.78rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
           <span style={{ color: 'var(--text-primary)' }}>DECANT </span>
-          <span style={{ color: 'var(--accent-red)' }}>TEMCY</span>
+          <span style={{ color: 'var(--accent-red-text)' }}>TEMCY</span>
         </div>
-        <div style={{ fontSize: '0.58rem', fontWeight: 800, letterSpacing: '0.12em', color: 'var(--accent-red)', marginLeft: 4 }}>
+        <div style={{ fontSize: '0.58rem', fontWeight: 800, letterSpacing: '0.12em', color: 'var(--accent-red-text)', marginLeft: 4 }}>
           ADMIN
         </div>
       </div>
@@ -176,7 +161,7 @@ export default function AdminLayout() {
       {sidebarOpen && (
         <div className="admin-sidebar-mobile-overlay" onClick={() => setSidebarOpen(false)} style={{
           position: 'fixed', inset: 0, zIndex: 55,
-          background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)'
+          background: 'rgba(0,0,0,0.6)',
         }} />
       )}
 

@@ -66,7 +66,7 @@ export default function AdminStores() {
   const inputStyle = {
     width: '100%', padding: '10px 12px',
     background: 'var(--bg-input)',
-    border: '1px solid var(--border-default)',
+    border: '1px solid var(--border-input)',
     borderRadius: 'var(--radius-sm)',
     color: 'var(--text-primary)', fontSize: '0.85rem',
     outline: 'none', fontFamily: 'var(--font-sans)', fontWeight: 500
@@ -79,17 +79,17 @@ export default function AdminStores() {
   }
 
   const focus = e => { e.target.style.borderColor = 'var(--accent-red)' }
-  const blur = e => { e.target.style.borderColor = 'var(--border-default)' }
+  const blur = e => { e.target.style.borderColor = 'var(--border-input)' }
 
   return (
     <div>
       <style>{`
         .st-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
-        .st-label-tag { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-red); margin-bottom: 8px; }
+        .st-label-tag { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-red-text); margin-bottom: 8px; }
         .st-h1 { font-weight: 900; font-size: 1.8rem; letter-spacing: -0.02em; text-transform: uppercase; color: var(--text-primary); margin: 0; }
         .st-add-btn {
           display: flex; align-items: center; gap: 8px; padding: 10px 20px;
-          background: var(--accent-red); color: white; border: none; cursor: pointer;
+          background: var(--accent-red-solid); color: white; border: none; cursor: pointer;
           border-radius: var(--radius-sm); font-weight: 800; font-size: 0.72rem;
           letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
         }
@@ -100,7 +100,7 @@ export default function AdminStores() {
         }
         .st-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
         .st-name { font-weight: 800; font-size: 0.95rem; line-height: 1.3; }
-        .st-city { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-red); margin-top: 2px; }
+        .st-city { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-red-text); margin-top: 2px; }
         .st-badge { padding: 3px 10px; border-radius: var(--radius-xs); font-size: 0.6rem; font-weight: 800; white-space: nowrap; }
         .st-row { display: flex; gap: 8px; align-items: flex-start; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
         .st-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; padding-top: 12px; border-top: 1px dashed var(--border-default); }
@@ -179,13 +179,13 @@ export default function AdminStores() {
                 <div className="st-row">
                   <ExternalLink size={14} style={{ flexShrink: 0, marginTop: 3, color: 'var(--text-muted)' }} />
                   <a href={store.maps_url} target="_blank" rel="noreferrer"
-                    style={{ color: '#3b82f6', wordBreak: 'break-all' }}>Lihat di Maps</a>
+                    style={{ color: 'var(--c-info)', wordBreak: 'break-all' }}>Lihat di Maps</a>
                 </div>
               )}
 
               <div className="st-actions">
                 <button className="st-btn" onClick={() => openModal(store)} style={{
-                  background: 'rgba(59,130,246,0.1)', border: '1px solid rgba(59,130,246,0.2)', color: '#3b82f6'
+                  background: 'rgba(59,130,246,0.1)', border: '1px solid rgba(59,130,246,0.2)', color: 'var(--c-info)'
                 }}><Edit size={12} /> EDIT</button>
                 <button className="st-btn" onClick={() => handleToggle(store)} style={{
                   background: store.is_active ? 'rgba(239,68,68,0.1)' : 'rgba(34,197,94,0.1)',
@@ -256,7 +256,7 @@ export default function AdminStores() {
                   }}>Batal</button>
                 <button type="submit" disabled={saving}
                   style={{
-                    flex: 2, padding: 12, background: saving ? 'var(--border-hover)' : 'var(--accent-red)',
+                    flex: 2, padding: 12, background: saving ? 'var(--border-hover)' : 'var(--accent-red-solid)',
                     color: 'white', fontWeight: 800, fontSize: '0.72rem', letterSpacing: '0.01em',
                     textTransform: 'none', borderRadius: 'var(--radius-sm)', border: 'none',
                     cursor: saving ? 'not-allowed' : 'pointer',

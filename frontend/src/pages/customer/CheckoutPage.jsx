@@ -6,6 +6,7 @@ import useAuthStore from '../../store/authStore'
 import toast from 'react-hot-toast'
 import { API_URL } from '../../config/env'
 
+import { BottleIcon } from '../../components/common/Glyphs'
 const formatRupiah = (num) =>
   new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num)
 
@@ -253,7 +254,7 @@ export default function CheckoutPage() {
   const inputStyle = {
     width: '100%', padding: '12px 14px',
     background: 'var(--bg-input)',
-    border: '1px solid var(--border-default)',
+    border: '1px solid var(--border-input)',
     borderRadius: 'var(--radius-sm)',
     color: 'var(--text-primary)', fontSize: '0.85rem',
     outline: 'none', fontFamily: 'var(--font-sans)',
@@ -262,7 +263,7 @@ export default function CheckoutPage() {
 
   const labelStyle = {
     display: 'block', fontSize: '0.6rem', fontWeight: 800,
-    letterSpacing: '0.18em', textTransform: 'uppercase',
+    letterSpacing: '0.04em', textTransform: 'uppercase',
     color: 'var(--text-muted)', marginBottom: 6
   }
 
@@ -297,7 +298,7 @@ export default function CheckoutPage() {
           cursor: pointer;
           font-size: 0.72rem;
           font-weight: 800;
-          letter-spacing: 0.12em;
+          letter-spacing: 0.04em;
           text-transform: uppercase;
           transition: color 0.2s ease;
           background: none;
@@ -307,9 +308,9 @@ export default function CheckoutPage() {
         .checkout-label-tag {
           font-size: 0.65rem;
           font-weight: 800;
-          letter-spacing: 0.22em;
+          letter-spacing: 0.04em;
           text-transform: uppercase;
-          color: var(--accent-red);
+          color: var(--accent-red-text);
           margin-bottom: 10px;
         }
         .checkout-h1 {
@@ -339,7 +340,7 @@ export default function CheckoutPage() {
         .checkout-section-title {
           font-size: 0.65rem;
           font-weight: 800;
-          letter-spacing: 0.2em;
+          letter-spacing: 0.04em;
           text-transform: uppercase;
           color: var(--text-muted);
           margin-bottom: 16px;
@@ -364,7 +365,7 @@ export default function CheckoutPage() {
         .checkout-method-label {
           font-weight: 800;
           font-size: 0.78rem;
-          letter-spacing: 0.1em;
+          letter-spacing: 0.04em;
           margin-bottom: 4px;
         }
         .checkout-method-desc {
@@ -389,7 +390,7 @@ export default function CheckoutPage() {
           font-weight: 800;
           cursor: pointer;
           font-size: 0.72rem;
-          letter-spacing: 0.1em;
+          letter-spacing: 0.04em;
           text-transform: uppercase;
           transition: all 0.2s ease;
         }
@@ -429,14 +430,14 @@ export default function CheckoutPage() {
         .checkout-total-label {
           font-size: 0.62rem;
           font-weight: 800;
-          letter-spacing: 0.15em;
+          letter-spacing: 0.04em;
           text-transform: uppercase;
           color: var(--text-muted);
         }
         .checkout-total {
           font-size: 1.4rem;
           font-weight: 900;
-          color: var(--accent-red);
+          color: var(--accent-red-text);
           letter-spacing: -0.02em;
         }
         .checkout-submit {
@@ -445,7 +446,7 @@ export default function CheckoutPage() {
           color: white;
           font-weight: 800;
           font-size: 0.78rem;
-          letter-spacing: 0.15em;
+          letter-spacing: 0.04em;
           text-transform: uppercase;
           border-radius: var(--radius-sm);
           border: none;
@@ -568,10 +569,10 @@ export default function CheckoutPage() {
                         border: `1px solid ${deliveryMethod === value ? 'var(--accent-red)' : 'var(--border-default)'}`,
                       }}>
                       <div className="checkout-method-icon" style={{
-                        color: deliveryMethod === value ? 'var(--accent-red)' : 'var(--text-muted)'
+                        color: deliveryMethod === value ? 'var(--accent-red-text)' : 'var(--text-muted)'
                       }}>{icon}</div>
                       <div className="checkout-method-label" style={{
-                        color: deliveryMethod === value ? 'var(--accent-red)' : 'var(--text-secondary)'
+                        color: deliveryMethod === value ? 'var(--accent-red-text)' : 'var(--text-secondary)'
                       }}>{label}</div>
                       <div className="checkout-method-desc">{desc}</div>
                     </button>
@@ -582,8 +583,8 @@ export default function CheckoutPage() {
                   <div style={{ marginTop: 16 }}>
                     <div style={{
                       fontSize: '0.65rem', fontWeight: 800,
-                      letterSpacing: '0.12em', textTransform: 'uppercase',
-                      color: '#22c55e', marginBottom: 10
+                      letterSpacing: '0.04em', textTransform: 'uppercase',
+                      color: 'var(--c-ok)', marginBottom: 10
                     }}>PILIH STORE PICKUP</div>
 
                     {storesLoading ? (
@@ -615,13 +616,13 @@ export default function CheckoutPage() {
                               <div style={{ flex: 1, minWidth: 0 }}>
                                 <div style={{ fontWeight: 800, fontSize: '0.85rem', marginBottom: 3 }}>{store.name}</div>
                                 <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.6, fontWeight: 400 }}>
-                                  📍 {store.address}, {store.city}
-                                  {store.phone && <><br />📱 {store.phone}</>}
+                                  {store.address}, {store.city}
+                                  {store.phone && <><br />{store.phone}</>}
                                 </div>
                                 {store.maps_url && (
                                   <a href={store.maps_url} target="_blank" rel="noreferrer"
                                     onClick={e => e.stopPropagation()}
-                                    style={{ fontSize: '0.7rem', fontWeight: 700, color: '#22c55e', textDecoration: 'underline' }}>
+                                    style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--c-ok)', textDecoration: 'underline' }}>
                                     Lihat di Maps
                                   </a>
                                 )}
@@ -633,7 +634,7 @@ export default function CheckoutPage() {
                     )}
 
                     <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 10, lineHeight: 1.6 }}>
-                      📱 Hubungi store setelah order dibuat untuk konfirmasi waktu pengambilan
+                      Hubungi store setelah order dibuat untuk konfirmasi waktu pengambilan
                     </div>
                   </div>
                 )}
@@ -648,13 +649,13 @@ export default function CheckoutPage() {
                   }}>
                     <div style={{
                       fontSize: '0.65rem', fontWeight: 800,
-                      letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-muted)'
+                      letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--text-muted)'
                     }}>ALAMAT PENGIRIMAN</div>
                     <button type="button" onClick={() => setUseManual(!useManual)}
                       style={{
                         fontSize: '0.65rem', fontWeight: 800,
-                        letterSpacing: '0.1em', textTransform: 'uppercase',
-                        color: 'var(--accent-red)', cursor: 'pointer', background: 'none', border: 'none'
+                        letterSpacing: '0.04em', textTransform: 'uppercase',
+                        color: 'var(--accent-red-text)', cursor: 'pointer', background: 'none', border: 'none'
                       }}>
                       {useManual ? 'PILIH DARI DAFTAR' : 'ISI MANUAL'}
                     </button>
@@ -670,9 +671,9 @@ export default function CheckoutPage() {
                           <button type="button" onClick={() => navigate('/addresses')}
                             style={{
                               display: 'inline-flex', alignItems: 'center', gap: 6,
-                              padding: '10px 20px', background: 'var(--accent-red)', color: 'white',
+                              padding: '10px 20px', background: 'var(--accent-red-solid)', color: 'white',
                               borderRadius: 'var(--radius-sm)', fontWeight: 800,
-                              fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                              fontSize: '0.7rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                               border: 'none', cursor: 'pointer'
                             }}>
                             <Plus size={13} /> TAMBAH ALAMAT
@@ -697,7 +698,7 @@ export default function CheckoutPage() {
                               }}>
                               <div style={{
                                 width: 16, height: 16, borderRadius: '50%', flexShrink: 0, marginTop: 2,
-                                background: selectedAddressId === addr.address_id ? 'var(--accent-red)' : 'transparent',
+                                background: selectedAddressId === addr.address_id ? 'var(--accent-red-solid)' : 'transparent',
                                 border: `2px solid ${selectedAddressId === addr.address_id ? 'var(--accent-red)' : 'var(--border-hover)'}`,
                                 display: 'flex', alignItems: 'center', justifyContent: 'center'
                               }}>
@@ -709,8 +710,8 @@ export default function CheckoutPage() {
                                 <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 4, flexWrap: 'wrap' }}>
                                   <span style={{
                                     fontSize: '0.6rem', fontWeight: 800,
-                                    letterSpacing: '0.1em', textTransform: 'uppercase',
-                                    color: selectedAddressId === addr.address_id ? 'var(--accent-red)' : 'var(--text-muted)',
+                                    letterSpacing: '0.04em', textTransform: 'uppercase',
+                                    color: selectedAddressId === addr.address_id ? 'var(--accent-red-text)' : 'var(--text-muted)',
                                     padding: '2px 8px',
                                     background: selectedAddressId === addr.address_id ? 'rgba(240,46,41,0.1)' : 'var(--bg-card)',
                                     borderRadius: 'var(--radius-xs)'
@@ -730,7 +731,7 @@ export default function CheckoutPage() {
                               background: 'transparent', border: '1px dashed var(--border-hover)',
                               borderRadius: 'var(--radius-md)', color: 'var(--text-muted)', cursor: 'pointer',
                               justifyContent: 'center', fontSize: '0.72rem', fontWeight: 700,
-                              letterSpacing: '0.1em', textTransform: 'uppercase', transition: 'all 0.2s ease'
+                              letterSpacing: '0.04em', textTransform: 'uppercase', transition: 'all 0.2s ease'
                             }}
                             onMouseEnter={e => {
                               e.currentTarget.style.borderColor = 'var(--accent-red)'
@@ -754,7 +755,7 @@ export default function CheckoutPage() {
                             onChange={e => setManualAddress(prev => ({ ...prev, shipping_name: e.target.value }))}
                             required style={inputStyle}
                             onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                            onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                            onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                           />
                         </div>
                         <div>
@@ -763,7 +764,7 @@ export default function CheckoutPage() {
                             onChange={e => setManualAddress(prev => ({ ...prev, shipping_phone: e.target.value }))}
                             required style={inputStyle}
                             onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                            onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                            onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                           />
                         </div>
                       </div>
@@ -773,7 +774,7 @@ export default function CheckoutPage() {
                           onChange={e => setManualAddress(prev => ({ ...prev, shipping_city: e.target.value }))}
                           required style={inputStyle}
                           onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                          onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                          onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                         />
                       </div>
                       <div>
@@ -782,7 +783,7 @@ export default function CheckoutPage() {
                           onChange={e => setManualAddress(prev => ({ ...prev, shipping_address: e.target.value }))}
                           required rows={2} style={{ ...inputStyle, resize: 'vertical' }}
                           onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                          onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                          onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                         />
                       </div>
                       <div>
@@ -791,7 +792,7 @@ export default function CheckoutPage() {
                           onChange={e => setManualAddress(prev => ({ ...prev, shipping_notes: e.target.value }))}
                           style={inputStyle}
                           onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                          onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                          onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                         />
                       </div>
                     </div>
@@ -810,7 +811,7 @@ export default function CheckoutPage() {
                         style={{
                           background: courier === c ? 'rgba(240,46,41,0.08)' : 'var(--bg-elevated)',
                           border: `1px solid ${courier === c ? 'var(--accent-red)' : 'var(--border-default)'}`,
-                          color: courier === c ? 'var(--accent-red)' : 'var(--text-secondary)',
+                          color: courier === c ? 'var(--accent-red-text)' : 'var(--text-secondary)',
                         }}>
                         {c === 'cod' ? 'COD' : (name || c).toUpperCase()}
                       </button>
@@ -844,7 +845,7 @@ export default function CheckoutPage() {
                           <div>
                             <span style={{
                               fontWeight: 800, fontSize: '0.8rem',
-                              color: selectedService?.service === service.service ? 'var(--accent-red)' : 'var(--text-primary)'
+                              color: selectedService?.service === service.service ? 'var(--accent-red-text)' : 'var(--text-primary)'
                             }}>
                               {courier.toUpperCase()} {service.service}
                             </span>
@@ -886,12 +887,12 @@ export default function CheckoutPage() {
                               strokeLinecap="round" strokeLinejoin="round" />
                           </svg>
                         </div>
-                        <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#22c55e', letterSpacing: '0.08em' }}>
+                        <span style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--c-ok)', letterSpacing: '0.08em' }}>
                           {appliedVoucher.code}
                         </span>
                       </div>
                       <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 500 }}>
-                        Hemat <strong style={{ color: '#22c55e' }}>{formatRupiah(appliedVoucher.discount)}</strong> dari total belanja
+                        Hemat <strong style={{ color: 'var(--c-ok)' }}>{formatRupiah(appliedVoucher.discount)}</strong> dari total belanja
                       </div>
                     </div>
                     <button type="button"
@@ -899,7 +900,7 @@ export default function CheckoutPage() {
                       style={{
                         width: 28, height: 28, borderRadius: '50%',
                         background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)',
-                        color: '#ef4444', cursor: 'pointer', flexShrink: 0,
+                        color: 'var(--c-err)', cursor: 'pointer', flexShrink: 0,
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         transition: 'all 0.2s ease'
                       }}
@@ -929,7 +930,7 @@ export default function CheckoutPage() {
                         e.currentTarget.style.borderColor = 'var(--border-hover)'
                         e.currentTarget.style.color = 'var(--text-muted)'
                       }}>
-                      <span>🎁 Pilih atau masukkan voucher</span>
+                      <span>Pilih atau masukkan voucher</span>
                       <span style={{ fontSize: '0.72rem' }}>›</span>
                     </button>
 
@@ -950,15 +951,15 @@ export default function CheckoutPage() {
                           transition: 'border-color 0.2s ease'
                         }}
                         onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                        onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                        onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                       />
                       <button type="button" onClick={() => handleCheckVoucher()}
                         disabled={checkingVoucher || !voucherCode.trim()}
                         style={{
                           padding: '11px 18px',
-                          background: voucherCode.trim() ? 'var(--accent-red)' : 'var(--border-hover)',
+                          background: voucherCode.trim() ? 'var(--accent-red-solid)' : 'var(--border-hover)',
                           color: 'white', fontWeight: 800,
-                          fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                          fontSize: '0.72rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                           borderRadius: 'var(--radius-sm)', border: 'none',
                           cursor: voucherCode.trim() && !checkingVoucher ? 'pointer' : 'not-allowed',
                           transition: 'all 0.2s ease'
@@ -983,7 +984,7 @@ export default function CheckoutPage() {
                 }}>
                   <div style={{
                     width: 44, height: 44, borderRadius: 'var(--radius-sm)',
-                    background: 'var(--accent-red)',
+                    background: 'var(--accent-red-solid)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: '0.62rem', fontWeight: 900,
                     letterSpacing: '0.06em', color: 'white', flexShrink: 0
@@ -998,7 +999,7 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            {/* RIGHT — Summary */}
+            {/* RIGHT - Summary */}
             <div>
               <div className="checkout-summary-panel">
                 <div className="checkout-section-title" style={{ marginBottom: 20 }}>RINGKASAN PESANAN</div>
@@ -1020,7 +1021,7 @@ export default function CheckoutPage() {
                             alt={item.product?.product_name}
                             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                           />
-                        ) : '🧴'}
+                        ) : <BottleIcon />}
                       </div>
                       <div style={{ flex: 1 }}>
                         <div className="checkout-order-item-name">{item.product?.product_name}</div>
@@ -1050,8 +1051,8 @@ export default function CheckoutPage() {
                   </div>
                   {discount > 0 && (
                     <div className="checkout-summary-row">
-                      <span style={{ color: '#22c55e', fontWeight: 600 }}>Diskon Voucher</span>
-                      <span style={{ fontWeight: 700, color: '#22c55e' }}>-{formatRupiah(discount)}</span>
+                      <span style={{ color: 'var(--c-ok)', fontWeight: 600 }}>Diskon Voucher</span>
+                      <span style={{ fontWeight: 700, color: 'var(--c-ok)' }}>-{formatRupiah(discount)}</span>
                     </div>
                   )}
                 </div>
@@ -1066,7 +1067,7 @@ export default function CheckoutPage() {
 
                 <button type="submit" disabled={submitting} className="checkout-submit"
                   style={{
-                    background: submitting ? 'var(--border-hover)' : 'var(--accent-red)',
+                    background: submitting ? 'var(--border-hover)' : 'var(--accent-red-solid)',
                     cursor: submitting ? 'not-allowed' : 'pointer',
                     boxShadow: submitting ? 'none' : '0 4px 20px rgba(240,46,41,0.35)',
                   }}
@@ -1088,7 +1089,7 @@ export default function CheckoutPage() {
           position: 'fixed', inset: 0, zIndex: 1000,
           background: 'rgba(0,0,0,0.85)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          padding: 24, backdropFilter: 'blur(8px)'
+          padding: 24,
         }}>
           <div style={{
             background: 'var(--bg-card)',
@@ -1131,7 +1132,7 @@ export default function CheckoutPage() {
                   letterSpacing: '0.04em'
                 }}
                 onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
               />
             </div>
 
@@ -1185,7 +1186,7 @@ export default function CheckoutPage() {
                         }}>
                           <div style={{
                             position: 'absolute', left: 0, top: 0, bottom: 0, width: 4,
-                            background: canUse ? (isSelected ? '#22c55e' : 'var(--accent-red)') : 'var(--border-hover)',
+                            background: canUse ? (isSelected ? '#22c55e' : 'var(--accent-red-solid)') : 'var(--border-hover)',
                             borderRadius: '4px 0 0 4px'
                           }} />
 
@@ -1194,7 +1195,7 @@ export default function CheckoutPage() {
                               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 5 }}>
                                 <span style={{
                                   fontSize: '0.88rem', fontWeight: 900,
-                                  color: canUse ? (isSelected ? '#22c55e' : 'var(--accent-red)') : 'var(--text-muted)',
+                                  color: canUse ? (isSelected ? '#22c55e' : 'var(--accent-red-text)') : 'var(--text-muted)',
                                   letterSpacing: '0.06em'
                                 }}>{v.code}</span>
                                 {v.expired_at && (
@@ -1214,7 +1215,7 @@ export default function CheckoutPage() {
                                 <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500, marginBottom: 3 }}>
                                   Min. belanja {formatRupiah(v.min_purchase)}
                                   {!canUse && (
-                                    <span style={{ color: '#f59e0b', fontWeight: 700, marginLeft: 6 }}>
+                                    <span style={{ color: 'var(--c-warn)', fontWeight: 700, marginLeft: 6 }}>
                                       · kurang {formatRupiah(v.min_purchase - sub)}
                                     </span>
                                   )}
@@ -1222,7 +1223,7 @@ export default function CheckoutPage() {
                               )}
 
                               {canUse && previewDiscount > 0 && (
-                                <div style={{ fontSize: '0.75rem', color: '#22c55e', fontWeight: 800, marginBottom: 3 }}>
+                                <div style={{ fontSize: '0.75rem', color: 'var(--c-ok)', fontWeight: 800, marginBottom: 3 }}>
                                   Hemat {formatRupiah(previewDiscount)}
                                 </div>
                               )}
@@ -1241,11 +1242,11 @@ export default function CheckoutPage() {
                               }}
                               style={{
                                 padding: '8px 14px', marginLeft: 12, flexShrink: 0, alignSelf: 'center',
-                                background: !canUse ? 'var(--bg-card)' : isSelected ? '#22c55e' : 'var(--accent-red)',
+                                background: !canUse ? 'var(--bg-card)' : isSelected ? '#22c55e' : 'var(--accent-red-solid)',
                                 color: !canUse ? 'var(--text-muted)' : 'white',
                                 border: `1px solid ${!canUse ? 'var(--border-default)' : isSelected ? '#22c55e' : 'transparent'}`,
                                 borderRadius: 'var(--radius-sm)', fontWeight: 800,
-                                fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                                fontSize: '0.65rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                                 cursor: canUse && !checkingVoucher ? 'pointer' : 'not-allowed',
                                 transition: 'all 0.2s ease'
                               }}>
@@ -1288,16 +1289,16 @@ export default function CheckoutPage() {
                   fontWeight: 600, letterSpacing: '0.06em'
                 }}
                 onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
               />
               <button type="button"
                 onClick={() => handleCheckVoucher(voucherSearch)}
                 disabled={!voucherSearch.trim() || checkingVoucher}
                 style={{
                   padding: '11px 18px',
-                  background: voucherSearch.trim() ? 'var(--accent-red)' : 'var(--border-hover)',
+                  background: voucherSearch.trim() ? 'var(--accent-red-solid)' : 'var(--border-hover)',
                   color: 'white', fontWeight: 800,
-                  fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                  fontSize: '0.72rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                   borderRadius: 'var(--radius-sm)', border: 'none',
                   cursor: voucherSearch.trim() ? 'pointer' : 'not-allowed'
                 }}>

@@ -96,7 +96,7 @@ export default function AdminVouchers() {
   const inputStyle = {
     width: '100%', padding: '10px 12px',
     background: 'var(--bg-input)',
-    border: '1px solid var(--border-default)',
+    border: '1px solid var(--border-input)',
     borderRadius: 'var(--radius-sm)',
     color: 'var(--text-primary)', fontSize: '0.85rem',
     outline: 'none', fontFamily: 'var(--font-sans)', fontWeight: 500
@@ -120,7 +120,7 @@ export default function AdminVouchers() {
         .vouchers-add-btn {
           display: flex; align-items: center; gap: 8px;
           padding: 10px 20px;
-          background: var(--accent-red); color: white;
+          background: var(--accent-red-solid); color: white;
           border-radius: var(--radius-sm); font-weight: 800;
           font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
           border: none; cursor: pointer;
@@ -188,7 +188,7 @@ export default function AdminVouchers() {
                 <td style={{ padding: '12px 16px' }}>
                   <span style={{
                     fontWeight: 800, fontSize: '0.85rem',
-                    letterSpacing: '0.01em', color: 'var(--accent-red)'
+                    letterSpacing: '0.01em', color: 'var(--accent-red-text)'
                   }}>{v.code}</span>
                 </td>
                 <td style={{ padding: '12px 16px', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
@@ -225,7 +225,7 @@ export default function AdminVouchers() {
                         background: 'rgba(59,130,246,0.1)',
                         border: '1px solid rgba(59,130,246,0.2)',
                         borderRadius: 'var(--radius-xs)',
-                        color: '#3b82f6', cursor: 'pointer', fontSize: '0.72rem', fontWeight: 700
+                        color: 'var(--c-info)', cursor: 'pointer', fontSize: '0.72rem', fontWeight: 700
                       }}>Edit</button>
                     <button onClick={() => setDeleteTarget(v.voucher_id)}
                       style={{
@@ -233,7 +233,7 @@ export default function AdminVouchers() {
                         background: 'rgba(239,68,68,0.1)',
                         border: '1px solid rgba(239,68,68,0.2)',
                         borderRadius: 'var(--radius-xs)',
-                        color: '#ef4444', cursor: 'pointer',
+                        color: 'var(--c-err)', cursor: 'pointer',
 			fontSize: '0.72rem', fontWeight: 700,
 			transition: 'all 0.15s ease'
                       }}
@@ -259,7 +259,7 @@ export default function AdminVouchers() {
           position: 'fixed', inset: 0, zIndex: 1000,
           background: 'rgba(0,0,0,0.8)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          padding: 24, backdropFilter: 'blur(8px)'
+          padding: 24,
         }}>
           <div style={{
             background: 'var(--bg-card)',
@@ -359,7 +359,7 @@ export default function AdminVouchers() {
                     onClick={() => setForm(prev => ({ ...prev, is_active: !prev.is_active }))}
                     style={{
                       width: 18, height: 18, borderRadius: 4,
-                      background: form.is_active ? 'var(--accent-red)' : 'var(--bg-elevated)',
+                      background: form.is_active ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
                       border: `1px solid ${form.is_active ? 'var(--accent-red)' : 'var(--border-default)'}`,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       cursor: 'pointer', transition: 'all 0.15s ease'
@@ -386,7 +386,7 @@ export default function AdminVouchers() {
                 <button type="submit" disabled={saving}
                   style={{
                     flex: 2, padding: '12px',
-                    background: saving ? 'var(--border-hover)' : 'var(--accent-red)',
+                    background: saving ? 'var(--border-hover)' : 'var(--accent-red-solid)',
                     color: 'white', fontWeight: 800,
                     fontSize: '0.72rem', letterSpacing: '0.01em', textTransform: 'none',
                     borderRadius: 'var(--radius-sm)', border: 'none',

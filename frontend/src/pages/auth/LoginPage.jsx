@@ -63,7 +63,7 @@ export default function LoginPage() {
   const inputStyle = {
     width: '100%', padding: '14px 16px',
     background: 'var(--bg-input)',
-    border: '1px solid var(--border-default)',
+    border: '1px solid var(--border-input)',
     borderRadius: 'var(--radius-sm)',
     color: 'var(--text-primary)', fontSize: '0.88rem',
     outline: 'none', fontFamily: 'var(--font-sans)',
@@ -106,7 +106,7 @@ export default function LoginPage() {
             <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 400 }}>
               Belum punya akun?{' '}
               <Link to="/register" style={{
-                color: 'var(--accent-red)', fontWeight: 700, textDecoration: 'none'
+                color: 'var(--accent-red-text)', fontWeight: 700, textDecoration: 'none'
               }}>Daftar sekarang</Link>
             </p>
           </div>
@@ -126,7 +126,7 @@ export default function LoginPage() {
                 placeholder="email@example.com"
                 required style={inputStyle}
                 onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
               />
             </div>
 
@@ -146,7 +146,7 @@ export default function LoginPage() {
                   required
                   style={{ ...inputStyle, paddingRight: 48 }}
                   onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                  onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                  onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                 />
                 <button type="button" onClick={() => setShowPass(!showPass)}
                   style={{
@@ -172,7 +172,7 @@ export default function LoginPage() {
                   onClick={() => setRememberMe(!rememberMe)}
                   style={{
                     width: 18, height: 18, borderRadius: 4, flexShrink: 0,
-                    background: rememberMe ? 'var(--accent-red)' : 'var(--bg-elevated)',
+                    background: rememberMe ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
                     border: `1px solid ${rememberMe ? 'var(--accent-red)' : 'var(--border-default)'}`,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     cursor: 'pointer', transition: 'all 0.15s ease'
@@ -192,7 +192,7 @@ export default function LoginPage() {
 
               <Link to="/forgot-password" style={{
                 fontSize: '0.75rem', fontWeight: 700,
-                color: 'var(--accent-red)', textDecoration: 'none',
+                color: 'var(--accent-red-text)', textDecoration: 'none',
                 letterSpacing: '0.04em'
               }}>Lupa password?</Link>
             </div>
@@ -201,7 +201,7 @@ export default function LoginPage() {
             <button type="submit" disabled={loading}
               style={{
                 width: '100%', padding: '15px',
-                background: loading ? 'var(--border-hover)' : 'var(--accent-red)',
+                background: loading ? 'var(--border-hover)' : 'var(--accent-red-solid)',
                 color: 'white', fontWeight: 800, fontSize: '0.78rem',
                 letterSpacing: '0.01em', textTransform: 'none',
                 borderRadius: 'var(--radius-sm)',

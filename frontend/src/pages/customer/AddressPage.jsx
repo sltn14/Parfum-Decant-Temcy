@@ -157,7 +157,7 @@ export default function AddressPage({ embedded = false }) {
   const inputStyle = {
     width: '100%', padding: '12px 14px',
     background: 'var(--bg-input)',
-    border: '1px solid var(--border-default)',
+    border: '1px solid var(--border-input)',
     borderRadius: 'var(--radius-sm)',
     color: 'var(--text-primary)', fontSize: '0.85rem',
     outline: 'none', fontFamily: 'var(--font-sans)',
@@ -166,7 +166,7 @@ export default function AddressPage({ embedded = false }) {
 
   const labelStyle = {
     display: 'block', fontSize: '0.6rem', fontWeight: 800,
-    letterSpacing: '0.18em', textTransform: 'uppercase',
+    letterSpacing: '0.04em', textTransform: 'uppercase',
     color: 'var(--text-muted)', marginBottom: 6
   }
 
@@ -198,8 +198,8 @@ export default function AddressPage({ embedded = false }) {
           <div>
             <div style={{
               fontSize: '0.65rem', fontWeight: 800,
-              letterSpacing: '0.22em', textTransform: 'uppercase',
-              color: 'var(--accent-red)', marginBottom: 10
+              letterSpacing: '0.04em', textTransform: 'uppercase',
+              color: 'var(--accent-red-text)', marginBottom: 10
             }}>Pengiriman</div>
             <h1 className="addr-h1" style={{
               fontSize: embedded ? '1.3rem' : 'clamp(1.8rem, 4vw, 2.5rem)',
@@ -210,9 +210,9 @@ export default function AddressPage({ embedded = false }) {
             style={{
               display: 'flex', alignItems: 'center', gap: 8,
               padding: '12px 22px',
-              background: 'var(--accent-red)', color: 'white',
+              background: 'var(--accent-red-solid)', color: 'white',
               fontWeight: 800, fontSize: '0.72rem',
-              letterSpacing: '0.12em', textTransform: 'uppercase',
+              letterSpacing: '0.04em', textTransform: 'uppercase',
               borderRadius: 'var(--radius-sm)', border: 'none', cursor: 'pointer',
               boxShadow: '0 4px 16px rgba(240,46,41,0.3)',
               transition: 'all 0.2s ease'
@@ -227,8 +227,7 @@ export default function AddressPage({ embedded = false }) {
               <div key={i} style={{
                 height: 120, borderRadius: 'var(--radius-lg)',
                 background: 'var(--bg-card)',
-                border: '1px solid var(--border-default)',
-                animation: 'pulse 1.5s ease-in-out infinite'
+                border: '1px solid var(--border-default)'
               }} />
             ))}
           </div>
@@ -245,9 +244,9 @@ export default function AddressPage({ embedded = false }) {
             <button onClick={() => openModal()}
               style={{
                 padding: '12px 28px',
-                background: 'var(--accent-red)', color: 'white',
+                background: 'var(--accent-red-solid)', color: 'white',
                 borderRadius: 'var(--radius-sm)', fontWeight: 800,
-                fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+                fontSize: '0.75rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                 border: 'none', cursor: 'pointer',
                 boxShadow: '0 4px 14px rgba(240,46,41,0.3)'
               }}>
@@ -271,7 +270,7 @@ export default function AddressPage({ embedded = false }) {
                     border: '1px solid rgba(240,46,41,0.2)',
                     borderRadius: 'var(--radius-xs)',
                     fontSize: '0.58rem', fontWeight: 800,
-                    letterSpacing: '0.15em', color: 'var(--accent-red)'
+                    letterSpacing: '0.04em', color: 'var(--accent-red-text)'
                   }}>DEFAULT</div>
                 )}
 
@@ -282,7 +281,7 @@ export default function AddressPage({ embedded = false }) {
                     border: '1px solid var(--border-default)',
                     borderRadius: 'var(--radius-xs)',
                     fontSize: '0.62rem', fontWeight: 800,
-                    letterSpacing: '0.1em', color: 'var(--text-muted)'
+                    letterSpacing: '0.04em', color: 'var(--text-muted)'
                   }}>{addr.label}</div>
                   <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{addr.recipient_name}</div>
                   <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 500 }}>
@@ -310,7 +309,7 @@ export default function AddressPage({ embedded = false }) {
                         border: '1px solid var(--border-default)',
                         borderRadius: 'var(--radius-sm)',
                         color: 'var(--text-muted)', fontWeight: 700,
-                        fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                        fontSize: '0.65rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                         cursor: 'pointer', transition: 'all 0.2s ease'
                       }}
                       onMouseEnter={e => {
@@ -333,7 +332,7 @@ export default function AddressPage({ embedded = false }) {
                       border: '1px solid var(--border-default)',
                       borderRadius: 'var(--radius-sm)',
                       color: 'var(--text-muted)', fontWeight: 700,
-                      fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                      fontSize: '0.65rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                       cursor: 'pointer', transition: 'all 0.2s ease'
                     }}
                     onMouseEnter={e => {
@@ -354,8 +353,8 @@ export default function AddressPage({ embedded = false }) {
                       background: 'rgba(239,68,68,0.08)',
                       border: '1px solid rgba(239,68,68,0.15)',
                       borderRadius: 'var(--radius-sm)',
-                      color: '#ef4444', fontWeight: 700,
-                      fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                      color: 'var(--c-err)', fontWeight: 700,
+                      fontSize: '0.65rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                       cursor: 'pointer', transition: 'all 0.2s ease'
                     }}
                     onMouseEnter={e => {
@@ -381,7 +380,7 @@ export default function AddressPage({ embedded = false }) {
           position: 'fixed', inset: 0, zIndex: 1000,
           background: 'rgba(0,0,0,0.8)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          padding: 24, backdropFilter: 'blur(8px)'
+          padding: 24,
         }}>
           <div className="addr-modal-inner" style={{
             background: 'var(--bg-card)',
@@ -417,7 +416,7 @@ export default function AddressPage({ embedded = false }) {
                       onClick={() => setForm(prev => ({ ...prev, label: l }))}
                       style={{
                         flex: 1, padding: '9px',
-                        background: form.label === l ? 'var(--accent-red)' : 'var(--bg-elevated)',
+                        background: form.label === l ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
                         border: `1px solid ${form.label === l ? 'var(--accent-red)' : 'var(--border-default)'}`,
                         borderRadius: 'var(--radius-sm)',
                         color: form.label === l ? 'white' : 'var(--text-secondary)',
@@ -436,7 +435,7 @@ export default function AddressPage({ embedded = false }) {
                     onChange={e => setForm(prev => ({ ...prev, recipient_name: e.target.value }))}
                     placeholder="Nama lengkap" required style={inputStyle}
                     onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                    onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                    onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                   />
                 </div>
                 <div>
@@ -445,7 +444,7 @@ export default function AddressPage({ embedded = false }) {
                     onChange={e => setForm(prev => ({ ...prev, phone: e.target.value }))}
                     placeholder="08xxxxxxxxxx" required style={inputStyle}
                     onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                    onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                    onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                   />
                 </div>
               </div>
@@ -455,7 +454,7 @@ export default function AddressPage({ embedded = false }) {
                 <input type="text" value={destQuery} onChange={handleDestQueryChange}
                   placeholder="Ketik minimal 3 huruf, mis. Kemayoran" autoComplete="off" required style={inputStyle}
                   onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                  onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                  onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                 />
                 {destSearching && (
                   <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 6 }}>Mencari lokasi...</div>
@@ -494,7 +493,7 @@ export default function AddressPage({ embedded = false }) {
                     onChange={e => setForm(prev => ({ ...prev, district: e.target.value }))}
                     placeholder="Nama kecamatan" style={inputStyle}
                     onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                    onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                    onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                   />
                 </div>
                 <div>
@@ -503,7 +502,7 @@ export default function AddressPage({ embedded = false }) {
                     onChange={e => setForm(prev => ({ ...prev, postal_code: e.target.value }))}
                     placeholder="12345" style={inputStyle}
                     onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                    onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                    onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                   />
                 </div>
               </div>
@@ -516,7 +515,7 @@ export default function AddressPage({ embedded = false }) {
                   required rows={3}
                   style={{ ...inputStyle, resize: 'vertical' }}
                   onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                  onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                  onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                 />
               </div>
 
@@ -526,7 +525,7 @@ export default function AddressPage({ embedded = false }) {
                     onClick={() => setForm(prev => ({ ...prev, is_default: !prev.is_default }))}
                     style={{
                       width: 18, height: 18, borderRadius: 4,
-                      background: form.is_default ? 'var(--accent-red)' : 'var(--bg-elevated)',
+                      background: form.is_default ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
                       border: `1px solid ${form.is_default ? 'var(--accent-red)' : 'var(--border-default)'}`,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       cursor: 'pointer', transition: 'all 0.15s ease', flexShrink: 0
@@ -547,15 +546,15 @@ export default function AddressPage({ embedded = false }) {
                     border: '1px solid var(--border-default)',
                     borderRadius: 'var(--radius-sm)',
                     color: 'var(--text-secondary)', fontWeight: 800,
-                    fontSize: '0.72rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+                    fontSize: '0.72rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                     cursor: 'pointer'
                   }}>BATAL</button>
                 <button type="submit" disabled={saving}
                   style={{
                     flex: 2, padding: '13px',
-                    background: saving ? 'var(--border-hover)' : 'var(--accent-red)',
+                    background: saving ? 'var(--border-hover)' : 'var(--accent-red-solid)',
                     color: 'white', fontWeight: 800,
-                    fontSize: '0.72rem', letterSpacing: '0.15em', textTransform: 'uppercase',
+                    fontSize: '0.72rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                     borderRadius: 'var(--radius-sm)', border: 'none',
                     cursor: saving ? 'not-allowed' : 'pointer',
                     boxShadow: saving ? 'none' : '0 4px 16px rgba(240,46,41,0.3)',

@@ -68,15 +68,15 @@ export default function SysAdminMonitoring() {
   }
 
   const getLevelConfig = (level) => {
-    if (level === 'error') return { color: '#ef4444', bg: 'rgba(239,68,68,0.08)', icon: <X size={12} /> }
-    if (level === 'warning') return { color: '#f59e0b', bg: 'rgba(245,158,11,0.08)', icon: <AlertTriangle size={12} /> }
-    return { color: '#3b82f6', bg: 'rgba(59,130,246,0.08)', icon: <Info size={12} /> }
+    if (level === 'error') return { color: 'var(--c-err)', bg: 'rgba(239,68,68,0.08)', icon: <X size={12} /> }
+    if (level === 'warning') return { color: 'var(--c-warn)', bg: 'rgba(245,158,11,0.08)', icon: <AlertTriangle size={12} /> }
+    return { color: 'var(--c-info)', bg: 'rgba(59,130,246,0.08)', icon: <Info size={12} /> }
   }
 
   const services = [
-    { label: 'Database', icon: <Database size={16} />, key: 'database', color: '#3b82f6', extra: status?.status?.database?.latency },
-    { label: 'SMTP Email', icon: <Mail size={16} />, key: 'smtp', color: '#f59e0b' },
-    { label: 'Chatbot Mincy', icon: <MessageCircle size={16} />, key: 'chatbot', color: '#8b5cf6' },
+    { label: 'Database', icon: <Database size={16} />, key: 'database', color: 'var(--c-info)', extra: status?.status?.database?.latency },
+    { label: 'SMTP Email', icon: <Mail size={16} />, key: 'smtp', color: 'var(--c-warn)' },
+    { label: 'Chatbot Mincy', icon: <MessageCircle size={16} />, key: 'chatbot', color: 'var(--accent-red-text)' },
   ]
 
   // Skeleton card
@@ -126,7 +126,7 @@ export default function SysAdminMonitoring() {
           <div style={{
             fontSize: '0.62rem', fontWeight: 800,
             letterSpacing: '0.01em', textTransform: 'none',
-            color: '#8b5cf6', marginBottom: 8
+            color: 'var(--accent-red-text)', marginBottom: 8
           }}>Administrator Sistem</div>
           <h1 className="sysmon-h1">Monitoring sistem</h1>
         </div>
@@ -186,8 +186,7 @@ export default function SysAdminMonitoring() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                       <div style={{
                         width: 7, height: 7, borderRadius: '50%',
-                        background: getStatusColor(s),
-                        animation: s === 'online' ? 'pulse-glow-sm 2s infinite' : 'none'
+                        background: getStatusColor(s)
                       }} />
                       <span style={{ fontWeight: 900, fontSize: '0.85rem', color: getStatusColor(s) }}>
                         {s === 'online' ? 'ONLINE' : s === 'offline' ? 'OFFLINE' : s === 'not_configured' ? 'Belum diatur' : 'Unknown'}
@@ -226,7 +225,7 @@ export default function SysAdminMonitoring() {
                   borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-default)'
                 }}>
                   <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'none', letterSpacing: '0.01em', marginBottom: 4 }}>{label}</div>
-                  <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>{value || '—'}</div>
+                  <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>{value || '-'}</div>
                 </div>
               ))}
             </div>
@@ -241,7 +240,7 @@ export default function SysAdminMonitoring() {
       }}>
         <div className="sysmon-log-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Activity size={16} style={{ color: '#8b5cf6' }} />
+            <Activity size={16} style={{ color: 'var(--accent-red-text)' }} />
             <div style={{
               fontSize: '0.65rem', fontWeight: 800,
               letterSpacing: '0.01em', textTransform: 'none', color: 'var(--text-primary)'
@@ -252,7 +251,7 @@ export default function SysAdminMonitoring() {
               <button key={level} onClick={() => { setLevelFilter(level); setPage(1) }}
                 style={{
                   padding: '6px 12px',
-                  background: levelFilter === level ? '#8b5cf6' : 'var(--bg-elevated)',
+                  background: levelFilter === level ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
                   border: `1px solid ${levelFilter === level ? 'transparent' : 'var(--border-default)'}`,
                   borderRadius: 'var(--radius-xs)',
                   color: levelFilter === level ? 'white' : 'var(--text-muted)',
@@ -266,7 +265,7 @@ export default function SysAdminMonitoring() {
             <button onClick={() => { setAuditOnly(prev => !prev); setPage(1) }}
               style={{
                 padding: '6px 12px',
-                background: auditOnly ? '#8b5cf6' : 'var(--bg-elevated)',
+                background: auditOnly ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
                 border: `1px solid ${auditOnly ? 'transparent' : 'var(--border-default)'}`,
                 borderRadius: 'var(--radius-xs)',
                 color: auditOnly ? 'white' : 'var(--text-muted)',

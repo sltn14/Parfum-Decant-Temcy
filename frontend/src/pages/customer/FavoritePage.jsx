@@ -6,6 +6,7 @@ import toast from 'react-hot-toast'
 
 import { API_URL } from '../../config/env'
 
+import { BottleIcon } from '../../components/common/Glyphs'
 const formatRupiah = (num) =>
   new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num)
 
@@ -70,8 +71,8 @@ export default function FavoritePage() {
         <div style={{ marginBottom: 40 }}>
           <div style={{
             fontSize: '0.65rem', fontWeight: 800,
-            letterSpacing: '0.22em', textTransform: 'uppercase',
-            color: 'var(--accent-red)', marginBottom: 10
+            letterSpacing: '0.04em', textTransform: 'uppercase',
+            color: 'var(--accent-red-text)', marginBottom: 10
           }}>Koleksi Saya</div>
           <h1 className="fav-h1" style={{
             fontSize: 'clamp(1.8rem, 4vw, 2.5rem)',
@@ -108,9 +109,9 @@ export default function FavoritePage() {
             <button onClick={() => navigate('/catalog')}
               style={{
                 padding: '14px 32px',
-                background: 'var(--accent-red)', color: 'white',
+                background: 'var(--accent-red-solid)', color: 'white',
                 borderRadius: 'var(--radius-sm)', fontWeight: 800,
-                fontSize: '0.78rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+                fontSize: '0.78rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                 border: 'none', cursor: 'pointer',
                 boxShadow: '0 4px 20px rgba(240,46,41,0.35)'
               }}>
@@ -160,8 +161,8 @@ export default function FavoritePage() {
       			onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
     		      />
 		  ) : (
-		    <div style={{ fontSize: '3.5rem', animation: 'float 4s ease-in-out infinite' }}>
-      		      🧴
+		    <div style={{ fontSize: '3.5rem', color: 'var(--text-muted)' }}>
+      		      <BottleIcon />
     		    </div>
 		  )}
 
@@ -173,7 +174,7 @@ export default function FavoritePage() {
                         width: 32, height: 32, borderRadius: '50%',
                         background: 'rgba(239,68,68,0.1)',
                         border: '1px solid rgba(239,68,68,0.2)',
-                        color: '#ef4444', cursor: 'pointer',
+                        color: 'var(--c-err)', cursor: 'pointer',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         transition: 'all 0.2s ease'
                       }}
@@ -193,8 +194,8 @@ export default function FavoritePage() {
                   <div className="fav-card-body" style={{ padding: '16px 18px 18px' }}>
                     <div className="fav-card-brand" style={{
                       fontSize: '0.62rem', fontWeight: 800,
-                      letterSpacing: '0.12em', textTransform: 'uppercase',
-                      color: 'var(--accent-red)', marginBottom: 4
+                      letterSpacing: '0.04em', textTransform: 'uppercase',
+                      color: 'var(--accent-red-text)', marginBottom: 4
                     }}>{product.brand}</div>
                     <div className="fav-card-name"
                       onClick={() => navigate(`/product/${product.product_id}`)}
@@ -236,9 +237,9 @@ export default function FavoritePage() {
                         style={{
                           display: 'flex', alignItems: 'center', gap: 6,
                           padding: '8px 14px',
-                          background: 'var(--accent-red)',
+                          background: 'var(--accent-red-solid)',
                           color: 'white', fontWeight: 800,
-                          fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                          fontSize: '0.65rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                           borderRadius: 'var(--radius-sm)', border: 'none',
                           cursor: 'pointer',
                           transition: 'all 0.2s ease'

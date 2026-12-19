@@ -10,6 +10,7 @@ const formatRupiah = (num) =>
 
 import { API_URL } from '../../config/env'
 
+import { BottleIcon, CartGlyph } from '../../components/common/Glyphs'
 export default function CartPage() {
   const navigate = useNavigate()
   const { setCartCount, decrementCart } = useCartStore()
@@ -74,7 +75,7 @@ export default function CartPage() {
           animation: 'rotate-slow 0.8s linear infinite',
           margin: '0 auto 16px'
         }} />
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 600, letterSpacing: '0.1em' }}>
+        <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 600, letterSpacing: '0.04em' }}>
           MEMUAT KERANJANG...
         </p>
       </div>
@@ -92,9 +93,9 @@ export default function CartPage() {
         .cart-label-tag {
           font-size: 0.65rem;
           font-weight: 800;
-          letter-spacing: 0.22em;
+          letter-spacing: 0.04em;
           text-transform: uppercase;
-          color: var(--accent-red);
+          color: var(--accent-red-text);
           margin-bottom: 10px;
         }
         .cart-h1 {
@@ -155,9 +156,9 @@ export default function CartPage() {
         .cart-brand {
           font-size: 0.62rem;
           font-weight: 800;
-          letter-spacing: 0.12em;
+          letter-spacing: 0.04em;
           text-transform: uppercase;
-          color: var(--accent-red);
+          color: var(--accent-red-text);
           margin-bottom: 4px;
         }
         .cart-name {
@@ -170,7 +171,7 @@ export default function CartPage() {
           text-decoration: none;
           display: block;
         }
-        .cart-name:hover { color: var(--accent-red); }
+        .cart-name:hover { color: var(--accent-red-text); }
         .cart-meta {
           font-size: 0.75rem;
           color: var(--text-muted);
@@ -197,7 +198,7 @@ export default function CartPage() {
           border: none;
         }
         .cart-ctrl-btn:hover {
-          background: var(--accent-red);
+          background: var(--accent-red-solid);
           color: white;
         }
         .cart-ctrl-qty {
@@ -255,7 +256,7 @@ export default function CartPage() {
           margin-top: 8px;
           font-size: 0.65rem;
           font-weight: 800;
-          letter-spacing: 0.12em;
+          letter-spacing: 0.04em;
           text-transform: uppercase;
           color: var(--text-muted);
           text-decoration: none;
@@ -265,7 +266,7 @@ export default function CartPage() {
           transition: all 0.2s ease;
         }
         .cart-continue-link:hover {
-          color: var(--accent-red);
+          color: var(--accent-red-text);
           border-color: rgba(240,46,41,0.3);
           background: rgba(240,46,41,0.04);
         }
@@ -281,7 +282,7 @@ export default function CartPage() {
         .cart-section-title {
           font-size: 0.72rem;
           font-weight: 800;
-          letter-spacing: 0.2em;
+          letter-spacing: 0.04em;
           text-transform: uppercase;
           color: var(--text-muted);
           margin-bottom: 24px;
@@ -311,7 +312,7 @@ export default function CartPage() {
         .cart-total-label {
           font-size: 0.62rem;
           font-weight: 800;
-          letter-spacing: 0.15em;
+          letter-spacing: 0.04em;
           text-transform: uppercase;
           color: var(--text-muted);
           margin-bottom: 4px;
@@ -319,7 +320,7 @@ export default function CartPage() {
         .cart-total-num {
           font-size: 1.5rem;
           font-weight: 900;
-          color: var(--accent-red);
+          color: var(--accent-red-text);
           letter-spacing: -0.02em;
         }
         .cart-total-items {
@@ -330,11 +331,11 @@ export default function CartPage() {
         .cart-checkout-btn {
           width: 100%;
           padding: 15px;
-          background: var(--accent-red);
+          background: var(--accent-red-solid);
           color: white;
           font-weight: 800;
           font-size: 0.78rem;
-          letter-spacing: 0.15em;
+          letter-spacing: 0.04em;
           text-transform: uppercase;
           border-radius: var(--radius-sm);
           border: none;
@@ -494,15 +495,15 @@ export default function CartPage() {
 
         {totalItems === 0 ? (
           <div style={{ textAlign: 'center', padding: '100px 0', animation: 'fadeInUp 0.5s ease' }}>
-            <div className="cart-empty-icon">🛒</div>
+            <div className="cart-empty-icon"><CartGlyph size="1em" aria-hidden="true" /></div>
             <h3 className="cart-empty-title">KERANJANG KOSONG</h3>
             <p className="cart-empty-text">Belum ada produk di keranjang kamu</p>
             <Link to="/catalog" style={{
               display: 'inline-flex', alignItems: 'center', gap: 10,
               padding: '14px 32px',
-              background: 'var(--accent-red)', color: 'white',
+              background: 'var(--accent-red-solid)', color: 'white',
               borderRadius: 'var(--radius-sm)', fontWeight: 800,
-              fontSize: '0.78rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+              fontSize: '0.78rem', letterSpacing: '0.04em', textTransform: 'uppercase',
               boxShadow: '0 4px 20px rgba(240,46,41,0.35)', textDecoration: 'none'
             }}>
               <ShoppingBag size={16} /> MULAI BELANJA
@@ -525,7 +526,7 @@ export default function CartPage() {
                           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                         />
                       ) : (
-                        <span style={{ fontSize: '1.8rem' }}>🧴</span>
+                        <span style={{ fontSize: '1.8rem' }}><BottleIcon /></span>
                       )}
                     </div>
                   </Link>

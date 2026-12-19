@@ -4,6 +4,7 @@ import { Eye, EyeOff, ArrowRight } from 'lucide-react'
 import api from '../../api/axios'
 import toast from 'react-hot-toast'
 
+import { CloseGlyph } from '../../components/common/Glyphs'
 export default function ResetPasswordPage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
@@ -36,7 +37,7 @@ export default function ResetPasswordPage() {
 
   const labelStyle = {
     display: 'block', fontSize: '0.65rem', fontWeight: 800,
-    letterSpacing: '0.18em', textTransform: 'uppercase',
+    letterSpacing: '0.04em', textTransform: 'uppercase',
     color: 'var(--text-muted)', marginBottom: 8
   }
 
@@ -47,11 +48,11 @@ export default function ResetPasswordPage() {
       background: 'var(--bg-primary)'
     }}>
       <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: '3rem', marginBottom: 16 }}>❌</div>
+        <div style={{ fontSize: '3rem', marginBottom: 16, color: 'var(--accent-red-text)' }}><CloseGlyph /></div>
         <h2 style={{ fontWeight: 900, textTransform: 'uppercase', marginBottom: 12 }}>
           TOKEN TIDAK VALID
         </h2>
-        <Link to="/login" style={{ color: 'var(--accent-red)', fontWeight: 700, fontSize: '0.85rem' }}>
+        <Link to="/login" style={{ color: 'var(--accent-red-text)', fontWeight: 700, fontSize: '0.85rem' }}>
           Kembali ke Login
         </Link>
       </div>
@@ -81,9 +82,9 @@ export default function ResetPasswordPage() {
               style={{ width: 100, height: 100, filter: 'brightness(0) invert(1)', transform: 'scale(2.2)', objectFit: 'contain' }}
             />
           </div>
-          <span style={{ fontWeight: 900, fontSize: '0.82rem', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+          <span style={{ fontWeight: 900, fontSize: '0.82rem', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
             <span style={{ color: 'var(--text-primary)' }}>DECANT </span>
-            <span style={{ color: 'var(--accent-red)' }}>TEMCY</span>
+            <span style={{ color: 'var(--accent-red-text)' }}>TEMCY</span>
           </span>
         </Link>
 
@@ -120,7 +121,7 @@ export default function ResetPasswordPage() {
                     transition: 'border-color 0.2s ease'
                   }}
                   onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                  onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                  onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                 />
                 <button type="button"
                   onClick={() => setShowPass({ ...showPass, [key]: !showPass[key] })}
@@ -137,9 +138,9 @@ export default function ResetPasswordPage() {
           <button type="submit" disabled={loading}
             style={{
               width: '100%', padding: '15px', marginTop: 12,
-              background: loading ? 'var(--border-hover)' : 'var(--accent-red)',
+              background: loading ? 'var(--border-hover)' : 'var(--accent-red-solid)',
               color: 'white', fontWeight: 800, fontSize: '0.78rem',
-              letterSpacing: '0.15em', textTransform: 'uppercase',
+              letterSpacing: '0.04em', textTransform: 'uppercase',
               borderRadius: 'var(--radius-sm)', border: 'none',
               cursor: loading ? 'not-allowed' : 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,

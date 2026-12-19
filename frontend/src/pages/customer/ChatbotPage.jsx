@@ -58,7 +58,7 @@ function ProductCard({ p }) {
           {hasMatch && (
             <span style={{
               flexShrink: 0, fontSize: '0.68rem', fontWeight: 700, padding: '2px 8px', borderRadius: 999,
-              color: 'var(--accent-red)', background: 'rgba(240,46,41,0.08)', border: '1px solid rgba(240,46,41,0.22)'
+              color: 'var(--accent-red-text)', background: 'rgba(240,46,41,0.08)', border: '1px solid rgba(240,46,41,0.22)'
             }}>{similar ? 'Kemiripan' : 'Kecocokan'} {p.match_percent}%</span>
           )}
         </div>
@@ -85,7 +85,7 @@ function ProductCard({ p }) {
             {p.price_1ml > 0 ? <>Mulai {rupiah(p.price_1ml)}<span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>/ml</span></> : 'Lihat harga'}
             {p.price_5ml > 0 && <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}> · 5ml {rupiah(p.price_5ml)}</span>}
           </div>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2, fontSize: '0.74rem', fontWeight: 700, color: habis ? 'var(--text-muted)' : 'var(--accent-red)', whiteSpace: 'nowrap' }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2, fontSize: '0.74rem', fontWeight: 700, color: habis ? 'var(--text-muted)' : 'var(--accent-red-text)', whiteSpace: 'nowrap' }}>
             {habis ? 'Stok habis' : 'Lihat produk'} <ChevronRight size={14} />
           </span>
         </div>
@@ -188,8 +188,7 @@ export default function ChatbotPage() {
 
       {/* Header */}
       <div className="chat-header" style={{
-        background: 'var(--glass-strong)',
-        backdropFilter: 'blur(20px)',
+        background: 'var(--bg-card)',
         borderBottom: '1px solid var(--border-default)',
         padding: '14px 32px',
         display: 'flex', alignItems: 'center', gap: 14
@@ -197,7 +196,7 @@ export default function ChatbotPage() {
         {/* Avatar */}
         <div style={{
           width: 40, height: 40, borderRadius: '50%',
-          background: 'linear-gradient(135deg, var(--accent-red), #A2120E)',
+          background: 'var(--accent-red-solid)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           flexShrink: 0
         }}>
@@ -211,15 +210,9 @@ export default function ChatbotPage() {
             letterSpacing: '0.08em', textTransform: 'uppercase'
           }}>MINCY</div>
           <div className="chat-bot-status" style={{
-            display: 'flex', alignItems: 'center', gap: 6,
-            fontSize: '0.68rem', color: '#22c55e', fontWeight: 700
+            fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600
           }}>
-            <div style={{
-              width: 5, height: 5, borderRadius: '50%',
-              background: '#22c55e',
-              animation: 'pulse-glow-sm 2s infinite'
-            }} />
-            ONLINE — KONSULTAN PARFUM
+            Konsultan parfum
           </div>
         </div>
 
@@ -236,7 +229,7 @@ export default function ChatbotPage() {
               border: '1px solid var(--border-default)',
               borderRadius: 'var(--radius-xs)',
               color: 'var(--text-muted)', fontSize: '0.62rem',
-              fontWeight: 800, letterSpacing: '0.1em',
+              fontWeight: 800, letterSpacing: '0.04em',
               textTransform: 'uppercase', cursor: 'pointer',
               transition: 'all 0.2s ease', flexShrink: 0
             }}
@@ -275,14 +268,14 @@ export default function ChatbotPage() {
               <div style={{
                 width: 32, height: 32, borderRadius: '50%', flexShrink: 0,
                 background: msg.role === 'user'
-                  ? 'linear-gradient(135deg, var(--accent-red), #A2120E)'
+                  ? 'var(--accent-red-solid)'
                   : 'var(--bg-elevated)',
                 border: msg.role === 'assistant' ? '1px solid var(--border-default)' : 'none',
                 display: 'flex', alignItems: 'center', justifyContent: 'center'
               }}>
                 {msg.role === 'user'
                   ? <User size={14} style={{ color: 'white' }} />
-                  : <span aria-hidden="true" style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: '0.95rem', lineHeight: 1, color: 'var(--accent-red)' }}>M</span>
+                  : <span aria-hidden="true" style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: '0.95rem', lineHeight: 1, color: 'var(--accent-red-text)' }}>M</span>
                 }
               </div>
 
@@ -340,7 +333,7 @@ export default function ChatbotPage() {
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 flexShrink: 0
               }}>
-                <span aria-hidden="true" style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: '0.95rem', lineHeight: 1, color: 'var(--accent-red)' }}>M</span>
+                <span aria-hidden="true" style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: '0.95rem', lineHeight: 1, color: 'var(--accent-red-text)' }}>M</span>
               </div>
               <div style={{
                 padding: '14px 18px',
@@ -352,8 +345,8 @@ export default function ChatbotPage() {
                 {[0, 1, 2].map(i => (
                   <div key={i} style={{
                     width: 6, height: 6, borderRadius: '50%',
-                    background: 'var(--accent-red)',
-                    animation: `float ${0.6 + i * 0.15}s ease-in-out infinite`,
+                    background: 'var(--accent-red-solid)',
+                    animation: `dotBounce ${0.9 + i * 0.15}s ease-in-out infinite`,
                     animationDelay: `${i * 0.15}s`
                   }} />
                 ))}
@@ -365,7 +358,7 @@ export default function ChatbotPage() {
         </div>
       </div>
 
-      {/* Suggestions — hanya tampil di awal */}
+      {/* Suggestions - hanya tampil di awal */}
       {messages.length === 1 && (
         <div className="chat-suggestions" style={{
           maxWidth: 800, width: '100%',
@@ -373,7 +366,7 @@ export default function ChatbotPage() {
         }}>
           <div style={{
             fontSize: '0.62rem', fontWeight: 800,
-            letterSpacing: '0.18em', textTransform: 'uppercase',
+            letterSpacing: '0.04em', textTransform: 'uppercase',
             color: 'var(--text-muted)', marginBottom: 10
           }}>COBA TANYAKAN:</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -409,8 +402,7 @@ export default function ChatbotPage() {
       <div className="chat-input-area" style={{
         borderTop: '1px solid var(--border-default)',
         padding: '14px 32px',
-        background: 'var(--glass-strong)',
-        backdropFilter: 'blur(20px)'
+        background: 'var(--bg-card)',
       }}>
         <div style={{
           maxWidth: 800, margin: '0 auto',
@@ -447,7 +439,7 @@ export default function ChatbotPage() {
             {input.length >= MAX_CHARS * 0.8 && (
               <span style={{
                 fontSize: '0.6rem', fontWeight: 700, flexShrink: 0,
-                color: input.length >= MAX_CHARS ? 'var(--accent-red)' : 'var(--text-muted)'
+                color: input.length >= MAX_CHARS ? 'var(--accent-red-text)' : 'var(--text-muted)'
               }}>
                 {input.length}/{MAX_CHARS}
               </span>
@@ -459,7 +451,7 @@ export default function ChatbotPage() {
             disabled={!input.trim() || loading}
             style={{
               width: 44, height: 44, borderRadius: 'var(--radius-sm)',
-              background: !input.trim() || loading ? 'var(--border-hover)' : 'var(--accent-red)',
+              background: !input.trim() || loading ? 'var(--border-hover)' : 'var(--accent-red-solid)',
               border: 'none', flexShrink: 0,
               cursor: !input.trim() || loading ? 'not-allowed' : 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -507,7 +499,7 @@ export default function ChatbotPage() {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               margin: '0 auto 16px'
             }}>
-              <RotateCcw size={20} style={{ color: 'var(--accent-red)' }} />
+              <RotateCcw size={20} style={{ color: 'var(--accent-red-text)' }} />
             </div>
             <h3 style={{
               fontWeight: 900, fontSize: '0.95rem',
@@ -528,16 +520,16 @@ export default function ChatbotPage() {
                   border: '1px solid var(--border-default)',
                   borderRadius: 'var(--radius-sm)',
                   color: 'var(--text-secondary)', fontWeight: 800,
-                  fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                  fontSize: '0.7rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                   cursor: 'pointer'
                 }}>BATAL</button>
               <button
                 onClick={handleReset}
                 style={{
                   flex: 1, padding: '11px',
-                  background: 'var(--accent-red)', color: 'white',
+                  background: 'var(--accent-red-solid)', color: 'white',
                   borderRadius: 'var(--radius-sm)', fontWeight: 800,
-                  fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                  fontSize: '0.7rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                   border: 'none', cursor: 'pointer',
                   boxShadow: '0 4px 12px rgba(240,46,41,0.3)'
                 }}>RESET</button>

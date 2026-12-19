@@ -9,12 +9,12 @@ const formatRupiah = (num) =>
   new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num)
 
 const STATUS_CONFIG = {
-  pending: { label: 'Menunggu bayar', color: '#f59e0b', bg: 'rgba(245,158,11,0.08)', border: 'rgba(245,158,11,0.2)' },
-  paid: { label: 'Dibayar', color: '#3b82f6', bg: 'rgba(59,130,246,0.08)', border: 'rgba(59,130,246,0.2)' },
-  processing: { label: 'Diproses', color: '#8b5cf6', bg: 'rgba(139,92,246,0.08)', border: 'rgba(139,92,246,0.2)' },
-  shipped: { label: 'Dikirim', color: '#06b6d4', bg: 'rgba(6,182,212,0.08)', border: 'rgba(6,182,212,0.2)' },
-  delivered: { label: 'Selesai', color: '#22c55e', bg: 'rgba(34,197,94,0.08)', border: 'rgba(34,197,94,0.2)' },
-  cancelled: { label: 'Dibatalkan', color: '#ef4444', bg: 'rgba(239,68,68,0.08)', border: 'rgba(239,68,68,0.2)' }
+  pending: { label: 'Menunggu bayar', color: 'var(--c-warn)', bg: 'rgba(245,158,11,0.08)', border: 'rgba(245,158,11,0.2)' },
+  paid: { label: 'Dibayar', color: 'var(--c-info)', bg: 'rgba(59,130,246,0.08)', border: 'rgba(59,130,246,0.2)' },
+  processing: { label: 'Diproses', color: 'var(--c-teal)', bg: 'rgba(20,184,166,0.08)', border: 'rgba(20,184,166,0.2)' },
+  shipped: { label: 'Dikirim', color: 'var(--c-cyan)', bg: 'rgba(6,182,212,0.08)', border: 'rgba(6,182,212,0.2)' },
+  delivered: { label: 'Selesai', color: 'var(--c-ok)', bg: 'rgba(34,197,94,0.08)', border: 'rgba(34,197,94,0.2)' },
+  cancelled: { label: 'Dibatalkan', color: 'var(--c-err)', bg: 'rgba(239,68,68,0.08)', border: 'rgba(239,68,68,0.2)' }
 }
 
 const STATUS_OPTIONS = ['pending', 'paid', 'processing', 'shipped', 'delivered', 'cancelled']
@@ -102,7 +102,7 @@ export default function AdminOrders() {
   const inputStyle = {
     padding: '9px 12px',
     background: 'var(--bg-input)',
-    border: '1px solid var(--border-default)',
+    border: '1px solid var(--border-input)',
     borderRadius: 'var(--radius-sm)',
     color: 'var(--text-primary)', fontSize: '0.82rem',
     outline: 'none', fontFamily: 'var(--font-sans)', fontWeight: 500,
@@ -179,7 +179,7 @@ export default function AdminOrders() {
         <button onClick={() => { setFilterStatus(''); setPage(1) }}
           style={{
             padding: '7px 14px',
-            background: !filterStatus ? 'var(--accent-red)' : 'var(--bg-card)',
+            background: !filterStatus ? 'var(--accent-red-solid)' : 'var(--bg-card)',
             border: `1px solid ${!filterStatus ? 'var(--accent-red)' : 'var(--border-default)'}`,
             borderRadius: 'var(--radius-sm)',
             color: !filterStatus ? 'white' : 'var(--text-secondary)',
@@ -247,7 +247,7 @@ export default function AdminOrders() {
                     {order.delivery_method === 'pickup' && (
                       <span style={{
                         marginLeft: 8, fontSize: '0.6rem', fontWeight: 800,
-                        color: '#22c55e', letterSpacing: '0.01em'
+                        color: 'var(--c-ok)', letterSpacing: '0.01em'
                       }}>PICKUP{order.pickup_store ? ` · ${order.pickup_store.name}` : ''}</span>
                     )}
                   </div>
@@ -334,7 +334,7 @@ export default function AdminOrders() {
                           <div style={{ marginTop: 6 }}>
                             <span style={{
                               fontSize: '0.62rem', fontWeight: 800,
-                              color: 'var(--accent-red)', letterSpacing: '0.01em'
+                              color: 'var(--accent-red-text)', letterSpacing: '0.01em'
                             }}>
                               {order.courier?.toUpperCase()} {order.courier_service}
                             </span>
@@ -364,7 +364,7 @@ export default function AdminOrders() {
                               background: 'rgba(59,130,246,0.08)',
                               border: '1px solid rgba(59,130,246,0.2)',
                               borderRadius: 'var(--radius-sm)',
-                              color: '#3b82f6', fontWeight: 700,
+                              color: 'var(--c-info)', fontWeight: 700,
                               fontSize: '0.68rem', letterSpacing: '0.01em', textTransform: 'none',
                               textDecoration: 'none'
                             }}>
@@ -443,7 +443,7 @@ export default function AdminOrders() {
                             onChange={e => updateTrackingField(order.order_id, 'courier', e.target.value)}
                             style={{ ...inputStyle, width: '100%' }}
                             onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                            onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                            onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                           />
                           <input
                             placeholder="Nomor Resi"
@@ -451,7 +451,7 @@ export default function AdminOrders() {
                             onChange={e => updateTrackingField(order.order_id, 'tracking_number', e.target.value)}
                             style={{ ...inputStyle, width: '100%' }}
                             onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                            onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                            onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                           />
                         </div>
                         <input
@@ -460,12 +460,12 @@ export default function AdminOrders() {
                           onChange={e => updateTrackingField(order.order_id, 'description', e.target.value)}
                           style={{ ...inputStyle, width: '100%' }}
                           onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                          onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                          onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                         />
                         <button onClick={() => handleUpdateTracking(order.order_id)}
                           style={{
                             padding: '9px 18px',
-                            background: 'var(--accent-red)', color: 'white',
+                            background: 'var(--accent-red-solid)', color: 'white',
                             borderRadius: 'var(--radius-sm)', fontWeight: 800,
                             fontSize: '0.62rem', letterSpacing: '0.01em', textTransform: 'none',
                             border: 'none', cursor: 'pointer',
@@ -510,7 +510,7 @@ export default function AdminOrders() {
                             }}>{label}</span>
                             <span style={{
                               fontWeight: bold ? 900 : 600,
-                              color: green ? '#22c55e' : bold ? 'var(--accent-red)' : 'var(--text-primary)'
+                              color: green ? '#22c55e' : bold ? 'var(--accent-red-text)' : 'var(--text-primary)'
                             }}>{value}</span>
                           </div>
                         ))}
@@ -535,7 +535,7 @@ export default function AdminOrders() {
               color: page === 1 ? 'var(--text-muted)' : 'var(--text-primary)',
               cursor: page === 1 ? 'not-allowed' : 'pointer',
               fontWeight: 700, fontSize: '0.78rem'
-            }}>← PREV</button>
+            }}>Sebelumnya</button>
           <span style={{
             padding: '8px 16px', color: 'var(--text-muted)',
             fontSize: '0.78rem', fontWeight: 700
@@ -551,7 +551,7 @@ export default function AdminOrders() {
               color: page === Math.ceil(total / 10) ? 'var(--text-muted)' : 'var(--text-primary)',
               cursor: page === Math.ceil(total / 10) ? 'not-allowed' : 'pointer',
               fontWeight: 700, fontSize: '0.78rem'
-            }}>NEXT →</button>
+            }}>Berikutnya</button>
         </div>
       )}
       <ConfirmModal

@@ -45,7 +45,7 @@ export default function RegisterPage() {
   const inputStyle = {
     width: '100%', padding: '14px 16px',
     background: 'var(--bg-input)',
-    border: '1px solid var(--border-default)',
+    border: '1px solid var(--border-input)',
     borderRadius: 'var(--radius-sm)',
     color: 'var(--text-primary)', fontSize: '0.88rem',
     outline: 'none', fontFamily: 'var(--font-sans)',
@@ -69,7 +69,7 @@ export default function RegisterPage() {
           .register-h1 { font-size: 1.5rem !important; }
         }
       `}</style>
-      {/* Left — Form */}
+      {/* Left - Form */}
       <div className="register-left-panel auth-left" style={{
         flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: '48px 32px', position: 'relative', overflowY: 'auto'
@@ -97,7 +97,7 @@ export default function RegisterPage() {
             <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 400 }}>
               {step === 1 ? (
                 <>Sudah punya akun?{' '}
-                  <Link to="/login" style={{ color: 'var(--accent-red)', fontWeight: 700 }}>Masuk</Link>
+                  <Link to="/login" style={{ color: 'var(--accent-red-text)', fontWeight: 700 }}>Masuk</Link>
                 </>
               ) : 'Ceritakan selera wangi kamu'}
             </p>
@@ -108,7 +108,7 @@ export default function RegisterPage() {
             {[1, 2].map(s => (
               <div key={s} style={{
                 height: 3, flex: s === 1 ? 1 : 1,
-                background: s <= step ? 'var(--accent-red)' : 'var(--border-default)',
+                background: s <= step ? 'var(--accent-red-solid)' : 'var(--border-default)',
                 borderRadius: 2, transition: '400ms ease'
               }} />
             ))}
@@ -123,7 +123,7 @@ export default function RegisterPage() {
                   onChange={handleChange} placeholder="Nama lengkap kamu"
                   required style={inputStyle}
                   onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                  onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                  onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                 />
               </div>
               <div style={{ marginBottom: 14 }}>
@@ -132,7 +132,7 @@ export default function RegisterPage() {
                   onChange={handleChange} placeholder="email@example.com"
                   required style={inputStyle}
                   onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                  onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                  onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                 />
               </div>
               <div style={{ marginBottom: 14 }}>
@@ -143,7 +143,7 @@ export default function RegisterPage() {
                   onChange={handleChange} placeholder="08xxxxxxxxxx"
                   style={inputStyle}
                   onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                  onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                  onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                 />
               </div>
               <div style={{ marginBottom: 28 }}>
@@ -155,7 +155,7 @@ export default function RegisterPage() {
                     onChange={handleChange} placeholder="Minimal 8 karakter"
                     required style={{ ...inputStyle, paddingRight: 48 }}
                     onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                    onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                    onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                   />
                   <button type="button" onClick={() => setShowPass(!showPass)}
                     style={{
@@ -180,7 +180,7 @@ export default function RegisterPage() {
               }}
                 style={{
                   width: '100%', padding: '15px',
-                  background: 'var(--accent-red)', color: 'white',
+                  background: 'var(--accent-red-solid)', color: 'white',
                   fontWeight: 800, fontSize: '0.78rem',
                   letterSpacing: '0.01em', textTransform: 'none',
                   borderRadius: 'var(--radius-sm)', border: 'none', cursor: 'pointer',
@@ -213,7 +213,7 @@ export default function RegisterPage() {
                       onClick={() => setForm({ ...form, pref_gender: g })}
                       style={{
                         flex: 1, padding: '12px 8px',
-                        background: form.pref_gender === g ? 'var(--accent-red)' : 'var(--bg-elevated)',
+                        background: form.pref_gender === g ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
                         border: `1px solid ${form.pref_gender === g ? 'var(--accent-red)' : 'var(--border-default)'}`,
                         borderRadius: 'var(--radius-sm)',
                         color: form.pref_gender === g ? 'white' : 'var(--text-secondary)',
@@ -247,7 +247,7 @@ export default function RegisterPage() {
                         <div style={{
                           fontSize: '0.65rem', fontWeight: 800,
                           letterSpacing: '0.01em', textTransform: 'none',
-                          color: form.pref_aroma === value ? 'var(--accent-red)' : 'var(--text-secondary)',
+                          color: form.pref_aroma === value ? 'var(--accent-red-text)' : 'var(--text-secondary)',
                           marginBottom: 2
                         }}>{label}</div>
                         <div style={{
@@ -255,7 +255,7 @@ export default function RegisterPage() {
                         }}>{desc}</div>
                       </div>
                       {form.pref_aroma === value && (
-                        <Check size={14} style={{ color: 'var(--accent-red)', flexShrink: 0 }} />
+                        <Check size={14} style={{ color: 'var(--accent-red-text)', flexShrink: 0 }} />
                       )}
                     </button>
                   ))}
@@ -275,7 +275,7 @@ export default function RegisterPage() {
                       onClick={() => setForm({ ...form, pref_longevity: value })}
                       style={{
                         flex: 1, padding: '12px 8px',
-                        background: form.pref_longevity === value ? 'var(--accent-red)' : 'var(--bg-elevated)',
+                        background: form.pref_longevity === value ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
                         border: `1px solid ${form.pref_longevity === value ? 'var(--accent-red)' : 'var(--border-default)'}`,
                         borderRadius: 'var(--radius-sm)',
                         color: form.pref_longevity === value ? 'white' : 'var(--text-secondary)',
@@ -306,7 +306,7 @@ export default function RegisterPage() {
                 <button onClick={handleSubmit} disabled={loading}
                   style={{
                     flex: 2, padding: '15px',
-                    background: loading ? 'var(--border-hover)' : 'var(--accent-red)',
+                    background: loading ? 'var(--border-hover)' : 'var(--accent-red-solid)',
                     color: 'white', fontWeight: 800, fontSize: '0.78rem',
                     letterSpacing: '0.01em', textTransform: 'none',
                     borderRadius: 'var(--radius-sm)', border: 'none',
@@ -324,6 +324,15 @@ export default function RegisterPage() {
                 fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 400
               }}>
                 Preferensi bisa diubah kapan saja di profil kamu
+              </p>
+              <p style={{
+                textAlign: 'center', marginTop: 8,
+                fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 400, lineHeight: 1.6
+              }}>
+                Dengan mendaftar, kamu menyetujui{' '}
+                <a href="/terms" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-red-text)', fontWeight: 700 }}>Syarat &amp; Ketentuan</a>
+                {' '}dan{' '}
+                <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-red-text)', fontWeight: 700 }}>Kebijakan Privasi</a>.
               </p>
             </div>
           )}

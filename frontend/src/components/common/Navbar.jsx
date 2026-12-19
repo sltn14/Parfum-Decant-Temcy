@@ -137,8 +137,8 @@ export default function Navbar() {
         position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
         height: 'var(--navbar-height)',
         background: scrolled ? 'var(--glass-strong)' : 'var(--glass)',
-        backdropFilter: 'blur(24px)',
-        WebkitBackdropFilter: 'blur(24px)',
+        backdropFilter: 'blur(16px)',
+        WebkitBackdropFilter: 'blur(16px)',
         borderBottom: scrolled
           ? '1px solid rgba(240,46,41,0.12)'
           : '1px solid var(--border-default)',
@@ -162,7 +162,7 @@ export default function Navbar() {
             }}>
               <img
                 src="/logo.png"
-                alt="DT"
+                alt="DT" width={120} height={120}
                 style={{
                   width: 120, height: 120,
                   objectFit: 'contain',
@@ -175,15 +175,15 @@ export default function Navbar() {
             <div style={{
               fontFamily: 'var(--font-sans)',
               fontWeight: 900, fontSize: '0.85rem',
-              letterSpacing: '0.1em', textTransform: 'uppercase',
+              letterSpacing: '0.04em', textTransform: 'uppercase',
               lineHeight: 1.1
             }}>
               <span style={{ color: 'var(--text-primary)' }}>DECANT </span>
-              <span style={{ color: 'var(--accent-red)' }}>TEMCY</span>
+              <span style={{ color: 'var(--accent-red-text)' }}>TEMCY</span>
             </div>
           </Link>
 
-          {/* Nav Links — desktop only */}
+          {/* Nav Links - desktop only */}
           <div className="navbar-links" style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
             {[
               { to: '/', label: 'Beranda' },
@@ -210,13 +210,14 @@ export default function Navbar() {
 
           <div style={{ flex: 1 }} />
 
-          {/* Actions — desktop only */}
+          {/* Actions - desktop only */}
           <div className="navbar-actions-desktop" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             {/* Search */}
             <button
               onClick={() => setSearchOpen(prev => !prev)}
+              aria-label="Cari produk" aria-expanded={searchOpen}
               style={{
-                width: 38, height: 38, borderRadius: 'var(--radius-full)',
+                width: 44, height: 44, borderRadius: 'var(--radius-full)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 color: searchOpen ? 'var(--text-primary)' : 'var(--text-muted)',
                 background: searchOpen ? 'rgba(240,46,41,0.1)' : 'transparent',
@@ -229,8 +230,8 @@ export default function Navbar() {
             {!isMobile && <NotificationBell />}
 
             {isAuthenticated && (
-              <Link to="/favorites" style={{
-                width: 38, height: 38, borderRadius: 'var(--radius-full)',
+              <Link to="/favorites" aria-label="Favorit" style={{
+                width: 44, height: 44, borderRadius: 'var(--radius-full)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 color: 'var(--text-muted)', border: 'none',
                 transition: 'all 0.2s ease', textDecoration: 'none',
@@ -242,8 +243,8 @@ export default function Navbar() {
 
             <ThemeToggle />
 
-            <Link to="/cart" style={{
-              width: 38, height: 38, borderRadius: 'var(--radius-full)',
+            <Link to="/cart" aria-label={cartCount > 0 ? `Keranjang, ${cartCount} item` : 'Keranjang'} style={{
+              width: 44, height: 44, borderRadius: 'var(--radius-full)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               color: 'var(--text-muted)', border: 'none',
               transition: 'all 0.2s ease', textDecoration: 'none',
@@ -254,7 +255,7 @@ export default function Navbar() {
                 <span style={{
                   position: 'absolute', top: 5, right: 5,
                   width: 15, height: 15, borderRadius: '50%',
-                  background: 'var(--accent-red)', color: 'white',
+                  background: 'var(--accent-red-solid)', color: 'white',
                   fontSize: '0.55rem', fontWeight: 800,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   lineHeight: 1
@@ -268,22 +269,23 @@ export default function Navbar() {
               <div ref={dropdownRef} style={{ position: 'relative' }}>
                 <button
                   onClick={() => setDropdownOpen(prev => !prev)}
+                  aria-label="Menu akun" aria-expanded={dropdownOpen}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 8,
-                    padding: '5px 12px 5px 5px',
+                    padding: '7px 12px 7px 7px', minHeight: 44,
                     background: dropdownOpen ? 'rgba(240,46,41,0.1)' : 'var(--surface-tint)',
                     border: `1px solid ${dropdownOpen ? 'rgba(240,46,41,0.3)' : 'var(--border-default)'}`,
                     borderRadius: 'var(--radius-full)',
                     cursor: 'pointer', transition: 'all 0.2s ease'
                   }}>
                   {getAvatarSrc() ? (
-                    <img src={getAvatarSrc()} alt="Avatar"
+                    <img src={getAvatarSrc()} alt="Avatar" width={28} height={28}
                       style={{ width: 28, height: 28, borderRadius: '50%', objectFit: 'cover', border: '1px solid var(--accent-red)' }}
                     />
                   ) : (
                     <div style={{
                       width: 28, height: 28, borderRadius: '50%',
-                      background: 'linear-gradient(135deg, var(--accent-red), #A2120E)',
+                      background: 'var(--accent-red-solid)',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       fontSize: '0.68rem', fontWeight: 800, color: 'white'
                     }}>
@@ -300,8 +302,7 @@ export default function Navbar() {
                 {dropdownOpen && (
                   <div style={{
                     position: 'absolute', top: 'calc(100% + 10px)', right: 0,
-                    background: 'var(--glass-panel)',
-                    backdropFilter: 'blur(24px)',
+                    background: 'var(--bg-modal)',
                     border: '1px solid var(--border-default)',
                     borderRadius: 'var(--radius-lg)',
                     minWidth: 220, overflow: 'hidden',
@@ -338,7 +339,7 @@ export default function Navbar() {
                         style={{
                           display: 'flex', alignItems: 'center', gap: 10,
                           padding: '10px 18px', fontSize: '0.82rem',
-                          color: 'var(--accent-red)', fontWeight: 700,
+                          color: 'var(--accent-red-text)', fontWeight: 700,
                           textDecoration: 'none', transition: '150ms ease'
                         }}
                         onMouseEnter={e => e.currentTarget.style.background = 'rgba(240,46,41,0.06)'}
@@ -382,11 +383,12 @@ export default function Navbar() {
           <div className="navbar-mobile-right" style={{
             display: 'none', alignItems: 'center', gap: 4, marginLeft: 'auto'
           }}>
-            <ThemeToggle size={36} />
+            <ThemeToggle size={44} />
             {/* Search */}
             <button onClick={() => { setSearchOpen(p => !p); setMobileMenuOpen(false) }}
+              aria-label="Cari produk" aria-expanded={searchOpen}
               style={{
-                width: 38, height: 38, borderRadius: 'var(--radius-full)',
+                width: 44, height: 44, borderRadius: 'var(--radius-full)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 color: 'var(--text-muted)', background: 'transparent',
                 border: 'none', cursor: 'pointer'
@@ -398,8 +400,8 @@ export default function Navbar() {
             {isMobile && <NotificationBell mobile />}
 
             {/* Cart */}
-            <Link to="/cart" style={{
-              width: 38, height: 38, borderRadius: 'var(--radius-full)',
+            <Link to="/cart" aria-label={cartCount > 0 ? `Keranjang, ${cartCount} item` : 'Keranjang'} style={{
+              width: 44, height: 44, borderRadius: 'var(--radius-full)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               color: 'var(--text-muted)', textDecoration: 'none',
               position: 'relative', background: 'transparent'
@@ -409,7 +411,7 @@ export default function Navbar() {
                 <span style={{
                   position: 'absolute', top: 5, right: 5,
                   width: 15, height: 15, borderRadius: '50%',
-                  background: 'var(--accent-red)', color: 'white',
+                  background: 'var(--accent-red-solid)', color: 'white',
                   fontSize: '0.55rem', fontWeight: 800,
                   display: 'flex', alignItems: 'center', justifyContent: 'center'
                 }}>
@@ -421,11 +423,12 @@ export default function Navbar() {
             {/* Hamburger */}
             <button
               className="navbar-hamburger"
+              aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'} aria-expanded={mobileMenuOpen}
               onClick={() => { setMobileMenuOpen(p => !p); setSearchOpen(false) }}
               style={{
-                width: 38, height: 38, borderRadius: 'var(--radius-full)',
+                width: 44, height: 44, borderRadius: 'var(--radius-full)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                color: mobileMenuOpen ? 'var(--accent-red)' : 'var(--text-muted)',
+                color: mobileMenuOpen ? 'var(--accent-red-text)' : 'var(--text-muted)',
                 background: mobileMenuOpen ? 'rgba(240,46,41,0.1)' : 'transparent',
                 border: mobileMenuOpen ? '1px solid rgba(240,46,41,0.2)' : '1px solid transparent',
                 cursor: 'pointer', transition: 'all 0.2s ease'
@@ -440,8 +443,7 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div style={{
           position: 'fixed', top: 'var(--navbar-height)', left: 0, right: 0, bottom: 0,
-          zIndex: 99, background: 'var(--glass-strong)',
-          backdropFilter: 'blur(24px)',
+          zIndex: 99, background: 'var(--bg-primary)',
           overflowY: 'auto',
           animation: 'fadeInDown 0.2s ease',
           display: 'none'
@@ -471,7 +473,7 @@ export default function Navbar() {
                 ) : (
                   <div style={{
                     width: 44, height: 44, borderRadius: '50%', flexShrink: 0,
-                    background: 'linear-gradient(135deg, var(--accent-red), #A2120E)',
+                    background: 'var(--accent-red-solid)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: '1rem', fontWeight: 800, color: 'white'
                   }}>
@@ -488,7 +490,7 @@ export default function Navbar() {
             {/* Nav Links */}
             <div style={{ marginBottom: 8 }}>
               <div style={{
-                fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.2em',
+                fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.04em',
                 color: 'var(--text-muted)', marginBottom: 8, paddingLeft: 4
               }}>MENU</div>
               {[
@@ -504,12 +506,12 @@ export default function Navbar() {
                     background: isActive(to) ? 'rgba(240,46,41,0.08)' : 'transparent',
                     border: `1px solid ${isActive(to) ? 'rgba(240,46,41,0.2)' : 'transparent'}`,
                     borderRadius: 'var(--radius-md)',
-                    color: isActive(to) ? 'var(--accent-red)' : 'var(--text-primary)',
+                    color: isActive(to) ? 'var(--accent-red-text)' : 'var(--text-primary)',
                     fontSize: '1rem', fontWeight: 700, textDecoration: 'none',
                     transition: 'all 0.15s ease'
                   }}>
                   {label}
-                  {isActive(to) && <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--accent-red)' }} />}
+                  {isActive(to) && <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--accent-red-solid)' }} />}
                 </Link>
               ))}
             </div>
@@ -521,7 +523,7 @@ export default function Navbar() {
             {isAuthenticated ? (
               <div>
                 <div style={{
-                  fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.2em',
+                  fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.04em',
                   color: 'var(--text-muted)', marginBottom: 8, paddingLeft: 4
                 }}>AKUN</div>
                 {[
@@ -547,7 +549,7 @@ export default function Navbar() {
                     style={{
                       display: 'flex', alignItems: 'center', gap: 12,
                       padding: '13px 16px', marginBottom: 4,
-                      color: 'var(--accent-red)', fontSize: '0.9rem', fontWeight: 700,
+                      color: 'var(--accent-red-text)', fontSize: '0.9rem', fontWeight: 700,
                       textDecoration: 'none', borderRadius: 'var(--radius-md)',
                       background: 'rgba(240,46,41,0.06)'
                     }}>
@@ -592,8 +594,7 @@ export default function Navbar() {
         <div ref={searchRef} style={{
           position: 'fixed', top: 'var(--navbar-height)', left: 0, right: 0,
           zIndex: 99, padding: '20px 20px 24px',
-          background: 'var(--glass-strong)',
-          backdropFilter: 'blur(24px)',
+          background: 'var(--bg-primary)',
           borderBottom: '1px solid var(--border-default)',
           animation: 'fadeInDown 0.2s ease'
         }}>
@@ -621,9 +622,9 @@ export default function Navbar() {
             )}
             <button type="submit" style={{
               padding: '8px 18px',
-              background: 'var(--accent-red)', color: 'white',
+              background: 'var(--accent-red-solid)', color: 'white',
               borderRadius: 'var(--radius-full)', fontWeight: 800,
-              fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+              fontSize: '0.72rem', letterSpacing: '0.04em', textTransform: 'uppercase',
               border: 'none', cursor: 'pointer', flexShrink: 0
             }}>CARI</button>
           </form>
@@ -631,8 +632,8 @@ export default function Navbar() {
           {!search && searchHistory.length > 0 && (
             <div style={{ maxWidth: 600, margin: '18px auto 0' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                <span style={{ fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>RIWAYAT PENCARIAN</span>
-                <button onClick={clearHistory} style={{ fontSize: '0.7rem', color: 'var(--accent-red)', fontWeight: 700, cursor: 'pointer', background: 'none', border: 'none' }}>Hapus Semua</button>
+                <span style={{ fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>RIWAYAT PENCARIAN</span>
+                <button onClick={clearHistory} style={{ fontSize: '0.7rem', color: 'var(--accent-red-text)', fontWeight: 700, cursor: 'pointer', background: 'none', border: 'none' }}>Hapus Semua</button>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {searchHistory.map((h, i) => (
@@ -657,7 +658,7 @@ export default function Navbar() {
 
           {!search && searchHistory.length === 0 && (
             <div style={{ maxWidth: 600, margin: '18px auto 0' }}>
-              <div style={{ fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 10 }}>POPULER</div>
+              <div style={{ fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 10 }}>POPULER</div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {['Woody', 'Floral', 'Citrus', 'Oud', 'Fresh', 'Vanilla'].map(s => (
                   <button key={s} onClick={() => doSearch(s)}

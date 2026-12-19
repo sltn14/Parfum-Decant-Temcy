@@ -4,6 +4,7 @@ import api from '../../api/axios'
 import toast from 'react-hot-toast'
 import ConfirmModal from '../../components/common/ConfirmModal'
 
+import { StarIcon } from '../../components/common/Glyphs'
 export default function AdminReviews() {
   const [reviews, setReviews] = useState([])
   const [loading, setLoading] = useState(true)
@@ -66,7 +67,7 @@ export default function AdminReviews() {
         <div style={{
           fontSize: '0.62rem', fontWeight: 800,
           letterSpacing: '0.01em', textTransform: 'none',
-          color: 'var(--accent-red)', marginBottom: 8
+          color: 'var(--accent-red-text)', marginBottom: 8
         }}>Kelola</div>
         <div className="reviews-header">
           <h1 className="reviews-h1">Manajemen review</h1>
@@ -114,7 +115,7 @@ export default function AdminReviews() {
                   <div style={{
                     fontSize: '0.62rem', fontWeight: 800,
                     letterSpacing: '0.01em', textTransform: 'none',
-                    color: 'var(--accent-red)'
+                    color: 'var(--accent-red-text)'
                   }}>{review.product?.brand}</div>
                 </td>
                 <td style={{ padding: '12px 16px', fontSize: '0.82rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
@@ -123,7 +124,7 @@ export default function AdminReviews() {
                 <td style={{ padding: '12px 16px' }}>
                   <div style={{ display: 'flex', gap: 2 }}>
                     {[1,2,3,4,5].map(s => (
-                      <span key={s} style={{ fontSize: '0.82rem', opacity: s <= review.rating ? 1 : 0.15 }}>⭐</span>
+                      <span key={s} style={{ fontSize: '0.82rem', opacity: s <= review.rating ? 1 : 0.15 }}><StarIcon /></span>
                     ))}
                   </div>
                   <div style={{
@@ -153,7 +154,7 @@ export default function AdminReviews() {
                       background: 'rgba(239,68,68,0.08)',
                       border: '1px solid rgba(239,68,68,0.2)',
                       borderRadius: 'var(--radius-xs)',
-                      color: '#ef4444', cursor: 'pointer',
+                      color: 'var(--c-err)', cursor: 'pointer',
                       fontSize: '0.62rem', fontWeight: 800,
                       letterSpacing: '0.01em', transition: 'all 0.15s ease'
                     }}
@@ -182,7 +183,7 @@ export default function AdminReviews() {
               border: '1px solid var(--border-default)', borderRadius: 'var(--radius-sm)',
               color: page === 1 ? 'var(--text-muted)' : 'var(--text-primary)',
               cursor: page === 1 ? 'not-allowed' : 'pointer', fontWeight: 700, fontSize: '0.75rem'
-            }}>← PREV</button>
+            }}>Sebelumnya</button>
           <span style={{ padding: '8px 16px', color: 'var(--text-muted)', fontSize: '0.75rem', fontWeight: 700 }}>
             {page} / {totalPages}
           </span>
@@ -192,7 +193,7 @@ export default function AdminReviews() {
               border: '1px solid var(--border-default)', borderRadius: 'var(--radius-sm)',
               color: page === totalPages ? 'var(--text-muted)' : 'var(--text-primary)',
               cursor: page === totalPages ? 'not-allowed' : 'pointer', fontWeight: 700, fontSize: '0.75rem'
-            }}>NEXT →</button>
+            }}>Berikutnya</button>
         </div>
       )}
 

@@ -88,7 +88,7 @@ export default function AdminCouriers() {
   const inputStyle = {
     width: '100%', padding: '10px 12px',
     background: 'var(--bg-input)',
-    border: '1px solid var(--border-default)',
+    border: '1px solid var(--border-input)',
     borderRadius: 'var(--radius-sm)',
     color: 'var(--text-primary)', fontSize: '0.85rem',
     outline: 'none', fontFamily: 'var(--font-sans)', fontWeight: 500
@@ -102,12 +102,12 @@ export default function AdminCouriers() {
   return (
     <div>
       <style>{`
-        .kr-label-tag { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-red); margin-bottom: 8px; }
+        .kr-label-tag { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-red-text); margin-bottom: 8px; }
         .kr-h1 { font-weight: 900; font-size: 1.8rem; letter-spacing: -0.02em; text-transform: uppercase; color: var(--text-primary); margin: 0; }
         .kr-card { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: 18px; }
         .kr-form { display: grid; grid-template-columns: 1fr 2fr auto; gap: 12px; align-items: flex-end; }
         .kr-add-btn {
-          display: flex; align-items: center; gap: 8px; padding: 11px 20px; background: var(--accent-red); color: white;
+          display: flex; align-items: center; gap: 8px; padding: 11px 20px; background: var(--accent-red-solid); color: white;
           border: none; cursor: pointer; border-radius: var(--radius-sm); font-weight: 800; font-size: 0.72rem;
           letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
         }
@@ -167,7 +167,7 @@ export default function AdminCouriers() {
         ) : couriers.map(c => (
           <div key={c.courier_id} className="kr-card kr-item" style={{ opacity: c.is_active ? 1 : 0.65 }}>
             <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-              <Truck size={18} style={{ color: 'var(--accent-red)' }} />
+              <Truck size={18} style={{ color: 'var(--accent-red-text)' }} />
               <div>
                 <div className="kr-name">{c.name}</div>
                 <div className="kr-code">{c.code}</div>
@@ -189,7 +189,7 @@ export default function AdminCouriers() {
                 <Pencil size={12} /> EDIT
               </button>
               <button type="button" className="kr-btn" onClick={() => setDeleteTarget(c)}
-                style={{ background: 'rgba(240,46,41,0.08)', border: '1px solid var(--accent-red)', color: 'var(--accent-red)' }}>
+                style={{ background: 'rgba(240,46,41,0.08)', border: '1px solid var(--accent-red)', color: 'var(--accent-red-text)' }}>
                 <Trash2 size={12} /> HAPUS
               </button>
             </div>
@@ -234,7 +234,7 @@ export default function AdminCouriers() {
                 BATAL
               </button>
               <button type="submit" className="kr-btn" disabled={editSaving}
-                style={{ background: 'var(--accent-red)', border: '1px solid var(--accent-red)', color: 'white', opacity: editSaving ? 0.6 : 1 }}>
+                style={{ background: 'var(--accent-red-solid)', border: '1px solid var(--accent-red)', color: 'white', opacity: editSaving ? 0.6 : 1 }}>
                 {editSaving ? 'Menyimpan...' : 'Simpan'}
               </button>
             </div>
@@ -256,7 +256,7 @@ export default function AdminCouriers() {
                 BATAL
               </button>
               <button type="button" className="kr-btn" onClick={handleDelete}
-                style={{ background: 'var(--accent-red)', border: '1px solid var(--accent-red)', color: 'white' }}>
+                style={{ background: 'var(--accent-red-solid)', border: '1px solid var(--accent-red)', color: 'white' }}>
                 YA, HAPUS
               </button>
             </div>

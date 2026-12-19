@@ -131,7 +131,7 @@ export default function ProfilePage() {
   const inputStyle = {
     width: '100%', padding: '12px 14px',
     background: 'var(--bg-input)',
-    border: '1px solid var(--border-default)',
+    border: '1px solid var(--border-input)',
     borderRadius: 'var(--radius-sm)',
     color: 'var(--text-primary)', fontSize: '0.85rem',
     outline: 'none', fontFamily: 'var(--font-sans)',
@@ -140,16 +140,16 @@ export default function ProfilePage() {
 
   const labelStyle = {
     display: 'block', fontSize: '0.6rem', fontWeight: 800,
-    letterSpacing: '0.18em', textTransform: 'uppercase',
+    letterSpacing: '0.04em', textTransform: 'uppercase',
     color: 'var(--text-muted)', marginBottom: 7
   }
 
   const btnStyle = {
     display: 'inline-flex', alignItems: 'center', gap: 8,
     padding: '12px 26px',
-    background: loading ? 'var(--border-hover)' : 'var(--accent-red)',
+    background: loading ? 'var(--border-hover)' : 'var(--accent-red-solid)',
     color: 'white', fontWeight: 800, fontSize: '0.68rem',
-    letterSpacing: '0.15em', textTransform: 'uppercase',
+    letterSpacing: '0.04em', textTransform: 'uppercase',
     borderRadius: 'var(--radius-sm)', border: 'none',
     cursor: loading ? 'not-allowed' : 'pointer',
     boxShadow: loading ? 'none' : '0 4px 14px rgba(240,46,41,0.3)',
@@ -179,8 +179,8 @@ export default function ProfilePage() {
         <div style={{ marginBottom: 40 }}>
           <div style={{
             fontSize: '0.65rem', fontWeight: 800,
-            letterSpacing: '0.22em', textTransform: 'uppercase',
-            color: 'var(--accent-red)', marginBottom: 10
+            letterSpacing: '0.04em', textTransform: 'uppercase',
+            color: 'var(--accent-red-text)', marginBottom: 10
           }}>Akun</div>
           <h1 className="profile-h1" style={{
             fontSize: 'clamp(1.8rem, 4vw, 2.5rem)',
@@ -213,7 +213,7 @@ export default function ProfilePage() {
                 ) : (
                   <div style={{
                     width: 72, height: 72, borderRadius: '50%',
-                    background: 'linear-gradient(135deg, var(--accent-red), #A2120E)',
+                    background: 'var(--accent-red-solid)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: '1.4rem', fontWeight: 900, color: 'white',
                     letterSpacing: '-0.02em'
@@ -227,7 +227,7 @@ export default function ProfilePage() {
                   style={{
                     position: 'absolute', bottom: 0, right: 0,
                     width: 24, height: 24, borderRadius: '50%',
-                    background: 'var(--accent-red)', color: 'white',
+                    background: 'var(--accent-red-solid)', color: 'white',
                     border: '2px solid var(--bg-card)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     cursor: 'pointer', transition: 'transform 0.2s ease'
@@ -245,7 +245,7 @@ export default function ProfilePage() {
               }}>{user?.full_name}</div>
               {user?.username && (
                 <div style={{
-                  fontSize: '0.72rem', color: 'var(--accent-red)',
+                  fontSize: '0.72rem', color: 'var(--accent-red-text)',
                   fontWeight: 700, marginBottom: 3
                 }}>@{user.username}</div>
               )}
@@ -266,7 +266,7 @@ export default function ProfilePage() {
                 border: '1px solid rgba(240,46,41,0.15)',
                 borderRadius: 'var(--radius-xs)',
                 fontSize: '0.58rem', fontWeight: 800,
-                letterSpacing: '0.15em', color: 'var(--accent-red)'
+                letterSpacing: '0.04em', color: 'var(--accent-red-text)'
               }}>
                 {user?.role === 'admin' ? 'ADMIN' : 'CUSTOMER'}
               </div>
@@ -285,9 +285,9 @@ export default function ProfilePage() {
                     display: 'flex', alignItems: 'center', gap: 10,
                     background: activeTab === key ? 'rgba(240,46,41,0.08)' : 'transparent',
                     borderLeft: `3px solid ${activeTab === key ? 'var(--accent-red)' : 'transparent'}`,
-                    color: activeTab === key ? 'var(--accent-red)' : 'var(--text-muted)',
+                    color: activeTab === key ? 'var(--accent-red-text)' : 'var(--text-muted)',
                     fontWeight: 800, fontSize: '0.62rem',
-                    letterSpacing: '0.15em', textTransform: 'uppercase',
+                    letterSpacing: '0.04em', textTransform: 'uppercase',
                     cursor: 'pointer', transition: 'all 0.2s ease',
                     border: 'none',
                     borderLeft: `3px solid ${activeTab === key ? 'var(--accent-red)' : 'transparent'}`
@@ -310,7 +310,7 @@ export default function ProfilePage() {
               <form onSubmit={handleUpdateProfile}>
                 <div style={{
                   fontSize: '0.62rem', fontWeight: 800,
-                  letterSpacing: '0.22em', textTransform: 'uppercase',
+                  letterSpacing: '0.04em', textTransform: 'uppercase',
                   color: 'var(--text-muted)', marginBottom: 24,
                   paddingBottom: 14, borderBottom: '1px solid var(--border-default)'
                 }}>INFORMASI PRIBADI</div>
@@ -322,7 +322,7 @@ export default function ProfilePage() {
                       onChange={e => setProfile({ ...profile, full_name: e.target.value })}
                       style={inputStyle}
                       onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                      onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                      onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                     />
                   </div>
                   <div>
@@ -332,7 +332,7 @@ export default function ProfilePage() {
                       placeholder="username_kamu"
                       style={inputStyle}
                       onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                      onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                      onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                     />
                   </div>
                 </div>
@@ -353,7 +353,7 @@ export default function ProfilePage() {
                       onChange={e => setProfile({ ...profile, phone: e.target.value })}
                       placeholder="08xxxxxxxxxx" style={inputStyle}
                       onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                      onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                      onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                     />
                   </div>
                   <div>
@@ -362,7 +362,7 @@ export default function ProfilePage() {
                       onChange={e => setProfile({ ...profile, birth_date: e.target.value })}
                       style={inputStyle}
                       onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                      onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                      onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                     />
                   </div>
                 </div>
@@ -379,12 +379,12 @@ export default function ProfilePage() {
                         onClick={() => setProfile({ ...profile, gender: value })}
                         style={{
                           flex: 1, padding: '10px',
-                          background: profile.gender === value ? 'var(--accent-red)' : 'var(--bg-elevated)',
+                          background: profile.gender === value ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
                           border: `1px solid ${profile.gender === value ? 'var(--accent-red)' : 'var(--border-default)'}`,
                           borderRadius: 'var(--radius-sm)',
                           color: profile.gender === value ? 'white' : 'var(--text-secondary)',
                           fontWeight: 800, cursor: 'pointer',
-                          fontSize: '0.62rem', letterSpacing: '0.1em',
+                          fontSize: '0.62rem', letterSpacing: '0.04em',
                           transition: 'all 0.2s ease'
                         }}>
                         {label}
@@ -401,7 +401,7 @@ export default function ProfilePage() {
                     rows={2}
                     style={{ ...inputStyle, resize: 'vertical' }}
                     onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                    onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                    onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                   />
                 </div>
 
@@ -417,7 +417,7 @@ export default function ProfilePage() {
               <form onSubmit={handleChangePassword}>
                 <div style={{
                   fontSize: '0.62rem', fontWeight: 800,
-                  letterSpacing: '0.22em', textTransform: 'uppercase',
+                  letterSpacing: '0.04em', textTransform: 'uppercase',
                   color: 'var(--text-muted)', marginBottom: 24,
                   paddingBottom: 14, borderBottom: '1px solid var(--border-default)'
                 }}>UBAH PASSWORD</div>
@@ -437,7 +437,7 @@ export default function ProfilePage() {
                         placeholder="••••••••"
                         style={{ ...inputStyle, paddingRight: 46 }}
                         onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                        onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                        onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                       />
                       <button type="button"
                         onClick={() => setShowPass({ ...showPass, [key]: !showPass[key] })}
@@ -466,7 +466,7 @@ export default function ProfilePage() {
               <form onSubmit={handleUpdateProfile}>
                 <div style={{
                   fontSize: '0.62rem', fontWeight: 800,
-                  letterSpacing: '0.22em', textTransform: 'uppercase',
+                  letterSpacing: '0.04em', textTransform: 'uppercase',
                   color: 'var(--text-muted)', marginBottom: 24,
                   paddingBottom: 14, borderBottom: '1px solid var(--border-default)'
                 }}>PREFERENSI WANGI</div>
@@ -480,12 +480,12 @@ export default function ProfilePage() {
                         onClick={() => setProfile({ ...profile, pref_gender: g })}
                         style={{
                           flex: 1, padding: '11px',
-                          background: profile.pref_gender === g ? 'var(--accent-red)' : 'var(--bg-elevated)',
+                          background: profile.pref_gender === g ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
                           border: `1px solid ${profile.pref_gender === g ? 'var(--accent-red)' : 'var(--border-default)'}`,
                           borderRadius: 'var(--radius-sm)',
                           color: profile.pref_gender === g ? 'white' : 'var(--text-secondary)',
                           fontWeight: 800, cursor: 'pointer',
-                          fontSize: '0.62rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                          fontSize: '0.62rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                           transition: 'all 0.2s ease'
                         }}>
                         {g}
@@ -513,10 +513,10 @@ export default function ProfilePage() {
                         <span style={{
                           fontSize: '0.58rem', fontWeight: 800,
                           letterSpacing: '0.08em', textTransform: 'uppercase',
-                          color: profile.pref_aroma === value ? 'var(--accent-red)' : 'var(--text-secondary)'
+                          color: profile.pref_aroma === value ? 'var(--accent-red-text)' : 'var(--text-secondary)'
                         }}>{label}</span>
                         {profile.pref_aroma === value && (
-                          <Check size={10} style={{ color: 'var(--accent-red)', flexShrink: 0 }} />
+                          <Check size={10} style={{ color: 'var(--accent-red-text)', flexShrink: 0 }} />
                         )}
                       </button>
                     ))}
@@ -536,12 +536,12 @@ export default function ProfilePage() {
                         onClick={() => setProfile({ ...profile, pref_longevity: value })}
                         style={{
                           flex: 1, padding: '11px',
-                          background: profile.pref_longevity === value ? 'var(--accent-red)' : 'var(--bg-elevated)',
+                          background: profile.pref_longevity === value ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
                           border: `1px solid ${profile.pref_longevity === value ? 'var(--accent-red)' : 'var(--border-default)'}`,
                           borderRadius: 'var(--radius-sm)',
                           color: profile.pref_longevity === value ? 'white' : 'var(--text-secondary)',
                           fontWeight: 800, cursor: 'pointer',
-                          fontSize: '0.62rem', letterSpacing: '0.1em',
+                          fontSize: '0.62rem', letterSpacing: '0.04em',
                           transition: 'all 0.2s ease'
                         }}>
                         {label}

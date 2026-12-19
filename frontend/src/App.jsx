@@ -1,5 +1,10 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
-import { Toaster } from 'react-hot-toast'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import AppToaster from './components/common/AppToaster'
+import ModalBehavior from './components/common/ModalBehavior'
+import CapsLockHint from './components/common/CapsLockHint'
+import ErrorBoundary from './components/common/ErrorBoundary'
+import PrivacyPage from './pages/legal/PrivacyPage'
+import TermsPage from './pages/legal/TermsPage'
 import useAuthStore from './store/authStore'
 
 // Auth Pages
@@ -75,17 +80,19 @@ const CustomerOnlyRoute = ({ children }) => {
   return children
 }
 
+// Boundary dipasang di sini agar crash satu halaman tidak mematikan seluruh aplikasi
+function RouteBoundary({ children }) {
+  const { pathname } = useLocation()
+  return <ErrorBoundary resetKey={pathname}>{children}</ErrorBoundary>
+}
+
 function App() {
   return (
     <>
-    <Toaster
-      position="top-right"
-      containerStyle={{ zIndex: 99999 }}
-      toastOptions={{
-        duration: 3000,
-        style: { fontSize: '0.85rem', fontWeight: 600 }
-      }}
-    />
+    <AppToaster />
+    <ModalBehavior />
+    <CapsLockHint />
+    <RouteBoundary>
     <Routes>
       {/* Auth */}
       <Route path="/login" element={<LoginPage />} />
@@ -96,6 +103,9 @@ function App() {
 
       {/* Customer */}
       <Route path="/" element={<CustomerLayout />}>
+        {/* Halaman hukum: terbuka untuk semua pengunjung */}
+        <Route path="terms" element={<TermsPage />} />
+        <Route path="privacy" element={<PrivacyPage />} />
         <Route index element={<CustomerOnlyRoute><HomePage /></CustomerOnlyRoute>} />
         <Route path="catalog" element={<CustomerOnlyRoute><CatalogPage /></CustomerOnlyRoute>} />
         <Route path="product/:id" element={<CustomerOnlyRoute><ProductDetailPage /></CustomerOnlyRoute>} />
@@ -135,6 +145,7 @@ function App() {
       {/* 404 */}
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
+    </RouteBoundary>
     </>
   )
 }

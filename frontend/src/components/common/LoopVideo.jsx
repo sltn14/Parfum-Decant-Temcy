@@ -23,7 +23,7 @@ export default function LoopVideo({ className = '', label = 'Animasi botol parfu
   }, [still])
 
   if (still) {
-    return <img className={className} src="/media/parfum-poster.jpg" alt={label} />
+    return <img className={className} src="/media/parfum-poster.jpg" alt={label} width={1280} height={720} />
   }
 
   return (

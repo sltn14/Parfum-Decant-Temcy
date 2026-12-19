@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useSearchParams, useNavigate } from 'react-router-dom'
 import { Search, X, Heart } from 'lucide-react'
+import LoadError from '../../components/common/LoadError'
 import Dropdown, { MultiSelect } from '../../components/common/Dropdown'
 import api from '../../api/axios'
 import toast from 'react-hot-toast'
@@ -9,6 +10,7 @@ import useAuthStore from '../../store/authStore'
 
 import { API_URL } from '../../config/env'
 
+import { BottleIcon, SearchGlyph } from '../../components/common/Glyphs'
 const formatRupiah = (num) =>
   new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num)
 
@@ -24,7 +26,6 @@ const useInView = (threshold = 0.1) => {
 }
 
 const ProductCard = ({ product, index }) => {
-  const [ref, inView] = useInView()
   const [hovered, setHovered] = useState(false)
   const [isFav, setIsFav] = useState(false)
   const [favLoading, setFavLoading] = useState(false)
@@ -48,21 +49,19 @@ const ProductCard = ({ product, index }) => {
       const res = await api.post('/favorites/toggle', { product_id: product.product_id })
       setIsFav(res.data.is_favorite)
       toast.success(res.data.is_favorite ? 'Ditambahkan ke favorit!' : 'Dihapus dari favorit')
-    } catch { toast.error('Gagal') }
+    } catch { toast.error('Gagal memperbarui favorit, coba lagi') }
     finally { setFavLoading(false) }
   }
 
   return (
-    <Link to={`/product/${product.product_id}`} ref={ref}
+    <Link to={`/product/${product.product_id}`}
       style={{
         background: 'var(--bg-card)',
-        border: `1px solid ${hovered ? 'rgba(240,46,41,0.4)' : 'var(--border-default)'}`,
+        border: `1px solid ${hovered ? 'var(--border-hover)' : 'var(--border-default)'}`,
         borderRadius: 'var(--radius-lg)',
         overflow: 'hidden', display: 'block',
-        opacity: inView ? 1 : 0,
-        transform: inView ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.97)',
-        transition: `opacity 0.5s ease ${index * 0.07}s, transform 0.5s ease ${index * 0.07}s, border-color 0.3s, box-shadow 0.3s`,
-        boxShadow: hovered ? '0 20px 50px rgba(0,0,0,0.5), 0 0 0 1px rgba(240,46,41,0.15)' : 'none',
+        transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+        boxShadow: hovered ? 'var(--shadow-md)' : 'none',
         textDecoration: 'none', position: 'relative'
       }}
       onMouseEnter={() => setHovered(true)}
@@ -77,26 +76,15 @@ const ProductCard = ({ product, index }) => {
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         position: 'relative', overflow: 'hidden'
       }}>
-        {/* Hover overlay */}
-        <div style={{
-          position: 'absolute', inset: 0,
-          background: hovered
-            ? 'radial-gradient(circle at center, rgba(240,46,41,0.1) 0%, transparent 70%)'
-            : 'transparent',
-          transition: '400ms ease',
-          zIndex: 1
-        }} />
 
         {/* Best Seller Badge */}
         {product.sold_count > 50 && (
           <div style={{
             position: 'absolute', top: 12, left: 12, zIndex: 2,
-            background: 'linear-gradient(135deg, var(--accent-red), #e11d48)',
-            color: 'white', fontSize: '0.6rem', fontWeight: 800,
-            letterSpacing: '0.08em', textTransform: 'uppercase',
-            padding: '4px 10px', borderRadius: 'var(--radius-xs)',
-            boxShadow: '0 4px 12px rgba(240,46,41,0.4)'
-          }}>BEST SELLER</div>
+            background: 'var(--accent-red-solid)', color: 'white',
+            fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.02em',
+            padding: '4px 10px', borderRadius: 'var(--radius-xs)'
+          }}>Terlaris</div>
         )}
 
         {/* Foto atau emoji */}
@@ -108,7 +96,6 @@ const ProductCard = ({ product, index }) => {
               maxHeight: '85%', maxWidth: '85%',
               objectFit: 'contain', position: 'relative', zIndex: 1,
               transform: hovered ? 'scale(1.08) translateY(-4px)' : 'scale(1)',
-              filter: hovered ? 'drop-shadow(0 8px 20px rgba(240,46,41,0.25))' : 'none',
               transition: '400ms cubic-bezier(0.4,0,0.2,1)'
             }}
           />
@@ -116,23 +103,23 @@ const ProductCard = ({ product, index }) => {
           <div style={{
             fontSize: '4rem', position: 'relative', zIndex: 1,
             transform: hovered ? 'scale(1.2) translateY(-5px)' : 'scale(1)',
-            filter: hovered ? 'drop-shadow(0 8px 20px rgba(240,46,41,0.3))' : 'none',
             transition: '400ms cubic-bezier(0.4,0,0.2,1)'
-          }}>🧴</div>
+          }}><BottleIcon /></div>
         )}
 
         {/* Heart / Favorite Button */}
         <button
           onClick={handleFav}
           disabled={favLoading}
+          aria-label={isFav ? 'Hapus dari favorit' : 'Simpan ke favorit'}
+          aria-pressed={isFav}
           style={{
-            position: 'absolute', top: 10, right: 10, zIndex: 3,
-            width: 32, height: 32, borderRadius: '50%',
-            background: isFav ? 'var(--accent-red)' : 'rgba(6,6,10,0.6)',
-            border: `1px solid ${isFav ? 'var(--accent-red)' : 'rgba(255,255,255,0.15)'}`,
+            position: 'absolute', top: 6, right: 6, zIndex: 3,
+            width: 44, height: 44, borderRadius: '50%',
+            background: isFav ? 'var(--accent-red-solid)' : 'var(--bg-modal)',
+            border: `1px solid ${isFav ? 'var(--accent-red-solid)' : 'var(--border-default)'}`,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             cursor: favLoading ? 'not-allowed' : 'pointer',
-            backdropFilter: 'blur(4px)',
             transition: 'all 0.2s ease',
             opacity: favLoading ? 0.6 : 1
           }}
@@ -142,7 +129,7 @@ const ProductCard = ({ product, index }) => {
           <Heart
             size={15}
             fill={isFav ? 'white' : 'none'}
-            color={isFav ? 'white' : 'rgba(255,255,255,0.85)'}
+            color={isFav ? 'white' : 'var(--text-secondary)'}
           />
         </button>
 
@@ -150,23 +137,23 @@ const ProductCard = ({ product, index }) => {
         <div style={{
           position: 'absolute', bottom: 0, left: 0, right: 0,
           padding: '12px 16px',
-          background: 'linear-gradient(to top, rgba(6,6,10,0.9), transparent)',
+          background: 'linear-gradient(to top, rgba(0,0,0,0.9), transparent)',
           transform: hovered ? 'translateY(0)' : 'translateY(100%)',
           transition: '300ms ease', zIndex: 2,
           textAlign: 'center', fontSize: '0.72rem',
           color: 'white', fontWeight: 800,
-          letterSpacing: '0.1em', textTransform: 'uppercase'
+          letterSpacing: '0.04em', textTransform: 'uppercase'
         }}>
-          LIHAT DETAIL →
+          Lihat detail
         </div>
       </div>
 
       {/* Body */}
       <div className="product-card-body" style={{ padding: '16px 18px 18px' }}>
         <div className="product-card-brand" style={{
-          fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.12em',
+          fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.04em',
           textTransform: 'uppercase',
-          color: 'var(--accent-red)', marginBottom: 6
+          color: 'var(--accent-red-text)', marginBottom: 6
         }}>
           {product.brand}
         </div>
@@ -195,12 +182,10 @@ const ProductCard = ({ product, index }) => {
               fontSize: '0.62rem', fontWeight: 700,
               letterSpacing: '0.08em', textTransform: 'uppercase',
               color: 'var(--text-muted)', marginBottom: 3
-            }}>
-              MULAI DARI
-            </div>
+            }}>Mulai dari</div>
             <div className="product-card-price" style={{
               fontWeight: 800, fontSize: '0.95rem',
-              color: hovered ? 'var(--accent-red)' : 'var(--text-primary)',
+              color: hovered ? 'var(--accent-red-text)' : 'var(--text-primary)',
               transition: '200ms ease', letterSpacing: '-0.01em'
             }}>
               {formatRupiah(product.price_1ml)}
@@ -248,6 +233,7 @@ export default function CatalogPage() {
   const { query, setQuery } = useSearchStore()
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
   const [total, setTotal] = useState(0)
   const [page, setPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
@@ -279,6 +265,7 @@ export default function CatalogPage() {
 
   const fetchProducts = async () => {
     setLoading(true)
+    setLoadError(false)
     try {
       const params = new URLSearchParams()
       if (filters.search) params.set('search', filters.search)
@@ -292,7 +279,7 @@ export default function CatalogPage() {
       setProducts(res.data.products)
       setTotal(res.data.total)
       setTotalPages(res.data.totalPages)
-    } catch { toast.error('Gagal memuat produk') }
+    } catch { setLoadError(true) }
     finally { setLoading(false) }
   }
 
@@ -336,14 +323,12 @@ export default function CatalogPage() {
         {/* Header */}
         <div ref={headerRef} style={{
           marginBottom: 48,
-          opacity: headerInView ? 1 : 0,
-          transform: headerInView ? 'translateY(0)' : 'translateY(20px)',
           transition: 'all 0.6s ease'
         }}>
           <div style={{
             fontSize: '0.72rem', fontWeight: 700,
-            letterSpacing: '0.2em', textTransform: 'uppercase',
-            color: 'var(--accent-red)', marginBottom: 12
+            letterSpacing: '0.04em', textTransform: 'uppercase',
+            color: 'var(--accent-red-text)', marginBottom: 12
           }}>
             Koleksi Lengkap
           </div>
@@ -358,7 +343,7 @@ export default function CatalogPage() {
             </h1>
             <div style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>
               <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{total}</span> produk
-              {filters.search && <span> · "<span style={{ color: 'var(--accent-red)' }}>{filters.search}</span>"</span>}
+              {filters.search && <span> · "<span style={{ color: 'var(--accent-red-text)' }}>{filters.search}</span>"</span>}
             </div>
           </div>
         </div>
@@ -432,7 +417,7 @@ export default function CatalogPage() {
               background: 'rgba(200,16,46,0.08)',
               border: '1px solid rgba(200,16,46,0.2)',
               borderRadius: 'var(--radius-md)',
-              color: 'var(--accent-red)', fontSize: '0.85rem',
+              color: 'var(--accent-red-text)', fontSize: '0.85rem',
               fontWeight: 500, cursor: 'pointer'
             }}>
               <X size={14} /> Reset
@@ -457,12 +442,14 @@ export default function CatalogPage() {
           <div className="catalog-product-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 24 }}>
             {[...Array(15)].map((_, i) => <SkeletonCard key={i} />)}
           </div>
+        ) : loadError ? (
+          <LoadError what="produk" onRetry={fetchProducts} />
         ) : products.length === 0 ? (
           <div style={{
             textAlign: 'center', padding: '100px 0',
             animation: 'fadeIn 0.5s ease'
           }}>
-            <div style={{ fontSize: '4rem', marginBottom: 20 }}>🔍</div>
+            <div style={{ fontSize: '4rem', marginBottom: 20, color: 'var(--text-muted)' }}><SearchGlyph size="1em" aria-hidden="true" /></div>
             <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.5rem', marginBottom: 12 }}>
               Produk tidak ditemukan
             </h3>
@@ -471,7 +458,7 @@ export default function CatalogPage() {
             </p>
             <button onClick={clearFilters} style={{
               padding: '12px 28px',
-              background: 'var(--accent-red)', color: 'white',
+              background: 'var(--accent-red-solid)', color: 'white',
               borderRadius: 'var(--radius-full)', fontWeight: 600,
               border: 'none', cursor: 'pointer'
             }}>Reset Filter</button>
@@ -499,7 +486,7 @@ export default function CatalogPage() {
                 color: page === 1 ? 'var(--text-muted)' : 'var(--text-primary)',
                 cursor: page === 1 ? 'not-allowed' : 'pointer',
                 fontSize: '0.85rem', fontWeight: 500
-              }}>← Prev</button>
+              }}>Sebelumnya</button>
 
             <div style={{ display: 'flex', gap: 6 }}>
               {[...Array(Math.min(totalPages, 5))].map((_, i) => {
@@ -533,7 +520,7 @@ export default function CatalogPage() {
                 color: page === totalPages ? 'var(--text-muted)' : 'var(--text-primary)',
                 cursor: page === totalPages ? 'not-allowed' : 'pointer',
                 fontSize: '0.85rem', fontWeight: 500
-              }}>Next →</button>
+              }}>Berikutnya</button>
           </div>
         )}
       </div>

@@ -2,12 +2,6 @@ import { Link } from 'react-router-dom'
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa'
 import { Mail } from 'lucide-react'
 
-const MARQUEE_ITEMS = [
-  'PREMIUM PARFUM', 'DECANT TEMCY', 'ORIGINAL 100%',
-  'ANTI BLIND BUY', 'PREMIUM PARFUM', 'DECANT TEMCY',
-  'ORIGINAL 100%', 'ANTI BLIND BUY'
-]
-
 export default function Footer() {
   return (
     <footer style={{
@@ -72,29 +66,11 @@ export default function Footer() {
         }
       `}</style>
 
-      {/* Marquee Strip */}
-      <div style={{
-        background: 'var(--accent-red)',
-        padding: '12px 0',
-        overflow: 'hidden'
-      }}>
-        <div style={{
-          display: 'flex',
-          animation: 'marquee 25s linear infinite'
-        }}>
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
-            <span key={i} style={{
-              display: 'inline-flex', alignItems: 'center', gap: 16,
-              padding: '0 24px',
-              fontSize: '0.72rem', fontWeight: 800,
-              letterSpacing: '0.2em', color: 'white',
-              textTransform: 'uppercase', whiteSpace: 'nowrap'
-            }}>
-              {item}
-              <span style={{ opacity: 0.4, fontSize: '0.5rem' }}>|</span>
-            </span>
-          ))}
-        </div>
+      {/* Pita informasi: statis, tidak bergerak */}
+      <div style={{ background: 'var(--accent-red-solid)', padding: '12px 16px', textAlign: 'center' }}>
+        <p style={{ margin: 0, fontSize: '0.82rem', fontWeight: 600, color: '#fff' }}>
+          Coba dulu wanginya. Ukuran 1, 3, 5, dan 10 ml sebelum membeli botol penuh.
+        </p>
       </div>
 
       {/* Main Footer */}
@@ -112,6 +88,7 @@ export default function Footer() {
                 <img
                   src="/logo.png"
                   alt="Decant Temcy"
+                  width={120} height={120}
                   style={{
                     width: 120, height: 120,
                     filter: 'brightness(0) invert(1)',
@@ -139,7 +116,7 @@ export default function Footer() {
                 href ? (
                   <a key={label} href={href} target="_blank" rel="noopener noreferrer"
                     style={{
-                      width: 36, height: 36, borderRadius: 'var(--radius-sm)',
+                      width: 44, height: 44, borderRadius: 'var(--radius-sm)',
                       background: 'var(--bg-elevated)', border: '1px solid var(--border-default)',
                       color: 'var(--text-muted)',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -160,7 +137,7 @@ export default function Footer() {
                 ) : (
                   <div key={label} title="Segera hadir"
                     style={{
-                      width: 36, height: 36, borderRadius: 'var(--radius-sm)',
+                      width: 44, height: 44, borderRadius: 'var(--radius-sm)',
                       background: 'var(--bg-elevated)', border: '1px solid var(--border-default)',
                       color: 'var(--text-muted)',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -177,7 +154,7 @@ export default function Footer() {
           <div>
             <div className="footer-col-title" style={{
               fontSize: '0.68rem', fontWeight: 800,
-              letterSpacing: '0.2em', textTransform: 'uppercase',
+              letterSpacing: '0.04em', textTransform: 'uppercase',
               color: 'var(--text-primary)', marginBottom: 20
             }}>Navigasi</div>
             {[
@@ -200,7 +177,7 @@ export default function Footer() {
           <div>
             <div className="footer-col-title" style={{
               fontSize: '0.68rem', fontWeight: 800,
-              letterSpacing: '0.2em', textTransform: 'uppercase',
+              letterSpacing: '0.04em', textTransform: 'uppercase',
               color: 'var(--text-primary)', marginBottom: 20
             }}>Akun</div>
             {[
@@ -225,7 +202,7 @@ export default function Footer() {
           <div>
             <div className="footer-col-title" style={{
               fontSize: '0.68rem', fontWeight: 800,
-              letterSpacing: '0.2em', textTransform: 'uppercase',
+              letterSpacing: '0.04em', textTransform: 'uppercase',
               color: 'var(--text-primary)', marginBottom: 20
             }}>Layanan</div>
             {[
@@ -252,7 +229,7 @@ export default function Footer() {
             }}>
               <div style={{
                 fontSize: '0.65rem', fontWeight: 800,
-                letterSpacing: '0.15em', color: 'var(--accent-red)',
+                letterSpacing: '0.04em', color: 'var(--accent-red-text)',
                 textTransform: 'uppercase', marginBottom: 4
               }}>Parfum original</div>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 400 }}>
@@ -272,18 +249,18 @@ export default function Footer() {
         {/* Bottom */}
         <div className="footer-bottom">
           <p style={{ color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 400 }}>
-            © 2025 <span style={{ color: 'var(--text-secondary)', fontWeight: 600 }}>Decant Temcy</span>.
+            © {new Date().getFullYear()} <span style={{ color: 'var(--text-secondary)', fontWeight: 600 }}>Decant Temcy</span>.
             All rights reserved.
           </p>
           <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
-            {['Kebijakan Privasi', 'Syarat & Ketentuan'].map(label => (
-              <span key={label} style={{
+            {[{ to: '/privacy', label: 'Kebijakan Privasi' }, { to: '/terms', label: 'Syarat & Ketentuan' }].map(({ to, label }) => (
+              <Link key={to} to={to} style={{
                 fontSize: '0.78rem', color: 'var(--text-muted)',
-                cursor: 'pointer', fontWeight: 400, transition: 'color 0.2s ease'
+                fontWeight: 400, transition: 'color 0.2s ease', textDecoration: 'none'
               }}
                 onMouseEnter={e => e.currentTarget.style.color = 'var(--text-secondary)'}
                 onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}
-              >{label}</span>
+              >{label}</Link>
             ))}
           </div>
         </div>

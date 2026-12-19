@@ -12,6 +12,7 @@ const formatRupiah = (num) =>
 import { API_URL } from '../../config/env'
 import ConfirmModal from '../../components/common/ConfirmModal'
 
+import { BottleIcon, StarIcon, ChatGlyph } from '../../components/common/Glyphs'
 export default function ProductDetailPage() {
   const { id } = useParams()
   const navigate = useNavigate()
@@ -42,7 +43,6 @@ export default function ProductDetailPage() {
   // Stok = sisa ml botol besar (stock_ml). Ukuran X ml bisa dibeli kalau sisa >= X ml.
   const sizes = [
     { ml: 1, key: 'price_1ml' },
-    { ml: 2, key: 'price_2ml' },
     { ml: 3, key: 'price_3ml' },
     { ml: 5, key: 'price_5ml' },
     { ml: 10, key: 'price_10ml' }
@@ -210,7 +210,7 @@ export default function ProductDetailPage() {
           animation: 'rotate-slow 0.8s linear infinite',
           margin: '0 auto 16px'
         }} />
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.1em' }}>
+        <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.04em' }}>
           MEMUAT...
         </p>
       </div>
@@ -271,9 +271,9 @@ export default function ProductDetailPage() {
         {/* Back */}
         <button onClick={() => navigate(-1)} style={{
           display: 'inline-flex', alignItems: 'center', gap: 8,
-          color: 'var(--text-muted)', marginBottom: 40,
+          color: 'var(--text-muted)', marginBottom: 28, minHeight: 44,
           fontSize: '0.72rem', fontWeight: 800,
-          letterSpacing: '0.12em', textTransform: 'uppercase',
+          letterSpacing: '0.04em', textTransform: 'uppercase',
           cursor: 'pointer', transition: 'color 0.2s ease',
           background: 'none', border: 'none'
         }}
@@ -290,7 +290,7 @@ export default function ProductDetailPage() {
           opacity: visible ? 1 : 0,
           transition: 'opacity 0.6s ease'
         }}>
-          {/* Left — Image */}
+          {/* Left - Image */}
           <div style={{
             transform: visible ? 'translateX(0)' : 'translateX(-30px)',
             transition: 'transform 0.7s cubic-bezier(0.4,0,0.2,1) 0.1s'
@@ -303,17 +303,6 @@ export default function ProductDetailPage() {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               position: 'relative', overflow: 'hidden', marginBottom: 16
             }}>
-              <div style={{
-                position: 'absolute', width: 300, height: 300, borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(240,46,41,0.08) 0%, transparent 70%)',
-                animation: 'float 5s ease-in-out infinite'
-              }} />
-              <div style={{
-                position: 'absolute', width: 200, height: 200, borderRadius: '50%',
-                border: '1px solid rgba(240,46,41,0.06)',
-                animation: 'rotate-slow 20s linear infinite'
-              }} />
-
               {product.image_filename && product.image_filename !== 'default.png' ? (
                 <img
                   src={`${API_URL}/uploads/products/${product.image_filename}`}
@@ -321,27 +310,24 @@ export default function ProductDetailPage() {
                   style={{
                     maxHeight: '85%', maxWidth: '85%',
                     objectFit: 'contain', position: 'relative', zIndex: 1,
-                    filter: 'drop-shadow(0 12px 32px rgba(0,0,0,0.4))',
-                    animation: 'float 4s ease-in-out infinite'
+                    filter: 'drop-shadow(0 10px 18px rgba(20,10,10,0.18))'
                   }}
                 />
               ) : (
                 <div style={{
-                  fontSize: '8rem', position: 'relative', zIndex: 1,
-                  animation: 'float 4s ease-in-out infinite'
-                }}>🧴</div>
+                  fontSize: '8rem', position: 'relative', zIndex: 1, color: 'var(--text-muted)'
+                }}><BottleIcon /></div>
               )}
 
               <div style={{
                 position: 'absolute', top: 16, left: 16,
-                background: 'rgba(6,6,10,0.85)',
-                backdropFilter: 'blur(8px)',
+                background: 'var(--bg-modal)',
                 border: '1px solid var(--border-default)',
                 borderRadius: 'var(--radius-xs)',
                 padding: '5px 12px',
                 fontSize: '0.72rem', fontWeight: 700,
-                letterSpacing: '0.12em', textTransform: 'uppercase',
-                color: 'var(--accent-red)'
+                letterSpacing: '0.04em', textTransform: 'uppercase',
+                color: 'var(--accent-red-text)'
               }}>{product.brand}</div>
             </div>
 
@@ -362,22 +348,22 @@ export default function ProductDetailPage() {
                   background: 'rgba(240,46,41,0.06)',
                   border: '1px solid rgba(240,46,41,0.15)',
                   borderRadius: 'var(--radius-xs)',
-                  fontSize: '0.72rem', color: 'var(--accent-red)',
+                  fontSize: '0.72rem', color: 'var(--accent-red-text)',
                   fontWeight: 800, letterSpacing: '0.04em'
                 }}>★ {avgRating} ({reviews.length})</span>
               )}
             </div>
           </div>
 
-          {/* Right — Info */}
+          {/* Right - Info */}
           <div style={{
             transform: visible ? 'translateX(0)' : 'translateX(30px)',
             transition: 'transform 0.7s cubic-bezier(0.4,0,0.2,1) 0.2s'
           }}>
             <div style={{
               fontSize: '0.78rem', fontWeight: 700,
-              letterSpacing: '0.2em', textTransform: 'uppercase',
-              color: 'var(--accent-red)', marginBottom: 12
+              letterSpacing: '0.04em', textTransform: 'uppercase',
+              color: 'var(--accent-red-text)', marginBottom: 12
             }}>{product.brand}</div>
 
             <h1 className="pd-product-h1" style={{
@@ -410,14 +396,15 @@ export default function ProductDetailPage() {
             <div style={{ marginBottom: 24 }}>
               <div style={{
                 fontSize: '0.72rem', fontWeight: 700,
-                letterSpacing: '0.18em', textTransform: 'uppercase',
+                letterSpacing: '0.04em', textTransform: 'uppercase',
                 color: 'var(--text-muted)', marginBottom: 12
               }}>PILIH UKURAN</div>
               <div className="pd-size-row" style={{ display: 'flex', gap: 8, flexWrap: 'nowrap', overflowX: 'auto', paddingBottom: 4, scrollbarWidth: 'none' }}>
                 {sizes.map(({ ml, key }) => {
                   if (!product[key]) return null
                   const stock = maxQtyFor(ml)
-                  const isHabis = stock === 0
+                  const noPrice = !Number(product[key])
+                  const isHabis = stock === 0 || noPrice
                   const isSelected = selectedSize === ml
                   return (
                     <button key={ml}
@@ -428,7 +415,7 @@ export default function ProductDetailPage() {
                         background: isHabis
                           ? 'var(--bg-card)'
                           : isSelected
-                            ? 'linear-gradient(135deg, var(--accent-red), #e11d18)'
+                            ? 'var(--accent-red-solid)'
                             : 'var(--bg-elevated)',
                         border: `1px solid ${isSelected && !isHabis ? 'transparent' : isHabis ? 'var(--border-default)' : 'var(--border-default)'}`,
                         borderRadius: 'var(--radius-sm)',
@@ -436,15 +423,14 @@ export default function ProductDetailPage() {
                         fontWeight: 800,
                         cursor: isHabis ? 'not-allowed' : 'pointer',
                         fontSize: '0.72rem', letterSpacing: '0.06em',
-                        boxShadow: isSelected && !isHabis ? '0 4px 14px rgba(240,46,41,0.3)' : 'none',
-                        transition: 'all 0.2s ease',
+                                                transition: 'all 0.2s ease',
                         opacity: isHabis ? 0.5 : 1,
                         position: 'relative',
                         flexShrink: 0
                       }}>
                       {ml}ml
                       <div style={{ fontSize: '0.62rem', fontWeight: 600, opacity: 0.85, marginTop: 2 }}>
-                        {formatRupiah(product[key])}
+                        {noPrice ? '-' : formatRupiah(product[key])}
                       </div>
                       <div style={{
                         fontSize: '0.58rem', fontWeight: 700, marginTop: 3,
@@ -456,7 +442,7 @@ export default function ProductDetailPage() {
                               ? '#f59e0b'
                               : 'var(--text-muted)'
                       }}>
-                        {isHabis ? 'HABIS' : `Maks. ${stock} pcs`}
+                        {noPrice ? 'Belum tersedia' : isHabis ? 'Habis' : `Maks. ${stock} pcs`}
                       </div>
                     </button>
                   )
@@ -468,13 +454,13 @@ export default function ProductDetailPage() {
             <div style={{ marginBottom: 24 }}>
               <div style={{
                 fontSize: '0.72rem', fontWeight: 700,
-                letterSpacing: '0.18em', textTransform: 'uppercase',
+                letterSpacing: '0.04em', textTransform: 'uppercase',
                 color: 'var(--text-muted)', marginBottom: 6
               }}>HARGA</div>
               <div className="pd-product-price" style={{
                 fontFamily: 'var(--font-serif)',
                 fontSize: '2.6rem', fontWeight: 700, lineHeight: 1.1,
-                letterSpacing: '-0.03em', color: 'var(--accent-red)'
+                letterSpacing: '-0.03em', color: 'var(--accent-red-text)'
               }}>{formatRupiah(currentPrice)}</div>
             </div>
 
@@ -482,7 +468,7 @@ export default function ProductDetailPage() {
             <div style={{ marginBottom: 28 }}>
               <div style={{
                 fontSize: '0.72rem', fontWeight: 700,
-                letterSpacing: '0.18em', textTransform: 'uppercase',
+                letterSpacing: '0.04em', textTransform: 'uppercase',
                 color: 'var(--text-muted)', marginBottom: 12
               }}>JUMLAH</div>
               <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -525,9 +511,9 @@ export default function ProductDetailPage() {
               <button onClick={handleAddToCart} disabled={addingToCart}
                 style={{
                   width: '100%', padding: '15px',
-                  background: addingToCart ? 'var(--border-hover)' : 'var(--accent-red)',
+                  background: addingToCart ? 'var(--border-hover)' : 'var(--accent-red-solid)',
                   color: 'white', fontWeight: 800, fontSize: '0.78rem',
-                  letterSpacing: '0.12em', textTransform: 'uppercase',
+                  letterSpacing: '0.04em', textTransform: 'uppercase',
                   borderRadius: 'var(--radius-sm)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
                   border: 'none', cursor: addingToCart ? 'not-allowed' : 'pointer',
@@ -555,7 +541,7 @@ export default function ProductDetailPage() {
                   border: `1px solid ${isFavorite ? 'rgba(239,68,68,0.3)' : 'var(--border-default)'}`,
                   color: isFavorite ? '#ef4444' : 'var(--text-secondary)',
                   fontWeight: 800, fontSize: '0.72rem',
-                  letterSpacing: '0.12em', textTransform: 'uppercase',
+                  letterSpacing: '0.04em', textTransform: 'uppercase',
                   borderRadius: 'var(--radius-sm)',
                   cursor: favoriteLoading ? 'not-allowed' : 'pointer',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
@@ -572,7 +558,7 @@ export default function ProductDetailPage() {
                   border: '1px solid var(--border-default)',
                   color: 'var(--text-secondary)',
                   fontWeight: 800, fontSize: '0.72rem',
-                  letterSpacing: '0.12em', textTransform: 'uppercase',
+                  letterSpacing: '0.04em', textTransform: 'uppercase',
                   borderRadius: 'var(--radius-sm)', cursor: 'pointer',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                   transition: 'all 0.2s ease'
@@ -606,8 +592,8 @@ export default function ProductDetailPage() {
               }}>
                 <div style={{
                   fontSize: '0.72rem', fontWeight: 700,
-                  letterSpacing: '0.2em', textTransform: 'uppercase',
-                  color: 'var(--accent-red)', marginBottom: 20
+                  letterSpacing: '0.04em', textTransform: 'uppercase',
+                  color: 'var(--accent-red-text)', marginBottom: 20
                 }}>PIRAMIDA WANGI</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                   {[
@@ -624,8 +610,8 @@ export default function ProductDetailPage() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 5 }}>
                         <span style={{
                           fontSize: '0.68rem', fontWeight: 700,
-                          letterSpacing: '0.15em', textTransform: 'uppercase',
-                          color: 'var(--accent-red)'
+                          letterSpacing: '0.04em', textTransform: 'uppercase',
+                          color: 'var(--accent-red-text)'
                         }}>{label}</span>
                       </div>
                       <p style={{
@@ -641,7 +627,7 @@ export default function ProductDetailPage() {
                   <div style={{ marginTop: 16 }}>
                     <div style={{
                       fontSize: '0.68rem', fontWeight: 700,
-                      letterSpacing: '0.15em', textTransform: 'uppercase',
+                      letterSpacing: '0.04em', textTransform: 'uppercase',
                       color: 'var(--text-muted)', marginBottom: 10
                     }}>MAIN ACCORDS</div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -652,7 +638,7 @@ export default function ProductDetailPage() {
                           border: '1px solid rgba(240,46,41,0.15)',
                           borderRadius: 'var(--radius-xs)',
                           fontSize: '0.8rem', fontWeight: 600,
-                          color: 'var(--accent-red)'
+                          color: 'var(--accent-red-text)'
                         }}>{accord.trim()}</span>
                       ))}
                     </div>
@@ -672,8 +658,8 @@ export default function ProductDetailPage() {
                   }}>
                     <div style={{
                       fontSize: '0.72rem', fontWeight: 700,
-                      letterSpacing: '0.15em', textTransform: 'uppercase',
-                      color: '#22c55e', marginBottom: 10
+                      letterSpacing: '0.04em', textTransform: 'uppercase',
+                      color: 'var(--c-ok)', marginBottom: 10
                     }}>KELEBIHAN</div>
                     <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, fontSize: '0.95rem', fontWeight: 400 }}>
                       {product.pros}
@@ -689,8 +675,8 @@ export default function ProductDetailPage() {
                   }}>
                     <div style={{
                       fontSize: '0.72rem', fontWeight: 700,
-                      letterSpacing: '0.15em', textTransform: 'uppercase',
-                      color: '#ef4444', marginBottom: 10
+                      letterSpacing: '0.04em', textTransform: 'uppercase',
+                      color: 'var(--c-err)', marginBottom: 10
                     }}>KEKURANGAN</div>
                     <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, fontSize: '0.95rem', fontWeight: 400 }}>
                       {product.cons}
@@ -715,8 +701,8 @@ export default function ProductDetailPage() {
             <div>
               <div style={{
                 fontSize: '0.72rem', fontWeight: 700,
-                letterSpacing: '0.2em', textTransform: 'uppercase',
-                color: 'var(--accent-red)', marginBottom: 8
+                letterSpacing: '0.04em', textTransform: 'uppercase',
+                color: 'var(--accent-red-text)', marginBottom: 8
               }}>ULASAN PELANGGAN</div>
               <h2 style={{
                 fontFamily: 'var(--font-serif)',
@@ -729,11 +715,11 @@ export default function ProductDetailPage() {
                 <div style={{
                   fontFamily: 'var(--font-serif)',
                   fontSize: '3.2rem', fontWeight: 700,
-                  color: 'var(--accent-red)', letterSpacing: '-0.04em', lineHeight: 1
+                  color: 'var(--accent-red-text)', letterSpacing: '-0.04em', lineHeight: 1
                 }}>{avgRating}</div>
                 <div style={{
                   fontSize: '0.62rem', color: 'var(--text-muted)',
-                  fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase'
+                  fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase'
                 }}>DARI 5.0</div>
               </div>
             )}
@@ -758,7 +744,7 @@ export default function ProductDetailPage() {
                       strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
-                <span style={{ fontSize: '0.82rem', color: '#22c55e', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.82rem', color: 'var(--c-ok)', fontWeight: 600 }}>
                   Kamu sudah memberikan ulasan untuk produk ini
                 </span>
               </div>
@@ -770,20 +756,20 @@ export default function ProductDetailPage() {
               }}>
                 <div style={{
                   fontSize: '0.72rem', fontWeight: 700,
-                  letterSpacing: '0.15em', textTransform: 'uppercase',
+                  letterSpacing: '0.04em', textTransform: 'uppercase',
                   color: 'var(--text-muted)', marginBottom: 14
                 }}>TULIS ULASAN</div>
 
                 <div style={{ display: 'flex', gap: 6, marginBottom: 12 }}>
                   {[1, 2, 3, 4, 5].map(star => (
-                    <button key={star} type="button"
+                    <button key={star} type="button" aria-label={`Beri bintang ${star}`}
                       onClick={() => setReviewForm(prev => ({ ...prev, rating: star }))}
                       style={{
                         fontSize: '1.3rem', cursor: 'pointer',
                         opacity: star <= reviewForm.rating ? 1 : 0.25,
                         transform: star <= reviewForm.rating ? 'scale(1.15)' : 'scale(1)',
                         transition: '150ms ease', background: 'none', border: 'none'
-                      }}>⭐</button>
+                      }}><StarIcon /></button>
                   ))}
                   <span style={{
                     marginLeft: 8, fontSize: '0.75rem',
@@ -806,16 +792,16 @@ export default function ProductDetailPage() {
                     fontFamily: 'var(--font-sans)', lineHeight: 1.6, fontWeight: 400
                   }}
                   onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
-                  onBlur={e => e.target.style.borderColor = 'var(--border-default)'}
+                  onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                 />
                 <button type="submit" disabled={submittingReview}
                   style={{
                     padding: '10px 24px',
-                    background: submittingReview ? 'var(--border-hover)' : 'var(--accent-red)',
+                    background: submittingReview ? 'var(--border-hover)' : 'var(--accent-red-solid)',
                     color: 'white', fontWeight: 800,
                     borderRadius: 'var(--radius-sm)', border: 'none',
                     cursor: submittingReview ? 'not-allowed' : 'pointer',
-                    fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+                    fontSize: '0.68rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                     boxShadow: submittingReview ? 'none' : '0 4px 12px rgba(240,46,41,0.3)'
                   }}>
                   {submittingReview ? 'MENGIRIM...' : 'KIRIM ULASAN'}
@@ -835,9 +821,9 @@ export default function ProductDetailPage() {
                 <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                   style={{
                     padding: '8px 16px', flexShrink: 0,
-                    background: 'var(--accent-red)', color: 'white',
+                    background: 'var(--accent-red-solid)', color: 'white',
                     borderRadius: 'var(--radius-sm)', fontWeight: 800,
-                    fontSize: '0.68rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                    fontSize: '0.68rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                     border: 'none', cursor: 'pointer'
                   }}>
                   BELI SEKARANG
@@ -857,10 +843,10 @@ export default function ProductDetailPage() {
               </span>
               <button onClick={() => navigate('/login')}
                 style={{
-                  padding: '8px 18px',
-                  background: 'var(--accent-red)', color: 'white',
+                  padding: '8px 18px', minHeight: 44,
+                  background: 'var(--accent-red-solid)', color: 'white',
                   borderRadius: 'var(--radius-sm)', fontWeight: 800,
-                  fontSize: '0.68rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                  fontSize: '0.68rem', letterSpacing: '0.04em', textTransform: 'uppercase',
                   border: 'none', cursor: 'pointer'
                 }}>
                 MASUK
@@ -871,7 +857,7 @@ export default function ProductDetailPage() {
           {/* List reviews */}
           {reviews.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '28px 0' }}>
-              <div style={{ fontSize: '2rem', marginBottom: 12 }}>💬</div>
+              <div style={{ fontSize: '2rem', marginBottom: 12, color: 'var(--text-muted)' }}><ChatGlyph size="1em" aria-hidden="true" /></div>
               <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 500 }}>
                 Belum ada ulasan. Jadilah yang pertama!
               </p>
@@ -892,7 +878,7 @@ export default function ProductDetailPage() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                       <div style={{
                         width: 32, height: 32, borderRadius: '50%',
-                        background: 'linear-gradient(135deg, var(--accent-red), #A2120E)',
+                        background: 'var(--accent-red-solid)',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         fontSize: '0.72rem', fontWeight: 800, color: 'white', flexShrink: 0
                       }}>
@@ -911,7 +897,7 @@ export default function ProductDetailPage() {
                     </div>
                     <div style={{ display: 'flex', gap: 2, flexShrink: 0 }}>
                       {[1, 2, 3, 4, 5].map(s => (
-                        <span key={s} style={{ fontSize: '0.82rem', opacity: s <= (editingId === review.review_id ? editForm.rating : review.rating) ? 1 : 0.15 }}>⭐</span>
+                        <span key={s} style={{ fontSize: '0.82rem', opacity: s <= (editingId === review.review_id ? editForm.rating : review.rating) ? 1 : 0.15 }}><StarIcon /></span>
                       ))}
                     </div>
                   </div>
@@ -927,7 +913,7 @@ export default function ProductDetailPage() {
                               opacity: star <= editForm.rating ? 1 : 0.25,
                               transform: star <= editForm.rating ? 'scale(1.1)' : 'scale(1)',
                               transition: 'all 0.15s ease'
-                            }}>⭐</button>
+                            }}><StarIcon /></button>
                         ))}
                         <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>{editForm.rating}/5</span>
                       </div>
@@ -951,7 +937,7 @@ export default function ProductDetailPage() {
                           style={{
                             padding: '7px 16px', cursor: savingEdit ? 'not-allowed' : 'pointer',
                             borderRadius: 'var(--radius-xs)', border: 'none',
-                            background: 'var(--accent-red)', color: 'white',
+                            background: 'var(--accent-red-solid)', color: 'white',
                             fontSize: '0.72rem', fontWeight: 800, opacity: savingEdit ? 0.6 : 1
                           }}>{savingEdit ? 'MENYIMPAN...' : 'SIMPAN'}</button>
                       </div>
@@ -972,7 +958,7 @@ export default function ProductDetailPage() {
                           </button>
                           <button type="button" onClick={() => setDeleteTarget(review)}
                             style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0,
-                              color: 'var(--accent-red)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em' }}>
+                              color: 'var(--accent-red-text)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em' }}>
                             Hapus
                           </button>
                         </div>
@@ -990,8 +976,8 @@ export default function ProductDetailPage() {
           <div>
             <div style={{
               fontSize: '0.72rem', fontWeight: 700,
-              letterSpacing: '0.2em', textTransform: 'uppercase',
-              color: 'var(--accent-red)', marginBottom: 10
+              letterSpacing: '0.04em', textTransform: 'uppercase',
+              color: 'var(--accent-red-text)', marginBottom: 10
             }}>MUNGKIN KAMU SUKA</div>
             <h2 style={{
               fontSize: 'clamp(1.4rem, 3vw, 1.8rem)',
@@ -1017,7 +1003,7 @@ export default function ProductDetailPage() {
                   onMouseEnter={e => {
                     e.currentTarget.style.borderColor = 'rgba(240,46,41,0.3)'
                     e.currentTarget.style.transform = 'translateY(-5px)'
-                    e.currentTarget.style.boxShadow = '0 16px 40px rgba(0,0,0,0.4)'
+                    e.currentTarget.style.boxShadow = 'var(--shadow-md)'
                   }}
                   onMouseLeave={e => {
                     e.currentTarget.style.borderColor = 'var(--border-default)'
@@ -1036,20 +1022,20 @@ export default function ProductDetailPage() {
                         style={{ maxHeight: '90%', maxWidth: '90%', objectFit: 'contain' }}
                       />
                     ) : (
-                      <span style={{ fontSize: '2.5rem' }}>🧴</span>
+                      <span style={{ fontSize: '2.5rem' }}><BottleIcon /></span>
                     )}
                   </div>
                   <div className="pd-rel-body" style={{ padding: '12px 14px' }}>
                     <div className="pd-rel-brand" style={{
                       fontSize: '0.68rem', fontWeight: 700,
-                      letterSpacing: '0.12em', textTransform: 'uppercase',
-                      color: 'var(--accent-red)', marginBottom: 4
+                      letterSpacing: '0.04em', textTransform: 'uppercase',
+                      color: 'var(--accent-red-text)', marginBottom: 4
                     }}>{p.brand}</div>
                     <div className="pd-rel-name" style={{
                       fontWeight: 700, fontSize: '0.82rem',
                       marginBottom: 8, letterSpacing: '-0.01em'
                     }}>{p.product_name}</div>
-                    <div className="pd-rel-price" style={{ fontWeight: 800, fontSize: '0.8rem', color: 'var(--accent-red)' }}>
+                    <div className="pd-rel-price" style={{ fontWeight: 800, fontSize: '0.8rem', color: 'var(--accent-red-text)' }}>
                       {formatRupiah(p.price_1ml)}
                       <span style={{ fontSize: '0.68rem', fontWeight: 500, color: 'var(--text-muted)' }}>/ml</span>
                     </div>

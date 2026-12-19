@@ -8,15 +8,15 @@ const formatRupiah = (num) =>
   new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num)
 
 const STATUS_CONFIG = {
-  pending: { label: 'Menunggu bayar', color: '#f59e0b' },
-  paid: { label: 'Dibayar', color: '#3b82f6' },
-  processing: { label: 'Diproses', color: '#8b5cf6' },
-  shipped: { label: 'Dikirim', color: '#06b6d4' },
-  delivered: { label: 'Selesai', color: '#22c55e' },
-  cancelled: { label: 'Dibatalkan', color: '#ef4444' }
+  pending: { label: 'Menunggu bayar', color: 'var(--c-warn)' },
+  paid: { label: 'Dibayar', color: 'var(--c-info)' },
+  processing: { label: 'Diproses', color: 'var(--c-teal)' },
+  shipped: { label: 'Dikirim', color: 'var(--c-cyan)' },
+  delivered: { label: 'Selesai', color: 'var(--c-ok)' },
+  cancelled: { label: 'Dibatalkan', color: 'var(--c-err)' }
 }
 
-// Counter animasi — tidak pakai IntersectionObserver
+// Counter animasi - tidak pakai IntersectionObserver
 const Counter = ({ end, isRupiah = false, suffix = '', duration = 1200, animate }) => {
   const [count, setCount] = useState(0)
 
@@ -87,7 +87,7 @@ export default function AdminDashboard() {
       label: 'Total produk',
       value: stats?.stats?.totalProducts || 0,
       icon: <Package size={20} />,
-      color: '#8b5cf6',
+      color: 'var(--accent-red-text)',
       suffix: ' produk',
       onClick: () => navigate('/admin/products')
     },
@@ -95,7 +95,7 @@ export default function AdminDashboard() {
       label: 'Total pesanan',
       value: stats?.stats?.totalOrders || 0,
       icon: <ShoppingBag size={20} />,
-      color: '#f59e0b',
+      color: 'var(--c-warn)',
       suffix: ' order',
       onClick: () => navigate('/admin/orders')
     },
@@ -103,7 +103,7 @@ export default function AdminDashboard() {
       label: 'Total revenue',
       value: stats?.stats?.totalRevenue || 0,
       icon: <TrendingUp size={20} />,
-      color: '#22c55e',
+      color: 'var(--c-ok)',
       isRupiah: true,
       onClick: () => navigate('/admin/sales-report')
     }
@@ -116,7 +116,7 @@ export default function AdminDashboard() {
         .dash-label-tag {
           font-size: 0.62rem; font-weight: 800;
           letter-spacing: 0.22em; text-transform: uppercase;
-          color: var(--accent-red); margin-bottom: 8px;
+          color: var(--accent-red-text); margin-bottom: 8px;
         }
         .dash-h1 {
           font-size: 1.8rem; font-weight: 900;
@@ -245,7 +245,7 @@ export default function AdminDashboard() {
                 display: 'flex', alignItems: 'center', gap: 4,
                 fontSize: '0.62rem', fontWeight: 800,
                 letterSpacing: '0.01em', textTransform: 'none',
-                color: 'var(--accent-red)', cursor: 'pointer',
+                color: 'var(--accent-red-text)', cursor: 'pointer',
                 background: 'none', border: 'none'
               }}>
               LIHAT SEMUA <ArrowRight size={11} />

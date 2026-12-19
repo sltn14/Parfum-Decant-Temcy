@@ -205,7 +205,7 @@ export default function AdminAIInsight() {
 
   const sectionColors = {
     'RINGKASAN PERFORMA': '#3b82f6',
-    'INSIGHT UTAMA': '#8b5cf6',
+    'INSIGHT UTAMA': '#F02E29',
     'REKOMENDASI AKSI': '#22c55e',
     'PERINGATAN/PERHATIAN': '#f59e0b'
   }
@@ -270,7 +270,7 @@ export default function AdminAIInsight() {
           <div style={{
             fontSize: '0.62rem', fontWeight: 800,
             letterSpacing: '0.01em', textTransform: 'none',
-            color: 'var(--accent-red)', marginBottom: 8
+            color: 'var(--accent-red-text)', marginBottom: 8
           }}>Analitik penjualan</div>
           <h1 className="ai-h1">Insight penjualan</h1>
           {lastGenerated && (
@@ -285,7 +285,7 @@ export default function AdminAIInsight() {
         <button onClick={generateInsight} disabled={generating}
           className="ai-generate-btn"
           style={{
-            background: generating ? 'var(--border-hover)' : 'var(--accent-red)',
+            background: generating ? 'var(--border-hover)' : 'var(--accent-red-solid)',
             color: 'white',
             cursor: generating ? 'not-allowed' : 'pointer',
             boxShadow: generating ? 'none' : '0 4px 14px rgba(240,46,41,0.3)',
@@ -300,10 +300,10 @@ export default function AdminAIInsight() {
       {/* Stats summary cards */}
       <div className="ai-stats-grid">
         {[
-          { label: 'Total revenue', value: formatRupiah(stats?.dashboard?.stats?.totalRevenue || 0), color: '#22c55e', icon: <TrendingUp size={18} /> },
-          { label: 'Total pesanan', value: `${stats?.dashboard?.stats?.totalOrders || 0} order`, color: '#3b82f6', icon: <ShoppingBag size={18} /> },
-          { label: 'Total user', value: `${stats?.dashboard?.stats?.totalUsers || 0} user`, color: '#8b5cf6', icon: <Users size={18} /> },
-          { label: 'Total produk', value: `${stats?.dashboard?.stats?.totalProducts || 0} produk`, color: '#f59e0b', icon: <Package size={18} /> }
+          { label: 'Total revenue', value: formatRupiah(stats?.dashboard?.stats?.totalRevenue || 0), color: 'var(--c-ok)', icon: <TrendingUp size={18} /> },
+          { label: 'Total pesanan', value: `${stats?.dashboard?.stats?.totalOrders || 0} order`, color: 'var(--c-info)', icon: <ShoppingBag size={18} /> },
+          { label: 'Total user', value: `${stats?.dashboard?.stats?.totalUsers || 0} user`, color: 'var(--accent-red-text)', icon: <Users size={18} /> },
+          { label: 'Total produk', value: `${stats?.dashboard?.stats?.totalProducts || 0} produk`, color: 'var(--c-warn)', icon: <Package size={18} /> }
         ].map(({ label, value, color, icon }) => (
           <div key={label} style={{
             background: 'var(--bg-card)',
@@ -351,7 +351,7 @@ export default function AdminAIInsight() {
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             margin: '0 auto 20px'
           }}>
-            <Lightbulb size={28} style={{ color: 'var(--accent-red)' }} />
+            <Lightbulb size={28} style={{ color: 'var(--accent-red-text)' }} />
           </div>
           <h3 style={{
             fontWeight: 900, fontSize: '1rem',
@@ -367,7 +367,7 @@ export default function AdminAIInsight() {
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 8,
               padding: '12px 28px',
-              background: 'var(--accent-red)', color: 'white',
+              background: 'var(--accent-red-solid)', color: 'white',
               fontWeight: 800, fontSize: '0.75rem',
               letterSpacing: '0.01em', textTransform: 'none',
               borderRadius: 'var(--radius-sm)', border: 'none', cursor: 'pointer',

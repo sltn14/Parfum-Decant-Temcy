@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import LoopVideo from '../../components/common/LoopVideo'
+import LoadError from '../../components/common/LoadError'
 import { ArrowRight, ChevronRight, ChevronLeft, Heart, Droplets } from 'lucide-react'
 import api from '../../api/axios'
 import toast from 'react-hot-toast'
@@ -8,6 +9,7 @@ import useAuthStore from '../../store/authStore'
 
 import { API_URL } from '../../config/env'
 
+import { BottleIcon } from '../../components/common/Glyphs'
 const formatRupiah = (num) =>
   new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num)
 
@@ -26,7 +28,6 @@ const useInView = (threshold = 0.1) => {
 }
 
 const ProductCard = ({ product, index }) => {
-  const [ref, inView] = useInView()
   const [hovered, setHovered] = useState(false)
   const [isFav, setIsFav] = useState(false)
   const [favLoading, setFavLoading] = useState(false)
@@ -50,21 +51,19 @@ const ProductCard = ({ product, index }) => {
       const res = await api.post('/favorites/toggle', { product_id: product.product_id })
       setIsFav(res.data.is_favorite)
       toast.success(res.data.is_favorite ? 'Ditambahkan ke favorit!' : 'Dihapus dari favorit')
-    } catch { toast.error('Gagal') }
+    } catch { toast.error('Gagal memperbarui favorit, coba lagi') }
     finally { setFavLoading(false) }
   }
 
   return (
-    <Link to={`/product/${product.product_id}`} ref={ref}
+    <Link to={`/product/${product.product_id}`}
       style={{
         background: 'var(--bg-card)',
-        border: `1px solid ${hovered ? 'rgba(240,46,41,0.5)' : 'var(--border-default)'}`,
+        border: `1px solid ${hovered ? 'var(--border-hover)' : 'var(--border-default)'}`,
         borderRadius: 'var(--radius-lg)',
         overflow: 'hidden', display: 'block',
-        opacity: inView ? 1 : 0,
-        transform: inView ? 'translateY(0)' : 'translateY(24px)',
-        transition: `opacity 0.5s ease ${index * 0.08}s, transform 0.5s ease ${index * 0.08}s, border-color 0.3s, box-shadow 0.3s`,
-        boxShadow: hovered ? '0 20px 50px rgba(0,0,0,0.5), 0 0 0 1px rgba(240,46,41,0.15)' : 'none',
+        transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+        boxShadow: hovered ? 'var(--shadow-md)' : 'none',
         textDecoration: 'none', position: 'relative'
       }}
       onMouseEnter={() => setHovered(true)}
@@ -77,21 +76,14 @@ const ProductCard = ({ product, index }) => {
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         position: 'relative', overflow: 'hidden'
       }}>
-        <div style={{
-          position: 'absolute', inset: 0,
-          background: hovered ? 'radial-gradient(circle at center, rgba(240,46,41,0.1) 0%, transparent 70%)' : 'transparent',
-          transition: '400ms ease', zIndex: 1
-        }} />
 
         {product.sold_count > 50 && (
           <div style={{
             position: 'absolute', top: 12, left: 12, zIndex: 2,
-            background: 'var(--accent-red)',
-            color: 'white', fontSize: '0.6rem', fontWeight: 800,
-            letterSpacing: '0.12em', textTransform: 'uppercase',
-            padding: '4px 10px', borderRadius: 'var(--radius-xs)',
-            animation: 'pulse-glow-sm 2.5s infinite'
-          }}>BEST SELLER</div>
+            background: 'var(--accent-red-solid)', color: 'white',
+            fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.02em',
+            padding: '4px 10px', borderRadius: 'var(--radius-xs)'
+          }}>Terlaris</div>
         )}
 
         {hasImage ? (
@@ -102,7 +94,6 @@ const ProductCard = ({ product, index }) => {
               maxHeight: '85%', maxWidth: '85%',
               objectFit: 'contain', position: 'relative', zIndex: 1,
               transform: hovered ? 'scale(1.08) translateY(-4px)' : 'scale(1)',
-              filter: hovered ? 'drop-shadow(0 8px 20px rgba(240,46,41,0.25))' : 'none',
               transition: '400ms cubic-bezier(0.4,0,0.2,1)'
             }}
           />
@@ -110,24 +101,23 @@ const ProductCard = ({ product, index }) => {
           <div style={{
             fontSize: '4rem', position: 'relative', zIndex: 1,
             transform: hovered ? 'scale(1.2) translateY(-5px)' : 'scale(1)',
-            filter: hovered ? 'drop-shadow(0 8px 20px rgba(240,46,41,0.25))' : 'none',
-            transition: '400ms cubic-bezier(0.4,0,0.2,1)',
-            animation: 'float 4s ease-in-out infinite'
-          }}>🧴</div>
+            transition: '400ms cubic-bezier(0.4,0,0.2,1)'
+          }}><BottleIcon /></div>
         )}
 
         {/* Heart / Favorite Button */}
         <button
           onClick={handleFav}
           disabled={favLoading}
+          aria-label={isFav ? 'Hapus dari favorit' : 'Simpan ke favorit'}
+          aria-pressed={isFav}
           style={{
-            position: 'absolute', top: 10, right: 10, zIndex: 3,
-            width: 32, height: 32, borderRadius: '50%',
-            background: isFav ? 'var(--accent-red)' : 'rgba(6,6,10,0.6)',
-            border: `1px solid ${isFav ? 'var(--accent-red)' : 'rgba(255,255,255,0.15)'}`,
+            position: 'absolute', top: 6, right: 6, zIndex: 3,
+            width: 44, height: 44, borderRadius: '50%',
+            background: isFav ? 'var(--accent-red-solid)' : 'var(--bg-modal)',
+            border: `1px solid ${isFav ? 'var(--accent-red-solid)' : 'var(--border-default)'}`,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             cursor: favLoading ? 'not-allowed' : 'pointer',
-            backdropFilter: 'blur(4px)',
             transition: 'all 0.2s ease',
             opacity: favLoading ? 0.6 : 1
           }}
@@ -137,22 +127,22 @@ const ProductCard = ({ product, index }) => {
           <Heart
             size={15}
             fill={isFav ? 'white' : 'none'}
-            color={isFav ? 'white' : 'rgba(255,255,255,0.85)'}
+            color={isFav ? 'white' : 'var(--text-secondary)'}
           />
         </button>
 
         <div style={{
           position: 'absolute', bottom: 0, left: 0, right: 0,
           padding: '10px 14px', zIndex: 2,
-          background: 'linear-gradient(to top, rgba(6,6,10,0.95), transparent)',
+          background: 'linear-gradient(to top, rgba(0,0,0,0.9), transparent)',
           transform: hovered ? 'translateY(0)' : 'translateY(100%)',
           transition: '300ms ease', textAlign: 'center'
         }}>
           <span style={{
             fontSize: '0.68rem', fontWeight: 800,
-            letterSpacing: '0.15em', color: 'white',
-            textTransform: 'uppercase'
-          }}>LIHAT DETAIL →</span>
+            letterSpacing: '0.04em', color: 'white',
+            textTransform: 'none'
+          }}>Lihat detail</span>
         </div>
       </div>
 
@@ -160,8 +150,8 @@ const ProductCard = ({ product, index }) => {
       <div className="product-card-body" style={{ padding: '16px 18px 18px' }}>
         <div className="product-card-brand" style={{
           fontSize: '0.65rem', fontWeight: 800,
-          letterSpacing: '0.15em', textTransform: 'uppercase',
-          color: 'var(--accent-red)', marginBottom: 6
+          letterSpacing: '0.04em', textTransform: 'uppercase',
+          color: 'var(--accent-red-text)', marginBottom: 6
         }}>{product.brand}</div>
 
         <div className="product-card-name" style={{
@@ -187,10 +177,10 @@ const ProductCard = ({ product, index }) => {
             <div style={{
               fontSize: '0.65rem', color: 'var(--text-muted)',
               fontWeight: 600, marginBottom: 2, letterSpacing: '0.05em'
-            }}>MULAI DARI</div>
+            }}>Mulai dari</div>
             <div className="product-card-price" style={{
               fontWeight: 800, fontSize: '0.9rem',
-              color: hovered ? 'var(--accent-red)' : 'var(--text-primary)',
+              color: hovered ? 'var(--accent-red-text)' : 'var(--text-primary)',
               transition: '200ms ease', letterSpacing: '-0.01em'
             }}>
               {formatRupiah(product.price_1ml)}
@@ -232,26 +222,7 @@ const SkeletonCard = () => (
   </div>
 )
 
-const Counter = ({ end, suffix = '', duration = 2000 }) => {
-  const [count, setCount] = useState(0)
-  const [ref, inView] = useInView()
-  useEffect(() => {
-    if (!inView) return
-    let start = 0
-    const step = end / (duration / 16)
-    const timer = setInterval(() => {
-      start += step
-      if (start >= end) { setCount(end); clearInterval(timer) }
-      else setCount(Math.floor(start))
-    }, 16)
-    return () => clearInterval(timer)
-  }, [inView])
-  return <span ref={ref}>{count}{suffix}</span>
-}
-
 const MARQUEE_BRANDS = [
-  'AFNAN', 'AMTHRA', 'AOERA', 'MAISON MARGIELA',
-  'LATTAFA', 'MONTALE', 'INITIO', 'MANCERA',
   'AFNAN', 'AMTHRA', 'AOERA', 'MAISON MARGIELA',
   'LATTAFA', 'MONTALE', 'INITIO', 'MANCERA'
 ]
@@ -259,18 +230,18 @@ const MARQUEE_BRANDS = [
 // ===== BERANDA: carousel hero, "Paling dicari", aroma, banner chatbot =====
 const HOME_CSS = `
   :root {
-    --hm-panel: radial-gradient(120% 100% at 80% 0%, #2a1c14 0%, #130e0e 55%, #0a0808 100%);
-    --hm-panel-shadow: 0 30px 80px rgba(0,0,0,0.28);
-    --hm-fg: #f6efe4; --hm-fg2: rgba(246,239,228,0.74); --hm-line: rgba(246,239,228,0.18);
-    --hm-accent: #f3d9a0; --hm-tile: #150f0e; --hm-tile-line: rgba(255,255,255,0.08);
+    --hm-panel: #0c0a0a;
+    --hm-panel-shadow: none;
+    --hm-fg: #f6f2f0; --hm-fg2: rgba(246,242,240,0.78); --hm-line: rgba(246,242,240,0.22);
+    --hm-accent: #F02E29; --hm-tile: #151212; --hm-tile-line: rgba(255,255,255,0.08);
     --hm-shadow: rgba(0,0,0,0.55); --hm-nav-bg: rgba(255,255,255,0.07); --hm-glow: 0.30;
   }
   :root[data-theme="light"] {
-    --hm-panel: radial-gradient(120% 100% at 80% 0%, #fdf8ef 0%, #f3eadb 55%, #eadcc5 100%);
-    --hm-panel-shadow: 0 24px 60px rgba(70,45,10,0.14);
-    --hm-fg: #1e1812; --hm-fg2: rgba(30,24,18,0.72); --hm-line: rgba(30,24,18,0.2);
-    --hm-accent: #8a5a14; --hm-tile: #f7f0e4; --hm-tile-line: rgba(60,45,25,0.12);
-    --hm-shadow: rgba(70,45,10,0.30); --hm-nav-bg: rgba(30,24,18,0.06); --hm-glow: 0.22;
+    --hm-panel: #f4f0ee;
+    --hm-panel-shadow: none;
+    --hm-fg: #0f0d0d; --hm-fg2: rgba(15,13,13,0.76); --hm-line: rgba(15,13,13,0.24);
+    --hm-accent: #A2120E; --hm-tile: #ffffff; --hm-tile-line: rgba(60,45,25,0.12);
+    --hm-shadow: rgba(20,10,10,0.25); --hm-nav-bg: rgba(15,13,13,0.06); --hm-glow: 0.22;
   }
 
   .hc-wrap { max-width: 1360px; margin: 0 auto; padding: 24px 32px 56px; }
@@ -281,8 +252,6 @@ const HOME_CSS = `
   .hc-slide { box-sizing: border-box; flex: 0 0 100%; min-width: 0; position: relative; display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 32px;
     min-height: 540px; padding: 48px 72px; }
-  .hc-glow { position: absolute; right: 4%; top: 50%; width: 560px; height: 560px; transform: translateY(-50%);
-    background: radial-gradient(circle, rgba(var(--g), var(--hm-glow)), transparent 62%); filter: blur(6px); pointer-events: none; }
   .hc-text { position: relative; z-index: 1; max-width: 500px; }
   .hc-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 600;
     color: var(--hm-fg); padding: 6px 13px; border: 1px solid rgba(var(--g), 0.55); border-radius: 999px; margin-bottom: 22px; }
@@ -294,10 +263,10 @@ const HOME_CSS = `
   .hc-cta { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; margin-top: 28px; }
   .hc-price + .hc-cta { margin-top: 0; }
   .hc-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: var(--radius-sm);
-    background: var(--accent-red); color: #fff; font-weight: 700; font-size: 0.9rem; text-decoration: none;
-    box-shadow: 0 6px 24px rgba(240,46,41,0.30); transition: transform .2s ease, background .2s ease; }
-  .hc-btn:hover { transform: translateY(-2px); background: var(--accent-red-hover); }
-  .hc-link { color: var(--hm-fg); font-weight: 600; font-size: 0.9rem; text-decoration: none; padding: 3px 0;
+    background: var(--accent-red-solid); color: #fff; font-weight: 700; font-size: 0.9rem; text-decoration: none;
+    transition: background .2s ease; }
+  .hc-btn:hover { background: var(--accent-red-hover); }
+  .hc-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--hm-fg); font-weight: 600; font-size: 0.9rem; text-decoration: none; padding: 3px 0;
     border-bottom: 1px solid var(--hm-line); transition: border-color .2s ease; }
   .hc-link:hover { border-color: var(--hm-fg); }
   .hc-btn:focus-visible, .hc-link:focus-visible, .hc-nav:focus-visible, .hc-dot:focus-visible, .pc:focus-visible,
@@ -310,7 +279,7 @@ const HOME_CSS = `
     border: 1px dashed rgba(var(--g), 0.7); background: rgba(var(--g), 0.08); text-align: center; }
   .hc-promo-big { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(3rem, 6vw, 4.6rem); line-height: 1; margin-bottom: 14px; }
   .hc-promo-code { display: inline-block; padding: 8px 16px; border-radius: 8px; background: var(--hm-nav-bg);
-    font-weight: 700; letter-spacing: 0.12em; font-size: 1rem; color: var(--accent-red); }
+    font-weight: 700; letter-spacing: 0.04em; font-size: 1rem; color: var(--accent-red-text); }
   .hc-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 44px; height: 44px;
     border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;
     color: var(--hm-fg); background: var(--hm-nav-bg); border: 1px solid var(--hm-line); transition: background .2s ease; }
@@ -328,14 +297,14 @@ const HOME_CSS = `
   .pc { box-sizing: border-box; position: relative; display: flex; flex-direction: column; min-height: 250px;
     border-radius: 20px; background: var(--hm-tile); border: 1px solid var(--hm-tile-line); color: var(--hm-fg);
     text-decoration: none; overflow: hidden; transition: border-color .25s ease, box-shadow .25s ease; }
-  .pc:hover { border-color: var(--hm-accent); box-shadow: 0 14px 34px rgba(0,0,0,0.18); }
+  .pc:hover { border-color: var(--hm-accent);  }
   .pc-feature { grid-row: span 2; min-height: 516px; }
   .pc-art { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
     padding: 22px 18px 8px; perspective: 900px; }
   .pc-img { width: 100%; height: 100%; max-height: 100%; object-fit: contain; pointer-events: none;
     transition: transform .3s ease-out; filter: drop-shadow(0 14px 18px var(--hm-shadow)); }
   .pc-rank { position: absolute; top: 12px; left: 18px; font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em;
-    font-size: 1.5rem; line-height: 1; color: var(--accent-red); }
+    font-size: 1.5rem; line-height: 1; color: var(--accent-red-text); }
   .pc-info { padding: 4px 18px 16px; }
   .pc-name { font-weight: 700; font-size: 0.95rem; line-height: 1.3; margin-bottom: 2px; }
   .pc-brand { font-size: 0.8rem; color: var(--hm-fg2); }
@@ -347,7 +316,7 @@ const HOME_CSS = `
   .pd-title { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.7rem, 3vw, 2.4rem);
     letter-spacing: -0.02em; margin: 0 0 6px; color: var(--text-primary); }
   .pd-sub { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
-  .pd-all { font-size: 0.88rem; font-weight: 600; color: var(--accent-red); text-decoration: none; white-space: nowrap; }
+  .pd-all { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.88rem; font-weight: 600; color: var(--accent-red-text); text-decoration: none; white-space: nowrap; }
   .pd-all:hover { text-decoration: underline; text-underline-offset: 4px; }
 
   /* rak "Paling dicari": satu baris, ukuran sama */
@@ -364,47 +333,41 @@ const HOME_CSS = `
   .sf-ph { position: relative; z-index: 1; color: var(--text-muted); opacity: .5; }
   .sf-rank { position: absolute; z-index: 2; top: 10px; left: 14px; font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em;
     font-size: 1.15rem; line-height: 1; color: var(--text-muted); }
-  .sf-art.top .sf-rank { color: var(--accent-red); }
+  .sf-art.top .sf-rank { color: var(--accent-red-text); }
   .sf-name { margin-top: 12px; font-size: 0.92rem; font-weight: 700; line-height: 1.3; }
   .sf-brand { margin-top: 2px; font-size: 0.8rem; color: var(--text-muted); }
   .sf-price { margin-top: 6px; font-size: 0.8rem; color: var(--text-secondary); }
 
-  /* indeks aroma: teks saja, garis tipis */
+  /* indeks aroma: daftar teks berbaris, tanpa kartu */
   .ai { max-width: 1360px; margin: 0 auto; padding: 8px 32px 72px; }
   .ai-title { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.5rem, 2.6vw, 2rem);
-    letter-spacing: -0.02em; margin: 0 0 8px; color: var(--text-primary); }
+    margin: 0 0 8px; color: var(--text-primary); }
   .ai-sub { margin: 0 0 22px; font-size: 0.92rem; color: var(--text-muted); }
-  .ai-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .ai-item { position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
-    min-height: 118px; padding: 20px; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--border-default);
-    color: var(--text-primary); text-decoration: none;
-    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
-  .ai-item::before { content: ''; position: absolute; top: -46px; right: -46px; width: 130px; height: 130px; border-radius: 50%;
-    background: var(--dot); opacity: .16; transition: opacity .3s ease, transform .35s ease; }
-  .ai-item:hover, .ai-item:focus-visible { transform: translateY(-3px); border-color: var(--dot); box-shadow: var(--shadow-lg); outline: none; }
-  .ai-item:hover::before, .ai-item:focus-visible::before { opacity: .28; transform: scale(1.15); }
-  .ai-name { display: block; position: relative; font-weight: 800; letter-spacing: -0.01em; font-size: 1.1rem; }
-  .ai-desc { display: block; position: relative; margin-top: 4px; font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
-  .ai-arrow { flex-shrink: 0; color: var(--text-muted); opacity: 0; transform: translateX(-6px);
-    transition: opacity .25s ease, transform .25s ease; }
-  .ai-item:hover .ai-arrow, .ai-item:focus-visible .ai-arrow { opacity: 1; transform: none; }
+  .ai-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; border-top: 1px solid var(--border-default); }
+  .ai-item { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; min-height: 56px; padding: 16px 4px;
+    border-bottom: 1px solid var(--border-default); color: var(--text-primary); text-decoration: none; transition: color .2s ease, border-color .2s ease; }
+  .ai-item:hover, .ai-item:focus-visible { border-bottom-color: var(--accent-red); }
+  .ai-item:hover .ai-name, .ai-item:focus-visible .ai-name { color: var(--accent-red-text); }
+  .ai-item:focus-visible { outline: 2px solid var(--accent-red); outline-offset: 2px; }
+  .ai-name { font-weight: 800; letter-spacing: -0.01em; font-size: 1.1rem; }
+  .ai-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; text-align: right; }
 
   .cb { max-width: 1360px; margin: 0 auto; padding: 0 32px 88px; }
   .cb-in { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
-    padding: 44px 48px; border-radius: 24px; background: var(--bg-card); border: 1px solid var(--border-default); }
+    padding: 44px 48px; border-radius: 24px; background: #830E0B; color: #fff; }
   .cb-title { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.6rem, 3vw, 2.3rem);
-    letter-spacing: -0.02em; margin: 0 0 10px; color: var(--text-primary); }
-  .cb-desc { margin: 0; max-width: 46ch; font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); }
+    margin: 0 0 10px; color: #fff; }
+  .cb-desc { margin: 0; max-width: 46ch; font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.88); }
   .cb-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: var(--radius-sm);
-    background: var(--accent-red); color: #fff; font-weight: 700; font-size: 0.9rem; text-decoration: none;
-    box-shadow: 0 6px 24px rgba(240,46,41,0.28); transition: transform .2s ease, background .2s ease; }
-  .cb-btn:hover { transform: translateY(-2px); background: var(--accent-red-hover); }
+    background: #fff; color: #830E0B; font-weight: 700; font-size: 0.9rem; text-decoration: none; transition: background .2s ease; }
+  .cb-btn:hover { background: #f1e6e5; }
+  .cb-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
   @keyframes hvRise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 
   @media (max-width: 1100px) {
     .sf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ai-grid { column-gap: 32px; }
   }
   @media (max-width: 900px) {
     .sf { grid-template-columns: none; }
@@ -412,7 +375,6 @@ const HOME_CSS = `
     .hc-slide { grid-template-columns: minmax(0, 1fr); gap: 4px; min-height: 0; padding: 22px 22px 64px; }
     .hc-art, .hc-trio { order: -1; }
     .hc-tilt { width: min(240px, 66%); }
-    .hc-glow { right: auto; left: 50%; top: 120px; width: 320px; height: 320px; transform: translate(-50%, -50%); }
     .hc-title { font-size: 1.9rem; }
     .hc-promo { padding: 24px 20px; }
     .hc-nav { display: none; }
@@ -429,10 +391,9 @@ const HOME_CSS = `
     .sf-item { flex: 0 0 42%; scroll-snap-align: start; }
     .pc { min-height: 230px; }
     .ai { padding: 8px 16px 44px; }
-    .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .ai-item { min-height: 104px; padding: 16px; }
+    .ai-grid { grid-template-columns: minmax(0, 1fr); }
+    .ai-item { min-height: 52px; padding: 14px 2px; }
     .ai-name { font-size: 1.05rem; }
-    .ai-arrow { display: none; }
     .cb { padding: 0 16px 56px; }
     .cb-in { padding: 28px 22px; }
   }
@@ -466,14 +427,15 @@ const tiltOn = (e, el, deg = 18) => {
   el.style.transform = `rotateY(${px * deg}deg) rotateX(${-py * deg * 0.7}deg)`
 }
 
-const TiltImage = ({ product }) => {
+const TiltImage = ({ product, priority = false }) => {
   const ref = useRef(null)
   return (
     <div className="hc-art"
       onMouseMove={(e) => tiltOn(e, ref.current, 20)}
       onMouseLeave={() => { if (ref.current) ref.current.style.transform = '' }}>
       <div className="hc-tilt" ref={ref}>
-        <img className="hc-img" src={imgSrc(product)} alt={product.product_name} draggable={false} />
+        <img className="hc-img" src={imgSrc(product)} alt={product.product_name} draggable={false}
+          fetchPriority={priority ? 'high' : undefined} />
       </div>
     </div>
   )
@@ -597,7 +559,6 @@ const HeroCarousel = ({ slides }) => {
           <div key={s.key} className="hc-slide" style={{ '--g': s.glow }}
             role="group" aria-roledescription="slide" aria-label={`${k + 1} dari ${n}`}
             aria-hidden={k !== cur}>
-            <div className="hc-glow" />
             <div className="hc-text">
               <span className="hc-tag"><i />{s.tag}</span>
               <h2 className="hc-title">{s.title}</h2>
@@ -605,7 +566,7 @@ const HeroCarousel = ({ slides }) => {
               {s.price && <div className="hc-price">{s.price}</div>}
               <div className="hc-cta">
                 <Link to={s.href} className="hc-btn" tabIndex={k === cur ? 0 : -1}>
-                  {s.cta} <ArrowRight size={16} />
+                  {s.cta}
                 </Link>
                 {s.href2 && <Link to={s.href2} className="hc-link" tabIndex={k === cur ? 0 : -1}>{s.cta2}</Link>}
               </div>
@@ -642,12 +603,12 @@ export default function HomePage() {
   const [promo, setPromo] = useState(null)
   const { isAuthenticated: isLoggedIn, user: authUser } = useAuthStore()
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
   const [heroVisible, setHeroVisible] = useState(false)
 
   const [popularRef, popularInView] = useInView()
   const [newRef, newInView] = useInView()
   const [ctaRef, ctaInView] = useInView()
-  const [statsRef, statsInView] = useInView()
 
   useEffect(() => {
     setTimeout(() => setHeroVisible(true), 100)
@@ -672,8 +633,9 @@ export default function HomePage() {
       setPopular(popRes.data.products)
       setNewArrivals(newRes.data.products)
       setPromo(voucherRes?.data?.voucher || null)
+      setLoadError(false)
     } catch {
-      toast.error('Gagal memuat produk')
+      setLoadError(true)
     } finally {
       setLoading(false)
     }
@@ -686,12 +648,12 @@ export default function HomePage() {
     const newest = newArrivals.find(hasImg)
     if (newest) {
       s.push({
-        key: 'new', glow: '246,199,122', tag: 'Baru masuk',
+        key: 'new', glow: '240,46,41', tag: 'Baru masuk',
         title: newest.product_name,
         meta: `${newest.brand}${accordsOf(newest, 3) ? `. Aroma ${accordsOf(newest, 3)}.` : ''}`,
         price: newest.price_1ml ? `Mulai ${rupiah(newest.price_1ml)} per 1 ml` : null,
         cta: 'Lihat produk', href: `/product/${newest.product_id}`,
-        art: <TiltImage product={newest} />
+        art: <TiltImage product={newest} priority />
       })
     }
     if (promo) {
@@ -730,7 +692,7 @@ export default function HomePage() {
     const mine = forYou?.type === 'personalized' ? forYou.products.find(hasImg) : null
     if (mine) {
       s.push({
-        key: 'mine', glow: '214,160,100', tag: 'Cocok untukmu',
+        key: 'mine', glow: '240,46,41', tag: 'Cocok untukmu',
         title: mine.product_name,
         meta: mine.match_reasons?.length ? `Sesuai preferensimu: ${mine.match_reasons.join(', ')}.` : mine.brand,
         price: mine.price_1ml ? `Mulai ${rupiah(mine.price_1ml)} per 1 ml` : null,
@@ -739,7 +701,7 @@ export default function HomePage() {
       })
     }
     s.push({
-      key: 'brand', glow: '246,199,122', tag: 'Decant Temcy',
+      key: 'brand', glow: '240,46,41', tag: 'Decant Temcy',
       title: 'Coba dulu wanginya, sebelum beli botol penuh.',
       meta: 'Parfum dari Afnan, Montale, Maison Margiela, dan brand lain dalam ukuran decant 1 sampai 10 ml.',
       cta: 'Lihat katalog', href: '/catalog', cta2: 'Tanya rekomendasi', href2: '/chatbot',
@@ -761,11 +723,6 @@ export default function HomePage() {
           .home-hero-ctas { gap: 10px !important; }
           .home-hero-ctas button, .home-hero-ctas a { padding: 12px 20px !important; font-size: 0.7rem !important; }
           .home-hero-orb { display: none !important; }
-          /* Stats */
-          .home-stats-section { padding: 32px 16px !important; }
-          .home-stats-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
-          .home-stats-grid > div { padding: 16px !important; }
-          .home-stats-num { font-size: 1.6rem !important; }
           /* Sections */
           .home-section-pad { padding: 0 16px 36px !important; }
           .home-section-header { flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; }
@@ -801,7 +758,9 @@ export default function HomePage() {
       {/* ===== HERO CAROUSEL ===== */}
       <style>{HOME_CSS}</style>
       <section className="hc-wrap">
-        {loading ? <div className="hc-skel" /> : <HeroCarousel slides={heroSlides} />}
+        {loading ? <div className="hc-skel" /> : loadError
+          ? <LoadError what="produk" onRetry={() => { setLoading(true); fetchData() }} />
+          : <HeroCarousel slides={heroSlides} />}
       </section>
 
       {/* ===== BRAND MARQUEE ===== */}
@@ -812,19 +771,18 @@ export default function HomePage() {
         background: 'var(--bg-secondary)'
       }}>
         <div style={{
-          display: 'flex',
-          animation: 'marquee 30s linear infinite'
+          display: 'flex', flexWrap: 'wrap', justifyContent: 'center', rowGap: 8
         }}>
           {MARQUEE_BRANDS.map((brand, i) => (
             <span key={i} style={{
               display: 'inline-flex', alignItems: 'center', gap: 20,
               padding: '0 28px',
               fontSize: '0.65rem', fontWeight: 800,
-              letterSpacing: '0.25em', color: 'var(--text-muted)',
+              letterSpacing: '0.04em', color: 'var(--text-muted)',
               textTransform: 'uppercase', whiteSpace: 'nowrap'
             }}>
               {brand}
-              <span style={{ color: 'var(--accent-red)', fontSize: '0.4rem' }}>◆</span>
+              <span style={{ color: 'var(--accent-red-text)', fontSize: '0.4rem' }}>◆</span>
             </span>
           ))}
         </div>
@@ -834,9 +792,15 @@ export default function HomePage() {
       <section className="film-band" aria-label="Tentang decant">
         <LoopVideo />
         <div className="film-copy">
-          <h2 className="film-title">Coba Aroma Baru Tanpa Membeli Botol Penuh</h2>
-          <p className="film-text">Parfum Incaranmu Dalam Ukuran Decant. Kenali Karakternya di Kulitmu Sebelum Memutuskan Beli Botol Penuh.</p>
-          <Link to="/catalog" className="film-btn">Lihat katalog <ArrowRight size={16} /></Link>
+          <h2 className="film-title">Coba aroma baru tanpa membeli botol penuh</h2>
+          <p className="film-text">Parfum incaranmu dalam ukuran decant. Kenali karakternya di kulitmu sebelum memutuskan beli botol penuh.</p>
+          <ul className="ml-scale" aria-label="Ukuran decant yang tersedia">
+            <li style={{ left: '0%' }}>1 ml</li>
+            <li style={{ left: '22.2%' }}>3 ml</li>
+            <li style={{ left: '44.4%' }}>5 ml</li>
+            <li style={{ left: '100%' }}>10 ml</li>
+          </ul>
+          <Link to="/catalog" className="film-btn">Lihat katalog</Link>
         </div>
       </section>
 
@@ -887,7 +851,7 @@ export default function HomePage() {
       )}
 
       {/* ===== PALING DICARI ===== */}
-      <section className="pd" ref={popularRef}>
+      <section className="pd" ref={popularRef} hidden={loadError}>
         <div className="pd-head">
           <div>
             <h2 className="pd-title">Paling dicari</h2>
@@ -905,14 +869,13 @@ export default function HomePage() {
       </section>
 
       {/* ===== NEW ARRIVALS ===== */}
-      <section className="home-new-section" style={{
+      <section className="home-new-section" hidden={loadError} style={{
         padding: '64px 32px',
         background: 'var(--bg-secondary)',
         borderTop: '1px solid var(--border-default)'
       }} ref={newRef}>
         <div style={{ maxWidth: 1400, margin: '0 auto' }}>
           <div className="pd-head" style={{
-            opacity: newInView ? 1 : 0, transform: newInView ? 'none' : 'translateY(16px)', transition: 'all 0.6s ease'
           }}>
             <div>
               <h2 className="pd-title">Katalog</h2>
@@ -941,13 +904,10 @@ export default function HomePage() {
         <h2 className="ai-title">Cari berdasarkan aroma</h2>
         <p className="ai-sub">Pilih karakter wangi, kami tampilkan parfum dengan aroma utama itu.</p>
         <div className="ai-grid">
-          {AROMA_FAMILIES.map(({ label, desc, dot }) => (
-            <Link key={label} to={`/catalog?main_accords=${label}`} className="ai-item" style={{ '--dot': dot }}>
-              <span style={{ position: 'relative' }}>
-                <span className="ai-name">{label}</span>
-                <span className="ai-desc">{desc}</span>
-              </span>
-              <ArrowRight size={16} className="ai-arrow" />
+          {AROMA_FAMILIES.map(({ label, desc }) => (
+            <Link key={label} to={`/catalog?main_accords=${label}`} className="ai-item">
+              <span className="ai-name">{label}</span>
+              <span className="ai-desc">{desc}</span>
             </Link>
           ))}
         </div>
@@ -963,7 +923,7 @@ export default function HomePage() {
               Mincy akan mencarikan yang ada di katalog kami.
             </p>
           </div>
-          <Link to="/chatbot" className="cb-btn">Tanya Mincy <ArrowRight size={16} /></Link>
+          <Link to="/chatbot" className="cb-btn">Tanya Mincy</Link>
         </div>
       </section>
 

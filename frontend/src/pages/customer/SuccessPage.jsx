@@ -80,7 +80,7 @@ export default function SuccessPage() {
         navigate(`/orders/${orderId}`)
       },
       onClose: () => {
-        toast('Pembayaran belum selesai. Bayar sebelum pesanan expired.', { icon: '⚠️' })
+        toast('Pembayaran belum selesai. Bayar sebelum pesanan expired.')
       }
     })
   }
@@ -137,8 +137,8 @@ export default function SuccessPage() {
 
         <div style={{
           fontSize: '0.65rem', fontWeight: 800,
-          letterSpacing: '0.25em', textTransform: 'uppercase',
-          color: '#22c55e', marginBottom: 12
+          letterSpacing: '0.04em', textTransform: 'uppercase',
+          color: 'var(--c-ok)', marginBottom: 12
         }}>Pesanan Berhasil Dibuat</div>
 
         <h1 className="success-h1" style={{
@@ -165,7 +165,7 @@ export default function SuccessPage() {
               <div>
                 <div style={{
                   fontSize: '0.62rem', fontWeight: 800,
-                  letterSpacing: '0.15em', textTransform: 'uppercase',
+                  letterSpacing: '0.04em', textTransform: 'uppercase',
                   color: 'var(--text-muted)', marginBottom: 4
                 }}>KODE PESANAN</div>
                 <div style={{ fontWeight: 900, fontSize: '0.95rem' }}>{order.order_code}</div>
@@ -173,10 +173,10 @@ export default function SuccessPage() {
               <div style={{ textAlign: 'right' }}>
                 <div style={{
                   fontSize: '0.62rem', fontWeight: 800,
-                  letterSpacing: '0.15em', textTransform: 'uppercase',
+                  letterSpacing: '0.04em', textTransform: 'uppercase',
                   color: 'var(--text-muted)', marginBottom: 4
                 }}>TOTAL</div>
-                <div style={{ fontWeight: 900, color: 'var(--accent-red)', fontSize: '0.95rem' }}>
+                <div style={{ fontWeight: 900, color: 'var(--accent-red-text)', fontSize: '0.95rem' }}>
                   {formatRupiah(order.total_price)}
                 </div>
               </div>
@@ -202,10 +202,10 @@ export default function SuccessPage() {
           disabled={paymentLoading}
           style={{
             width: '100%', padding: '15px',
-            background: paymentLoading ? 'var(--bg-elevated)' : 'var(--accent-red)',
+            background: paymentLoading ? 'var(--bg-elevated)' : 'var(--accent-red-solid)',
             color: paymentLoading ? 'var(--text-muted)' : 'white',
             borderRadius: 'var(--radius-sm)', fontWeight: 800,
-            fontSize: '0.78rem', letterSpacing: '0.15em', textTransform: 'uppercase',
+            fontSize: '0.78rem', letterSpacing: '0.04em', textTransform: 'uppercase',
             border: 'none', cursor: paymentLoading ? 'not-allowed' : 'pointer',
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
             boxShadow: paymentLoading ? 'none' : '0 4px 20px rgba(240,46,41,0.35)',
@@ -225,7 +225,7 @@ export default function SuccessPage() {
               border: '1px solid var(--border-default)',
               borderRadius: 'var(--radius-sm)',
               color: 'var(--text-secondary)', fontWeight: 800,
-              fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+              fontSize: '0.68rem', letterSpacing: '0.04em', textTransform: 'uppercase',
               cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8
             }}>
             <Home size={14} /> BERANDA
@@ -237,7 +237,7 @@ export default function SuccessPage() {
               border: '1px solid var(--border-default)',
               borderRadius: 'var(--radius-sm)',
               color: 'var(--text-secondary)', fontWeight: 800,
-              fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+              fontSize: '0.68rem', letterSpacing: '0.04em', textTransform: 'uppercase',
               cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8
             }}>
             LIHAT PESANAN <ArrowRight size={14} />
