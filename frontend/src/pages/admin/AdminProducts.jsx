@@ -8,8 +8,15 @@ const formatRupiah = (num) =>
   new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num)
 
 import { API_URL } from '../../config/env'
+import { SHOPEE_ENABLED } from '../../config/shopee'
 
 import { BottleIcon } from '../../components/common/Glyphs'
+// default.png hanya penanda "belum ada foto", berkasnya tidak ada
+const hasPhoto = (p) => !!p?.image_filename && p.image_filename !== 'default.png'
+
+// Sama dengan yang diterima backend (product.routes.js)
+const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+
 const EMPTY_FORM = {
   brand: '', product_name: '', concentration: '', gender: 'Unisex',
   top_notes: '', middle_notes: '', base_notes: '', main_accords: '',
@@ -84,6 +91,7 @@ export default function AdminProducts() {
   const [showModal, setShowModal] = useState(false)
   const [editProduct, setEditProduct] = useState(null)
   const [form, setForm] = useState(EMPTY_FORM)
+  const [shopeeUrl, setShopeeUrl] = useState('')
   const [saving, setSaving] = useState(false)
   const [imageFile, setImageFile] = useState(null)
   const [imagePreview, setImagePreview] = useState(null)
@@ -109,7 +117,13 @@ export default function AdminProducts() {
   const openModal = (product = null) => {
     setImageFile(null)
     setImagePreview(null)
+    setShopeeUrl('')
     if (product) {
+      if (SHOPEE_ENABLED) {
+        api.get(`/products/${product.product_id}/links`)
+          .then(res => setShopeeUrl(res.data.shopee_url || ''))
+          .catch(() => toast.error('Gagal memuat tautan Shopee'))
+      }
       setEditProduct(product)
       setForm({
         brand: product.brand || '',
@@ -142,7 +156,9 @@ export default function AdminProducts() {
 
   const handleImageChange = (e) => {
     const file = e.target.files[0]
+    e.target.value = '' // supaya file yang sama bisa dipilih lagi
     if (!file) return
+    if (!PHOTO_TYPES.includes(file.type)) { toast.error('Format foto harus JPG, PNG, atau WEBP'); return }
     if (file.size > 5 * 1024 * 1024) { toast.error('Ukuran foto maksimal 5MB'); return }
     setImageFile(file)
     setImagePreview(URL.createObjectURL(file))
@@ -166,16 +182,24 @@ export default function AdminProducts() {
       })
       if (imageFile) formData.append('image', imageFile)
 
+      // Tautan disimpan lebih dulu saat edit: bila ditolak, perubahan produk belum terkirim
+      if (SHOPEE_ENABLED && editProduct) {
+        await api.put(`/products/${editProduct.product_id}/links`, { shopee_url: shopeeUrl })
+      }
       if (editProduct) {
         await api.put(`/products/${editProduct.product_id}`, formData, {
           headers: { 'Content-Type': 'multipart/form-data' }
         })
         toast.success('Produk berhasil diupdate!')
       } else {
-        await api.post('/products', formData, {
+        const created = await api.post('/products', formData, {
           headers: { 'Content-Type': 'multipart/form-data' }
         })
         toast.success('Produk berhasil ditambahkan!')
+        if (SHOPEE_ENABLED && shopeeUrl.trim()) {
+          await api.put(`/products/${created.data.product.product_id}/links`, { shopee_url: shopeeUrl })
+            .catch(err => toast.error(err.response?.data?.message || 'Tautan Shopee gagal disimpan, isi lagi lewat Edit'))
+        }
       }
       setShowModal(false)
       fetchProducts()
@@ -224,7 +248,7 @@ export default function AdminProducts() {
   }
 
   const currentImageSrc = imagePreview
-    || (editProduct?.image_filename
+    || (hasPhoto(editProduct)
       ? `${API_URL}/uploads/products/${editProduct.image_filename}`
       : null)
 
@@ -565,7 +589,7 @@ export default function AdminProducts() {
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     overflow: 'hidden', flexShrink: 0
                   }}>
-                    {product.image_filename ? (
+                    {hasPhoto(product) ? (
                       <img src={`${API_URL}/uploads/products/${product.image_filename}`}
                         alt={product.product_name}
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -718,11 +742,12 @@ export default function AdminProducts() {
               {/* Upload Foto */}
               <div style={{ marginBottom: 20 }}>
                 <label style={labelStyle}>Foto Produk</label>
-                <input ref={imgRef} type="file" accept="image/*"
+                <input ref={imgRef} type="file" accept={PHOTO_TYPES.join(',')}
                   onChange={handleImageChange}
                   style={{ display: 'none' }}
                 />
-                <div style={{
+                <button type="button" style={{
+                  width: '100%', textAlign: 'left',
                   display: 'flex', alignItems: 'center', gap: 14,
                   padding: '12px 14px',
                   background: 'var(--bg-elevated)',
@@ -751,14 +776,14 @@ export default function AdminProducts() {
                   </div>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 3 }}>
-                      {imagePreview ? 'Foto dipilih, klik untuk ganti' : editProduct?.image_filename ? 'Ada foto, klik untuk ganti' : 'Klik untuk pilih foto produk'}
+                      {imagePreview ? 'Foto dipilih, klik untuk ganti' : hasPhoto(editProduct) ? 'Ada foto, klik untuk ganti' : 'Klik untuk pilih foto produk'}
                     </div>
                     <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 400 }}>
                       JPG, PNG, WEBP · Maks 5MB
                     </div>
                   </div>
                   <Upload size={16} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
-                </div>
+                </button>
               </div>
 
               {/* Stok ML Section - di atas form utama supaya keliatan duluan */}
@@ -869,6 +894,14 @@ export default function AdminProducts() {
                   </select>
                 </div>
               </div>
+
+              {SHOPEE_ENABLED && (
+                <div style={{ marginTop: 14 }}>
+                  <label htmlFor="produk-shopee" style={labelStyle}>Tautan Shopee (opsional)</label>
+                  <input id="produk-shopee" type="url" value={shopeeUrl} onChange={e => setShopeeUrl(e.target.value)}
+                    placeholder="https://shopee.co.id/..." style={inputStyle} />
+                </div>
+              )}
 
               {/* Textarea fields */}
               {[

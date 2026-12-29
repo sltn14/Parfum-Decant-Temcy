@@ -9,7 +9,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 1
 - Netral hangat untuk permukaan: kartu `#121010`, elevated `#1a1717` (gelap); `#faf8f7`, `#f1eeec` (terang).
 - Merah sebagai teks memakai token terpisah: `--accent-red-text` (gelap `#F4423D`, terang `#A2120E`). Merah sebagai latar tombol berteks putih memakai `--accent-red-solid` `#E11D18` (4.78:1).
 - Huruf: Montserrat (sesuai guideline), satu keluarga, dihosting sendiri (`public/fonts`). Alasan: konsisten dengan guideline dan tidak menunggu server lain.
-- Motif identitas: penggaris ukuran decant 1 / 3 / 5 / 10 ml (`.ml-scale`) dan ikon botol `BottleIcon`. Keduanya berasal dari produk (ukuran decant), bukan dekorasi.
+- Motif identitas: penggaris ukuran decant 1 / 3 / 5 / 10 ml (`MlScale`, bisa dipilih untuk melihat perkiraan semprotan) dan ikon botol `BottleIcon`. Keduanya berasal dari produk (ukuran decant), bukan dekorasi.
 
 ## Aturan pakai
 - Permukaan solid. Blur hanya untuk navbar utama (satu elemen).

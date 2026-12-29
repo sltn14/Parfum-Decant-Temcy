@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import LoopVideo from '../../components/common/LoopVideo'
+import MlScale from '../../components/common/MlScale'
 import LoadError from '../../components/common/LoadError'
 import { ArrowRight, ChevronRight, ChevronLeft, Heart, Droplets, Pause, Play } from 'lucide-react'
 import api from '../../api/axios'
@@ -222,10 +223,7 @@ const SkeletonCard = () => (
   </div>
 )
 
-const MARQUEE_BRANDS = [
-  'AFNAN', 'AMTHRA', 'AOERA', 'MAISON MARGIELA',
-  'LATTAFA', 'MONTALE', 'INITIO', 'MANCERA'
-]
+const MAX_BRANDS = 8 // sisanya lewat tautan ke katalog
 
 // ===== BERANDA: carousel hero, "Paling dicari", aroma, banner chatbot =====
 const HOME_CSS = `
@@ -611,6 +609,7 @@ export default function HomePage() {
   const [newArrivals, setNewArrivals] = useState([])
   const [forYou, setForYou] = useState(null)
   const [promo, setPromo] = useState(null)
+  const [brands, setBrands] = useState([])
   const { isAuthenticated: isLoggedIn, user: authUser } = useAuthStore()
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
@@ -623,6 +622,8 @@ export default function HomePage() {
   useEffect(() => {
     setTimeout(() => setHeroVisible(true), 100)
     fetchData()
+    // Tambahan: kalau gagal, deretan brand cukup tidak ditampilkan
+    api.get('/products/brands').then(res => setBrands(res.data.brands || [])).catch(() => {})
   }, [])
 
   // Rekomendasi personal (hanya untuk pelanggan yang login)
@@ -713,7 +714,9 @@ export default function HomePage() {
     s.push({
       key: 'brand', glow: '240,46,41', tag: 'Decant Temcy',
       title: 'Coba dulu wanginya, sebelum beli botol penuh.',
-      meta: 'Parfum dari Afnan, Montale, Maison Margiela, dan brand lain dalam ukuran decant 1 sampai 10 ml.',
+      meta: brands.length > 3
+        ? `Parfum dari ${brands.slice(0, 3).join(', ')}, dan brand lain dalam ukuran decant 1 sampai 10 ml.`
+        : 'Parfum pilihan dalam ukuran decant 1 sampai 10 ml.',
       cta: 'Lihat katalog', href: '/catalog', cta2: 'Tanya rekomendasi', href2: '/chatbot',
       art: trioProducts.length > 0
         ? <div className="hc-trio">{trioProducts.map((p) => <ProductTile key={p.product_id} p={p} showPrice={false} />)}</div>
@@ -774,30 +777,19 @@ export default function HomePage() {
           : <HeroCarousel slides={heroSlides} />}
       </section>
 
-      {/* ===== BRAND MARQUEE ===== */}
-      <div style={{
-        borderTop: '1px solid var(--border-default)',
-        borderBottom: '1px solid var(--border-default)',
-        padding: '18px 0', overflow: 'hidden',
-        background: 'var(--bg-secondary)'
-      }}>
-        <div style={{
-          display: 'flex', flexWrap: 'wrap', justifyContent: 'center', rowGap: 8
-        }}>
-          {MARQUEE_BRANDS.map((brand, i) => (
-            <span key={i} style={{
-              display: 'inline-flex', alignItems: 'center', gap: 20,
-              padding: '0 28px',
-              fontSize: '0.65rem', fontWeight: 800,
-              letterSpacing: '0.04em', color: 'var(--text-muted)',
-              textTransform: 'uppercase', whiteSpace: 'nowrap'
-            }}>
-              {brand}
-              <span style={{ color: 'var(--accent-red-text)', fontSize: '0.4rem' }}>◆</span>
-            </span>
-          ))}
-        </div>
-      </div>
+      {/* ===== BRAND YANG DIJUAL (dari katalog) ===== */}
+      {brands.length > 0 && (
+        <nav className="brand-strip" aria-label="Brand yang dijual">
+          <ul>
+            {brands.slice(0, MAX_BRANDS).map(brand => (
+              <li key={brand}><Link to={`/catalog?search=${encodeURIComponent(brand)}`}>{brand}</Link></li>
+            ))}
+            {brands.length > MAX_BRANDS && (
+              <li><Link to="/catalog" className="brand-more">{brands.length - MAX_BRANDS} brand lain</Link></li>
+            )}
+          </ul>
+        </nav>
+      )}
 
       {/* ===== VIDEO PARFUM ===== */}
       <section className="film-band" aria-label="Tentang decant">
@@ -805,12 +797,7 @@ export default function HomePage() {
         <div className="film-copy">
           <h2 className="film-title">Coba aroma baru tanpa membeli botol penuh</h2>
           <p className="film-text">Parfum incaranmu dalam ukuran decant. Kenali karakternya di kulitmu sebelum memutuskan beli botol penuh.</p>
-          <ul className="ml-scale" aria-label="Ukuran decant yang tersedia">
-            <li style={{ left: '0%' }}>1 ml</li>
-            <li style={{ left: '22.2%' }}>3 ml</li>
-            <li style={{ left: '44.4%' }}>5 ml</li>
-            <li style={{ left: '100%' }}>10 ml</li>
-          </ul>
+          <MlScale />
           <Link to="/catalog" className="film-btn">Lihat katalog</Link>
         </div>
       </section>

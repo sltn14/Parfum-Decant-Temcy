@@ -10,6 +10,8 @@ const formatRupiah = (num) =>
   new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num)
 
 import { API_URL } from '../../config/env'
+import { SHOPEE_MODE } from '../../config/shopee'
+import ShopeeButton from '../../components/common/ShopeeButton'
 import ConfirmModal from '../../components/common/ConfirmModal'
 
 import { BottleIcon, StarIcon, ChatGlyph } from '../../components/common/Glyphs'
@@ -508,6 +510,7 @@ export default function ProductDetailPage() {
 
             {/* Action Buttons */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {SHOPEE_MODE !== 'only' && (
               <button onClick={handleAddToCart} disabled={addingToCart}
                 style={{
                   width: '100%', padding: '15px',
@@ -533,6 +536,9 @@ export default function ProductDetailPage() {
                 <ShoppingCart size={16} />
                 {addingToCart ? 'MENAMBAHKAN...' : 'TAMBAH KE KERANJANG'}
               </button>
+              )}
+
+              <ShopeeButton productId={product.product_id} />
 
               <button onClick={handleToggleFavorite} disabled={favoriteLoading}
                 style={{

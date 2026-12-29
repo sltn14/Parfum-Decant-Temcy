@@ -97,3 +97,13 @@ test('Admin Toko: laporan penjualan dan ekspor Excel', async ({ page }) => {
   await page.getByRole('button', { name: /export excel/i }).click()
   expect((await unduhan).suggestedFilename()).toMatch(/\.xlsx$/)
 })
+
+test('Admin Toko: kotak foto di dialog produk membuka pemilih berkas', async ({ page }) => {
+  test.skip(!process.env.E2E_ADMIN_EMAIL || !process.env.E2E_ADMIN_PASSWORD, 'Isi E2E_ADMIN_EMAIL dan E2E_ADMIN_PASSWORD')
+  await masuk(page, process.env.E2E_ADMIN_EMAIL, process.env.E2E_ADMIN_PASSWORD)
+  await page.goto('/admin/products')
+  await page.getByRole('button', { name: /^edit$/i }).first().click()
+  const pemilih = page.waitForEvent('filechooser')
+  await page.getByRole('button', { name: /foto/i }).click()
+  await pemilih
+})

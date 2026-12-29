@@ -46,13 +46,16 @@ function enhance(overlay) {
     if (e.offsetX > panel.clientWidth && e.target === panel) return   // bilah scroll
     start = { px: e.clientX, py: e.clientY, ox: offset.x, oy: offset.y }
     moved = false
-    panel.setPointerCapture?.(e.pointerId)
     e.preventDefault()                 // cegah teks ikut terblok saat menyeret
   }
   const onMove = (e) => {
     if (!start) return
+    if (e.buttons === 0) { onUp(); return }   // tombol dilepas di luar panel sebelum sempat menggeser
     const dx = e.clientX - start.px, dy = e.clientY - start.py
     if (!moved && Math.hypot(dx, dy) < THRESHOLD) return
+    // Pointer baru ditangkap setelah benar-benar digeser. Bila ditangkap sejak ditekan, browser mengirim
+    // klik ke panel, bukan ke elemen yang diklik (mis. kotak pilih foto tidak bereaksi).
+    if (!moved) panel.setPointerCapture?.(e.pointerId)
     moved = true
     panel.style.cursor = 'grabbing'
     offset = clamp(start.ox + dx, start.oy + dy)

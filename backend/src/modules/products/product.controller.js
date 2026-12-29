@@ -94,6 +94,23 @@ const getAccords = async (req, res) => {
   }
 };
 
+// Brand yang benar-benar dijual (produk aktif), yang produknya paling banyak lebih dulu
+const getBrands = async (req, res) => {
+  try {
+    const rows = await Product.findAll({
+      where: { is_active: true },
+      attributes: ['brand', [sequelize.fn('COUNT', sequelize.col('product_id')), 'jumlah']],
+      group: ['brand'],
+      order: [[sequelize.literal('jumlah'), 'DESC'], ['brand', 'ASC']],
+      raw: true
+    });
+    return res.status(200).json({ brands: rows.map(r => r.brand) });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: 'Server error' });
+  }
+};
+
 const getProduct = async (req, res) => {
   try {
     const product = await Product.findOne({
@@ -260,6 +277,6 @@ const getAllProductsAdmin = async (req, res) => {
 };
 
 module.exports = {
-  getProducts, getProduct, getAccords, createProduct,
+  getProducts, getProduct, getAccords, getBrands, createProduct,
   updateProduct, deleteProduct, updateStock, getAllProductsAdmin
 };

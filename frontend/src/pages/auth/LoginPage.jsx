@@ -169,22 +169,7 @@ export default function LoginPage() {
               <label style={{
                 display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer'
               }}>
-                <div
-                  onClick={() => setRememberMe(!rememberMe)}
-                  style={{
-                    width: 18, height: 18, borderRadius: 4, flexShrink: 0,
-                    background: rememberMe ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
-                    border: `1px solid ${rememberMe ? 'var(--accent-red)' : 'var(--border-default)'}`,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    cursor: 'pointer', transition: 'all 0.15s ease'
-                  }}>
-                  {rememberMe && (
-                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-                      <path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="1.5"
-                        strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  )}
-                </div>
+                <input type="checkbox" className="check" checked={rememberMe} onChange={e => setRememberMe(e.target.checked)} />
                 <span style={{
                   fontSize: '0.78rem', fontWeight: 600,
                   color: 'var(--text-secondary)'
@@ -269,7 +254,7 @@ export default function LoginPage() {
       </main>
 
       <div className="auth-film" aria-hidden="false">
-        <LoopVideo />
+        <LoopVideo followTheme />
       </div>
     </div>
   )

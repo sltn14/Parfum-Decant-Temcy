@@ -521,17 +521,7 @@ export default function AddressPage({ embedded = false }) {
 
               <div style={{ marginBottom: 28 }}>
                 <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
-                  <div
-                    onClick={() => setForm(prev => ({ ...prev, is_default: !prev.is_default }))}
-                    style={{
-                      width: 18, height: 18, borderRadius: 4,
-                      background: form.is_default ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
-                      border: `1px solid ${form.is_default ? 'var(--accent-red)' : 'var(--border-default)'}`,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      cursor: 'pointer', transition: 'all 0.15s ease', flexShrink: 0
-                    }}>
-                    {form.is_default && <Check size={11} style={{ color: 'white' }} />}
-                  </div>
+                  <input type="checkbox" className="check" checked={form.is_default} onChange={e => setForm(prev => ({ ...prev, is_default: e.target.checked }))} />
                   <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
                     Jadikan sebagai alamat utama
                   </span>

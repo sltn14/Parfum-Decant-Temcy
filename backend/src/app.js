@@ -173,6 +173,9 @@ const startServer = async () => {
       console.log('Kurir bawaan dibuat. Atur di Admin > Kurir.');
     }
 
+    // Tautan toko luar per produk (tombol Beli di Shopee)
+    await require('./modules/products/product_link.model').sync({ alter: false });
+
     // Strategi Google OAuth dibuat dari konfigurasi sysadmin (DB) atau .env
     await passport.loadGoogleStrategy();
 

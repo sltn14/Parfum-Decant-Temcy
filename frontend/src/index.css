@@ -435,33 +435,45 @@ body { background: var(--bg-primary); letter-spacing: -0.005em; }
 
 
 /* ===== Video parfum (components/common/LoopVideo.jsx) ===== */
-.auth-film {
-  flex: 0 0 46%; position: relative; overflow: hidden; background: #000000;
+.auth-film { flex: 0 0 46%; position: relative; overflow: hidden; }
+/* Tepi kiri memudar ke warna halaman, jadi tidak ada batas keras antara form dan video */
+.auth-film video, .auth-film img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
 }
-.auth-film video, .auth-film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
-.auth-film::before {
-  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 28%);
-}
+.auth-film .loop-toggle { color: var(--text-muted); }
+.auth-film .loop-toggle:hover { color: var(--text-primary); background: var(--surface-tint-strong); }
+.auth-film .loop-toggle:focus-visible { outline-color: var(--accent-red-text); }
 @media (max-width: 900px) { .auth-film { display: none; } }
 
 .film-band {
   position: relative; overflow: hidden; max-width: 1296px; margin: 0 auto 64px; border-radius: 28px;
   background: #000000; min-height: 360px; display: flex; align-items: center;
 }
-.film-band video, .film-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 50%; }
+.film-band video, .film-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 32%; }
 .film-band::before {
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0) 75%);
 }
 .film-copy { position: relative; z-index: 2; padding: 56px; max-width: 520px; color: #f4efe9; }
 /* Motif identitas: penggaris ukuran decant 1 / 3 / 5 / 10 ml (jarak antar garis sebanding dengan ukuran) */
-.ml-scale { position: relative; margin: 0 0 28px; height: 38px; max-width: 360px; list-style: none; padding: 0; }
-.ml-scale::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(244, 239, 233, 0.45); }
-.ml-scale li { white-space: nowrap; position: absolute; top: 0; padding-top: 18px; font-size: 0.78rem; font-weight: 600; color: rgba(244, 239, 233, 0.92); transform: translateX(-50%); }
-.ml-scale li::before { content: ''; position: absolute; left: 50%; top: 0; width: 1px; height: 12px; background: #F02E29; }
-.ml-scale li:first-child { transform: none; } .ml-scale li:first-child::before { left: 0; }
-.ml-scale li:last-child { transform: translateX(-100%); } .ml-scale li:last-child::before { left: 100%; }
+.ml-pick { border: 0; padding: 0; margin: 0 0 28px; max-width: 380px; }
+.ml-pick legend { font-size: 0.82rem; font-weight: 600; color: rgba(244, 239, 233, 0.92); margin-bottom: 18px; padding: 0; }
+.ml-line { position: relative; height: 48px; margin: 0 22px; }
+.ml-line::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(244, 239, 233, 0.45); }
+.ml-fill { position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--accent-red); transform-origin: left; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ml-line label {
+  position: absolute; top: -12px; width: 48px; height: 56px; margin-left: -24px; padding-top: 28px; cursor: pointer;
+  text-align: center; font-size: 0.82rem; font-weight: 600; line-height: 1; white-space: nowrap; color: rgba(244, 239, 233, 0.78);
+}
+.ml-line label::before { content: ''; position: absolute; left: 50%; top: 12px; width: 1px; height: 11px; background: rgba(244, 239, 233, 0.6); }
+.ml-line label:hover { color: #fff; }
+.ml-line label.is-on { color: #fff; font-weight: 800; }
+.ml-line label.is-on::before { width: 3px; margin-left: -1px; background: var(--accent-red); }
+.ml-line input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.ml-line label:has(input:focus-visible) { outline: 2px solid #fff; outline-offset: -4px; border-radius: 6px; }
+.ml-pick p { margin: 6px 0 0; min-height: 3.2em; font-size: 0.88rem; line-height: 1.6; color: rgba(244, 239, 233, 0.86); }
+.ml-pick strong { color: #fff; }
 .film-title { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.8rem, 3.4vw, 2.7rem); line-height: 1.12; margin: 0 0 16px; }
 .film-text { margin: 0 0 28px; font-size: 0.95rem; line-height: 1.75; color: rgba(244, 239, 233, 0.78); max-width: 42ch; }
 .film-btn {
@@ -635,3 +647,35 @@ main:focus { outline: none; }  /* tujuan tautan lompat, bukan kontrol */
 .chat-web a { color: var(--accent-red-text); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; overflow-wrap: anywhere; }
 /* Isi iframe milik Google dan dirancang di atas latar putih */
 .chat-web iframe { display: block; width: 100%; border: 0; border-radius: var(--radius-sm); background: #fff; color-scheme: light; }
+
+/* Tombol jeda video latar (components/common/LoopVideo.jsx) */
+.loop-toggle {
+  position: absolute; right: 12px; bottom: 12px; z-index: 3; width: 44px; height: 44px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.8);
+}
+.loop-toggle:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+.loop-toggle:focus-visible { outline-color: #fff; }
+.film-band .loop-toggle { top: 12px; bottom: auto; }  /* sudut bawah dipakai tombol Mincy */
+
+/* Deretan brand yang dijual (pages/customer/HomePage.jsx) */
+.brand-strip { border-block: 1px solid var(--border-default); background: var(--bg-secondary); padding: 6px 24px; }
+.brand-strip ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 36px; }
+.brand-strip a { min-height: 44px; display: inline-flex; align-items: center; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); text-decoration: none; }
+.brand-strip a:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 5px; }
+.brand-strip .brand-more { color: var(--accent-red-text); }
+@media (max-width: 768px) { .brand-strip ul { gap: 0 22px; } }
+
+/* Tombol Beli di Shopee (components/common/ShopeeButton.jsx) */
+.shopee-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 16px;
+  border: 1px solid var(--border-input); border-radius: var(--radius-sm); background: var(--bg-card);
+  color: var(--text-primary); font-size: 0.85rem; font-weight: 700; text-decoration: none;
+}
+.shopee-btn:hover { background: var(--surface-tint-strong); }
+.shopee-btn:active { transform: translateY(1px); }
+.shopee-btn.is-main { background: var(--accent-red-solid); border-color: transparent; color: #fff; }
+.shopee-btn.is-main:hover { background: var(--accent-red-hover); }
+.shopee-note { margin-top: 6px; font-size: 0.78rem; color: var(--text-muted); text-align: center; }
+
+/* Kotak centang bawaan browser dengan warna brand */
+.check { width: 20px; height: 20px; flex-shrink: 0; margin: 0; accent-color: var(--accent-red-solid); cursor: pointer; }

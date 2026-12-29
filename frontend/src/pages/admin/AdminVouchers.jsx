@@ -355,17 +355,7 @@ export default function AdminVouchers() {
                 <label style={{
                   display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer'
                 }}>
-                  <div
-                    onClick={() => setForm(prev => ({ ...prev, is_active: !prev.is_active }))}
-                    style={{
-                      width: 18, height: 18, borderRadius: 4,
-                      background: form.is_active ? 'var(--accent-red-solid)' : 'var(--bg-elevated)',
-                      border: `1px solid ${form.is_active ? 'var(--accent-red)' : 'var(--border-default)'}`,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      cursor: 'pointer', transition: 'all 0.15s ease'
-                    }}>
-                    {form.is_active && <span style={{ color: 'white', fontSize: '0.7rem' }}>✓</span>}
-                  </div>
+                  <input type="checkbox" className="check" checked={form.is_active} onChange={e => setForm(prev => ({ ...prev, is_active: e.target.checked }))} />
                   <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
                     Voucher aktif
                   </span>

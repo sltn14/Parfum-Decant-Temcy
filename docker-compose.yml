@@ -63,6 +63,7 @@ services:
         VITE_API_URL: ${VITE_API_URL}
         VITE_MIDTRANS_CLIENT_KEY: ${VITE_MIDTRANS_CLIENT_KEY}
         VITE_MOBILE_APP: ${VITE_MOBILE_APP:-false}
+        VITE_SHOPEE_MODE: ${VITE_SHOPEE_MODE:-off}
     restart: unless-stopped
     depends_on:
       - backend

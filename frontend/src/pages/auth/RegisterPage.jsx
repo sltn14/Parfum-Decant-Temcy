@@ -341,7 +341,7 @@ export default function RegisterPage() {
       </main>
 
       <div className="auth-film" aria-hidden="false">
-        <LoopVideo />
+        <LoopVideo followTheme />
       </div>
     </div>
   )
