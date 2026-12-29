@@ -18,7 +18,15 @@ resolver 127.0.0.11 valid=10s ipv6=off;
 server {
   listen 80;
   server_name ${DOMAIN};
-  return 301 https://$host$request_uri;
+
+  # Validasi Let's Encrypt (certbot --webroot) agar sertifikat bisa diperpanjang tanpa mematikan Nginx
+  location ^~ /.well-known/acme-challenge/ {
+    root /var/www/certbot;
+  }
+
+  location / {
+    return 301 https://$host$request_uri;
+  }
 }
 
 server {
@@ -34,13 +42,15 @@ server {
 
   server_tokens off;
 
-  # Header keamanan. CSP sengaja tidak dipasang di sini: snap.js Midtrans memakai skrip dan iframe
-  # dari domain lain, jadi CSP yang salah bisa memblokir pembayaran. HSTS dibuat 1 hari dulu
+  # Header keamanan. CSP hanya berisi aturan yang tidak menyentuh skrip: snap.js Midtrans memakai skrip
+  # dan iframe dari domain lain, jadi script-src/frame-src yang salah bisa memblokir pembayaran. HSTS dibuat 1 hari dulu
   # (aman dibatalkan); naikkan setelah HTTPS terbukti stabil.
   add_header Strict-Transport-Security "max-age=86400" always;
   add_header X-Content-Type-Options    "nosniff" always;
   add_header Referrer-Policy           "strict-origin-when-cross-origin" always;
   add_header X-Frame-Options           "SAMEORIGIN" always;
+  add_header Content-Security-Policy   "object-src 'none'; base-uri 'self'; frame-ancestors 'self'" always;
+  add_header Permissions-Policy        "camera=(), microphone=(), geolocation=()" always;
 
   # Unggah gambar produk/avatar (multer) dan foto scan mobile (batas Multer: 2 MB avatar, 5 MB produk/scan)
   client_max_body_size 10m;
@@ -93,6 +103,8 @@ server {
   location /downloads/ {
     alias /usr/share/nginx/downloads/;
     autoindex off;
+    types { application/vnd.android.package-archive apk; application/json json; }
+    add_header Cache-Control "no-cache" always;   # versi baru langsung terbaca
     add_header Strict-Transport-Security "max-age=86400" always;
     add_header Content-Disposition "attachment";
     add_header X-Content-Type-Options "nosniff" always;
@@ -111,6 +123,11 @@ server {
   location /assets/ {
     expires 30d;
     try_files $uri =404;
+  }
+
+  # Nginx belum mengenal ekstensi .webmanifest
+  location = /manifest.webmanifest {
+    default_type application/manifest+json;
   }
 
   # SPA React: semua rute lain kembali ke index.html

@@ -127,8 +127,9 @@ export default function SysAdminLayout() {
         borderBottom: '1px solid var(--border-default)',
         alignItems: 'center', padding: '0 16px', gap: 12
       }}>
-        <button onClick={() => setSidebarOpen(p => !p)} style={{
-          width: 36, height: 36, borderRadius: 8,
+        <button type="button" aria-label={sidebarOpen ? 'Tutup menu' : 'Buka menu'} aria-expanded={sidebarOpen}
+          onClick={() => setSidebarOpen(p => !p)} style={{
+          width: 44, height: 44, borderRadius: 8,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           background: sidebarOpen ? 'rgba(240,46,41,0.1)' : 'transparent',
           border: 'none', cursor: 'pointer',

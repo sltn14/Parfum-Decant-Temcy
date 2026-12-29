@@ -80,7 +80,7 @@ function ProductCard({ p }) {
             display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden'
           }}>{p.reason}</div>
         )}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 'auto', paddingTop: 6 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2px 8px', marginTop: 'auto', paddingTop: 6 }}>
           <div style={{ fontSize: '0.78rem', fontWeight: 700 }}>
             {p.price_1ml > 0 ? <>Mulai {rupiah(p.price_1ml)}<span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>/ml</span></> : 'Lihat harga'}
             {p.price_5ml > 0 && <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}> · 5ml {rupiah(p.price_5ml)}</span>}
@@ -94,6 +94,24 @@ function ProductCard({ p }) {
   )
 }
 
+// Sumber jawaban yang dicari di web. Saran pencarian Google wajib tampil apa adanya, jadi diisolasi di iframe.
+function WebSources({ web }) {
+  return (
+    <div className="chat-web">
+      <p>Dicari di web. Info ini di luar data Decant Temcy, sumbernya:</p>
+      <ul>
+        {web.sources.map(s => (
+          <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.title}</a></li>
+        ))}
+      </ul>
+      {web.search_html && (
+        <iframe title="Saran pencarian Google" srcDoc={`<base target="_blank">${web.search_html}`}
+          sandbox="allow-popups allow-popups-to-escape-sandbox" height="56" />
+      )}
+    </div>
+  )
+}
+
 export default function ChatbotPage() {
   const { isAuthenticated } = useAuthStore()
   const [messages, setMessages] = useState([INITIAL_MESSAGE])
@@ -101,11 +119,18 @@ export default function ChatbotPage() {
   const [loading, setLoading] = useState(false)
   const [showResetConfirm, setShowResetConfirm] = useState(false)
   const [sessionId] = useState(() => `session-${Date.now()}`)
-  const bottomRef = useRef(null)
+  const listRef = useRef(null)
   const textareaRef = useRef(null)
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    // Gulir di dalam daftar pesan saja. scrollIntoView ikut menggulir halaman sampai jawaban tertutup.
+    // Yang ditampilkan adalah awal pertanyaan terakhir, supaya jawaban panjang terbaca dari atas.
+    const list = listRef.current
+    const asked = list?.querySelectorAll('[data-role="user"]')
+    const last = asked?.[asked.length - 1]
+    if (!last) return
+    const top = last.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop - 40
+    list.scrollTo({ top, behavior: 'smooth' })
   }, [messages])
 
   // Auto-resize textarea
@@ -127,13 +152,15 @@ export default function ChatbotPage() {
     try {
       const res = await api.post('/chatbot', {
         message,
-        session_id: sessionId
+        session_id: sessionId,
+        supports_web: true // halaman ini menampilkan sumber dan saran pencarian (syarat Google Search)
       })
       setMessages(prev => [...prev, {
         role: 'assistant',
         content: res.data.reply || 'Maaf, saya tidak bisa memproses permintaan kamu.',
         products: Array.isArray(res.data.products) ? res.data.products : [],
-        suggestions: Array.isArray(res.data.suggestions) ? res.data.suggestions : []
+        suggestions: Array.isArray(res.data.suggestions) ? res.data.suggestions : [],
+        web: res.data.web || null
       }])
     } catch (err) {
       // 503 membawa `reply`; 400 (mis. pesan terlalu panjang) membawa `message`
@@ -205,6 +232,7 @@ export default function ChatbotPage() {
 
         {/* Info */}
         <div style={{ flex: 1 }}>
+          <h1 className="sr-only">Konsultasi parfum dengan Mincy</h1>
           <div className="chat-bot-name" style={{
             fontWeight: 900, fontSize: '0.85rem',
             letterSpacing: '0.08em', textTransform: 'uppercase'
@@ -247,7 +275,7 @@ export default function ChatbotPage() {
       </div>
 
       {/* Messages */}
-      <div style={{
+      <div ref={listRef} role="log" aria-label="Percakapan dengan Mincy" tabIndex={0} style={{
         flex: 1, overflowY: 'auto',
         padding: '24px 0',
         display: 'flex', flexDirection: 'column'
@@ -258,7 +286,7 @@ export default function ChatbotPage() {
           display: 'flex', flexDirection: 'column', gap: 16
         }}>
           {messages.map((msg, i) => (
-            <div key={i} style={{
+            <div key={i} data-role={msg.role} style={{
               display: 'flex',
               flexDirection: msg.role === 'user' ? 'row-reverse' : 'row',
               gap: 10, alignItems: 'flex-start',
@@ -288,7 +316,7 @@ export default function ChatbotPage() {
                 maxWidth: '100%',
                 padding: '12px 16px',
                 background: msg.role === 'user'
-                  ? 'var(--accent-red)'
+                  ? 'var(--accent-red-solid)'
                   : 'var(--bg-card)',
                 border: msg.role === 'assistant' ? '1px solid var(--border-default)' : 'none',
                 borderRadius: msg.role === 'user'
@@ -300,6 +328,7 @@ export default function ChatbotPage() {
               }}>
                 {msg.content}
               </div>
+              {msg.web && <WebSources web={msg.web} />}
               {msg.products?.length > 0 && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {msg.products.map(p => <ProductCard key={p.product_id} p={p} />)}
@@ -354,7 +383,6 @@ export default function ChatbotPage() {
             </div>
           )}
 
-          <div ref={bottomRef} />
         </div>
       </div>
 
@@ -417,7 +445,7 @@ export default function ChatbotPage() {
             display: 'flex', alignItems: 'flex-end', gap: 8,
             transition: 'border-color 0.2s ease'
           }}
-            onFocusCapture={e => e.currentTarget.style.borderColor = 'rgba(240,46,41,0.4)'}
+            onFocusCapture={e => e.currentTarget.style.borderColor = 'var(--accent-red-text)'}
             onBlurCapture={e => e.currentTarget.style.borderColor = 'var(--border-default)'}
           >
             <textarea
@@ -426,10 +454,11 @@ export default function ChatbotPage() {
               onChange={e => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               maxLength={MAX_CHARS}
+              aria-label="Pesan untuk Mincy"
               placeholder="Tanya tentang parfum..."
               rows={1}
               style={{
-                flex: 1, background: 'none', border: 'none', outline: 'none',
+                flex: 1, background: 'none', border: 'none', outline: 'none', boxShadow: 'none', // cincin fokus ada di kotak pembungkus
                 color: 'var(--text-primary)', fontSize: '0.88rem',
                 resize: 'none', fontFamily: 'var(--font-sans)',
                 lineHeight: 1.6, maxHeight: 120, overflowY: 'auto',
@@ -448,6 +477,7 @@ export default function ChatbotPage() {
 
           <button
             onClick={() => sendMessage()}
+            aria-label="Kirim pesan"
             disabled={!input.trim() || loading}
             style={{
               width: 44, height: 44, borderRadius: 'var(--radius-sm)',

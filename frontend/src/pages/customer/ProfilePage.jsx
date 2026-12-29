@@ -223,7 +223,7 @@ export default function ProfilePage() {
                 )}
                 <input ref={fileRef} type="file" accept="image/*"
                   onChange={handleAvatarChange} style={{ display: 'none' }} />
-                <button type="button" onClick={() => fileRef.current.click()}
+                <button type="button" aria-label="Ganti foto profil" onClick={() => fileRef.current.click()}
                   style={{
                     position: 'absolute', bottom: 0, right: 0,
                     width: 24, height: 24, borderRadius: '50%',
@@ -317,8 +317,8 @@ export default function ProfilePage() {
 
                 <div className="profile-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
                   <div>
-                    <label style={labelStyle}>Nama Lengkap</label>
-                    <input type="text" value={profile.full_name}
+                    <label htmlFor="profil-nama" style={labelStyle}>Nama Lengkap</label>
+                    <input id="profil-nama" type="text" value={profile.full_name}
                       onChange={e => setProfile({ ...profile, full_name: e.target.value })}
                       style={inputStyle}
                       onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
@@ -326,8 +326,8 @@ export default function ProfilePage() {
                     />
                   </div>
                   <div>
-                    <label style={labelStyle}>Username</label>
-                    <input type="text" value={profile.username}
+                    <label htmlFor="profil-username" style={labelStyle}>Username</label>
+                    <input id="profil-username" type="text" value={profile.username}
                       onChange={e => setProfile({ ...profile, username: e.target.value })}
                       placeholder="username_kamu"
                       style={inputStyle}
@@ -338,8 +338,8 @@ export default function ProfilePage() {
                 </div>
 
                 <div style={{ marginBottom: 14 }}>
-                  <label style={labelStyle}>Email</label>
-                  <input type="email" value={user?.email} disabled
+                  <label htmlFor="profil-email" style={labelStyle}>Email</label>
+                  <input id="profil-email" type="email" value={user?.email} disabled
                     style={{ ...inputStyle, opacity: 0.4, cursor: 'not-allowed' }} />
                   <p style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 5, fontWeight: 400 }}>
                     Email tidak dapat diubah
@@ -348,8 +348,8 @@ export default function ProfilePage() {
 
                 <div className="profile-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
                   <div>
-                    <label style={labelStyle}>No. HP</label>
-                    <input type="tel" value={profile.phone}
+                    <label htmlFor="profil-hp" style={labelStyle}>No. HP</label>
+                    <input id="profil-hp" type="tel" value={profile.phone}
                       onChange={e => setProfile({ ...profile, phone: e.target.value })}
                       placeholder="08xxxxxxxxxx" style={inputStyle}
                       onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
@@ -357,8 +357,8 @@ export default function ProfilePage() {
                     />
                   </div>
                   <div>
-                    <label style={labelStyle}>Tanggal Lahir</label>
-                    <input type="date" value={profile.birth_date}
+                    <label htmlFor="profil-lahir" style={labelStyle}>Tanggal Lahir</label>
+                    <input id="profil-lahir" type="date" value={profile.birth_date}
                       onChange={e => setProfile({ ...profile, birth_date: e.target.value })}
                       style={inputStyle}
                       onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
@@ -428,9 +428,9 @@ export default function ProfilePage() {
                   { key: 'confirm', name: 'confirm_password', label: 'Konfirmasi Password Baru' }
                 ].map(({ key, name, label }) => (
                   <div key={key} style={{ marginBottom: 14 }}>
-                    <label style={labelStyle}>{label}</label>
+                    <label htmlFor={`sandi-${key}`} style={labelStyle}>{label}</label>
                     <div style={{ position: 'relative' }}>
-                      <input
+                      <input id={`sandi-${key}`}
                         type={showPass[key] ? 'text' : 'password'}
                         value={passwords[name]}
                         onChange={e => setPasswords({ ...passwords, [name]: e.target.value })}
@@ -441,8 +441,9 @@ export default function ProfilePage() {
                       />
                       <button type="button"
                         onClick={() => setShowPass({ ...showPass, [key]: !showPass[key] })}
+                        aria-label={`${showPass[key] ? 'Sembunyikan' : 'Tampilkan'} ${label.toLowerCase()}`}
                         style={{
-                          position: 'absolute', right: 13, top: '50%',
+                          position: 'absolute', right: 2, width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', top: '50%',
                           transform: 'translateY(-50%)',
                           color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none'
                         }}>

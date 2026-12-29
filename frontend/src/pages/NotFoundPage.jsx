@@ -6,7 +6,7 @@ export default function NotFoundPage() {
   const navigate = useNavigate()
 
   return (
-    <div style={{
+    <main style={{
       minHeight: '100vh', display: 'flex',
       alignItems: 'center', justifyContent: 'center',
       background: 'var(--bg-primary)', padding: 32,
@@ -120,6 +120,6 @@ export default function NotFoundPage() {
           </button>
         </div>
       </div>
-    </div>
+    </main>
   )
 }

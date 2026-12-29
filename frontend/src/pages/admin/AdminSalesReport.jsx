@@ -741,12 +741,12 @@ export default function AdminSalesReport() {
           { label: 'Sampai tanggal', key: 'end_date' }
         ].map(({ label, key }) => (
           <div key={key}>
-            <label style={{
+            <label htmlFor={`laporan-${key}`} style={{
               display: 'block', fontSize: '0.58rem', fontWeight: 800,
               letterSpacing: '0.01em', textTransform: 'none',
               color: 'var(--text-muted)', marginBottom: 6
             }}>{label}</label>
-            <input type="date" value={dateRange[key]}
+            <input type="date" id={`laporan-${key}`} value={dateRange[key]}
               onChange={e => setDateRange(prev => ({ ...prev, [key]: e.target.value }))}
               style={inputStyle}
               onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
@@ -784,7 +784,7 @@ export default function AdminSalesReport() {
             {[
               { label: 'Total revenue', value: formatRupiah(report?.totalRevenue || 0), color: 'var(--c-ok)' },
               { label: 'Total HPP', value: formatRupiah(totalHPP), color: 'var(--c-warn)' },
-              { label: 'Laba kotor', value: formatRupiah(laba), color: laba >= 0 ? '#3b82f6' : '#ef4444' },
+              { label: 'Laba kotor', value: formatRupiah(laba), color: laba >= 0 ? 'var(--c-info)' : 'var(--c-err)' },
               { label: 'Margin', value: `${marginPct}%`, color: 'var(--accent-red-text)' },
               { label: 'Pesanan selesai', value: `${report?.totalOrders || 0} order`, color: 'var(--c-cyan)' }
             ].map(({ label, value, color }) => (
@@ -797,7 +797,7 @@ export default function AdminSalesReport() {
                 <div style={{
                   position: 'absolute', top: -16, right: -16,
                   width: 64, height: 64, borderRadius: '50%',
-                  background: color + '12'
+                  background: `color-mix(in srgb, ${color} 8%, transparent)`
                 }} />
                 <div style={{
                   fontSize: '0.56rem', fontWeight: 800,
@@ -898,7 +898,7 @@ export default function AdminSalesReport() {
                   Belum ada transaksi selesai
                 </div>
               ) : (
-                <div style={{ maxHeight: 420, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 0 }}>
+                <div tabIndex={0} role="region" aria-label="Daftar transaksi selesai" style={{ maxHeight: 420, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 0 }}>
                   {report.orders.map((order, i) => (
                     <div key={order.order_id} style={{
                       display: 'flex', justifyContent: 'space-between',

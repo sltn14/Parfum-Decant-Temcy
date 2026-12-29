@@ -519,7 +519,7 @@ export default function OrderDetailPage() {
               ].filter(Boolean).map(({ label, value, green }) => (
                 <div key={label} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem' }}>
                   <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>{label}</span>
-                  <span style={{ fontWeight: 700, color: green ? '#22c55e' : 'var(--text-primary)' }}>{value}</span>
+                  <span style={{ fontWeight: 700, color: green ? 'var(--c-ok)' : 'var(--text-primary)' }}>{value}</span>
                 </div>
               ))}
             </div>

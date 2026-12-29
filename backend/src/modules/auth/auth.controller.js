@@ -4,6 +4,7 @@ const User = require('./user.model');
 const crypto = require('crypto');
 const nodemailer = require('nodemailer');
 const { getConfig } = require('../../utils/systemConfig');
+const { clientUrl } = require('../../config/clientUrl');
 
 // Token reset disimpan dalam bentuk hash; token mentah hanya ada di email
 const hashToken = (token) => crypto.createHash('sha256').update(token).digest('hex');
@@ -161,7 +162,7 @@ const forgotPassword = async (req, res) => {
       reset_token_expires: resetExpires
     });
 
-    const resetUrl = `${process.env.CLIENT_URL}/reset-password?token=${resetToken}`;
+    const resetUrl = `${clientUrl()}/reset-password?token=${resetToken}`;
 
     // SMTP dari konfigurasi sysadmin (database), cadangan .env
     const smtpUser = await getConfig('SMTP_USER');

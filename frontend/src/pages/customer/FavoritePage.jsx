@@ -99,10 +99,10 @@ export default function FavoritePage() {
             }}>
               <Heart size={32} style={{ color: 'var(--text-muted)' }} />
             </div>
-            <h3 style={{
+            <h2 style={{
               fontSize: '1.2rem', fontWeight: 900,
               textTransform: 'uppercase', letterSpacing: '-0.02em', marginBottom: 10
-            }}>BELUM ADA FAVORIT</h3>
+            }}>BELUM ADA FAVORIT</h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: 32 }}>
               Simpan parfum favoritmu agar mudah ditemukan
             </p>

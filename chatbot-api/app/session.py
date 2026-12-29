@@ -7,6 +7,7 @@ from app import extras
 from app.nlu import Parsed, Preferensi, parse
 from app.profiles import KLARIFIKASI, KLARIFIKASI_SITUASI, PROFIL, SITUASI
 from app.recommender import Recommender, _norm, rupiah
+from app.sebutan import KATA_BANDING, KATA_INFO, PencariNama, judul
 
 TRIGGER_MIRIP = {"mirip", "miripin", "serupa", "kayak", "kaya", "seperti", "setara", "dupe",
                  "clone", "alternatif", "pengganti", "semacam", "sejenis"}
@@ -105,6 +106,11 @@ class SesiChat:
             return self._balas("Siap kak, Mincy mulai dari awal ya! Kamu lagi nyari parfum yang kayak gimana?",
                                saran=["Fresh", "Manis", "Buat malam", "Buat kuliah/kerja"])
 
+        bernama = self._parfum_disebut(pesan, P, kata)
+        if bernama:
+            self.pending = None
+            return bernama
+
         if self.pending:
             jawaban = self._jawab_pending(P)
             if jawaban:
@@ -181,6 +187,97 @@ class SesiChat:
         if not jelas and len(p.profil) == 1:
             return self._tanya_klarifikasi(next(iter(p.profil)))
         return self._cari()
+
+    # --------------------------------------------- parfum yang disebut namanya
+    def _parfum_disebut(self, pesan: str, P: Parsed, kata: set) -> Optional[Dict]:
+        rec = self.recommender
+        if getattr(rec, "pencari_nama", None) is None:
+            rec.pencari_nama = PencariNama(rec)
+        sebut = rec.pencari_nama.cari(pesan)
+        mirip = bool(kata & TRIGGER_MIRIP)
+
+        if len(sebut.toko) >= 2 and not mirip:
+            return self._bandingkan(sebut.toko[:2])
+        if sebut.toko:
+            i = sebut.toko[0]
+            if mirip:
+                return self._mirip(next(it for it in rec.index_nama if it["sumber"] == "toko" and it["idx"] == i))
+            if kata & (extras.KATA_HARGA | extras.KATA_STOK):
+                return self._jawab_harga_stok(i, kata)
+            return self._detail(i)
+        if sebut.item:
+            return self._mirip(sebut.item, ditanya=judul(sebut.ditanya))
+        if sebut.nama_luar:
+            return self._belum_dikenal(judul(sebut.nama_luar))
+        if sebut.brand_luar:
+            nama = judul(sebut.brand_luar)
+            idx = [i for i in rec.pencari_nama.terinspirasi_brand(sebut.brand_luar)
+                   if rec.stok[i] is None or rec.stok[i] > 0][:5]
+            if not idx:
+                return self._balas(f"{nama} belum ada di katalog Decant Temcy kak. Kamu suka {nama} yang mana? "
+                                   f"Sebut nama lengkapnya, misalnya \"{nama} ...\", atau ceritain wanginya, nanti "
+                                   "Mincy carikan yang paling dekat.", saran=["Fresh", "Manis", "Woody"])
+            kartu = [rec._kartu(i, alasan=f"Terinspirasi dari {rec.df.at[i, 'inspirator']}") for i in idx]
+            self._catat(kartu)
+            daftar = "\n".join(f"{n}. {k['product_name']} ({k['brand']}), terinspirasi {rec.df.at[i, 'inspirator']}"
+                               for n, (i, k) in enumerate(zip(idx, kartu), 1))
+            return self._balas(f"{nama} belum ada di katalog Decant Temcy kak, tapi ada yang terinspirasi "
+                               f"darinya:\n{daftar}", kartu, saran=["Yang lebih murah", "Rekomendasi lain"])
+
+        # nama tanpa brand yang datanya kita punya ("notes Baccarat Rouge 540", "wangi 9PM Rebel")
+        if kata & (KATA_INFO | TRIGGER_MIRIP) and not P.situasi:
+            item = rec.cari_pembanding(" ".join(w for w in _norm(pesan).split() if w not in KATA_INFO))
+            if item and item["sumber"] != "toko" and len(item["tok"]) >= 2 and self._nama_utuh(pesan, item):
+                return self._mirip(item)
+        return None
+
+    @staticmethod
+    def _nama_utuh(pesan: str, item: Dict) -> bool:
+        """Minimal dua kata nama parfum benar-benar ditulis user (bukan hasil koreksi ejaan)."""
+        return len(set(_norm(pesan).split()) & item["tok"]) >= 2
+
+    def _belum_dikenal(self, nama: str) -> Dict:
+        self.sudah_tanya = True   # jawaban berikutnya (deskripsi wangi) langsung dicarikan
+        hasil = self._balas(f"Yah, kami belum punya {nama} nih kak, dan Mincy juga belum punya data wanginya. "
+                            "Ceritain wangi atau notes yang kamu suka dari parfum itu ya (misalnya segar citrus, "
+                            "woody, atau manis vanilla), nanti Mincy carikan yang paling dekat di katalog.",
+                            saran=["Segar citrus", "Woody", "Manis vanilla", "Buat malam"])
+        hasil["unknown_perfume"] = nama
+        return hasil
+
+    def _detail(self, i: int) -> Dict:
+        rec, r = self.recommender, self.recommender.df.loc[i]
+        baris = [f"{label}: {str(r[kolom]).strip()}" for label, kolom in
+                 (("Top notes", "top_notes"), ("Middle notes", "middle_notes"), ("Base notes", "base_notes"),
+                  ("Karakter", "main_accords"), ("Ketahanan", "longevity_display"))
+                 if str(r[kolom]).strip() not in ("", "-", "nan")]
+        info = rec.info_harga(i)
+        if info["harga"]:
+            baris.append("Harga: " + ", ".join(f"{u} {rupiah(v)}" for u, v in info["harga"].items()))
+        insp = str(r["inspirator"]).strip()
+        if insp not in ("", "-", "nan"):
+            baris.append(f"Terinspirasi dari: {insp}")
+        if info["stok"] is not None and info["stok"] <= 0:
+            baris.append("Stoknya lagi habis.")
+        self._catat([info["kartu"]])
+        return self._balas(f"Ini detail {info['nama']} kak:\n" + "\n".join(baris), [info["kartu"]],
+                           saran=[f"Mirip {r['product_name']}", "Rekomendasi lain"])
+
+    def _bandingkan(self, idx: List[int]) -> Dict:
+        rec, bagian = self.recommender, []
+        for i in idx:
+            r, info = rec.df.loc[i], rec.info_harga(i)
+            harga = info["harga"].get("5ml")
+            bagian.append(f"{info['nama']}\n- Karakter: {r['main_accords'] or '-'}\n- Notes: {rec._ringkas(r)}\n"
+                          f"- Ketahanan: {r['longevity_display'] or 'belum tercatat'}\n"
+                          f"- Harga 5 ml: {rupiah(harga) if harga else 'belum tersedia'}")
+        a, b = ({t for t, _ in rec.akor[i]} for i in idx)
+        sama = ", ".join(sorted(a & b))
+        tutup = f"Keduanya sama-sama punya nuansa {sama}." if sama else "Karakter utama keduanya berbeda."
+        kartu = [rec._kartu(i) for i in idx]
+        self._catat(kartu)
+        return self._balas("\n\n".join(bagian) + f"\n\n{tutup} Kamu lebih condong ke yang mana kak?", kartu,
+                           saran=["Buat siang", "Buat malam", "Rekomendasi lain"])
 
     # ------------------------------------------------------------ penguat
     def _ekstra(self, pesan: str, P: Parsed, kata: set) -> Optional[Dict]:
@@ -308,7 +405,7 @@ class SesiChat:
             info = f" (yang termurah {p.ukuran} saat ini {rupiah(murah)})" if murah == murah else ""
             self.pref.budget = None
             return self._balas(f"Belum ada parfum yang masuk anggaran itu kak{info}. Coba naikkan batas "
-                               "harganya, atau sebut ukuran lain (misalnya 2 ml atau 3 ml).",
+                               "harganya, atau sebut ukuran lain (misalnya 1 ml atau 3 ml).",
                                saran=["Yang termurah"])
         self._catat(items)
         batas = f" dengan harga {p.ukuran} maksimal {rupiah(p.budget)}" if p.budget else ""
@@ -448,7 +545,7 @@ class SesiChat:
                            "Cek kartunya di bawah ya! Kamu sukanya wangi yang kayak gimana? Biar Mincy pilihin yang paling cocok.",
                            produk[:8])
 
-    def _mirip(self, item: Dict, murah: bool = False) -> Dict:
+    def _mirip(self, item: Dict, murah: bool = False, ditanya: str = "") -> Dict:
         self.konteks_mirip = item
         hasil = self.recommender.mirip(item, top_n=10 if murah else 5)
         if murah and hasil:   # yang paling mirip dulu disaring, lalu diurutkan dari yang termurah
@@ -457,6 +554,12 @@ class SesiChat:
             produk = [f"{self.recommender.df.at[j, 'product_name']} dari {self.recommender.df.at[j, 'brand']}"
                       for j in item["idx_toko"][:2]]
             kepala = f"Wah, {item['nama']} jadi inspirasi {' dan '.join(produk)} di Decant Temcy nih kak"
+            sebut = set(_norm(ditanya).split())
+            if ditanya and not (item["tok"] - {"extrait", "replica", "mfr", "mfk"}) <= sebut:   # namanya mirip, tapi bukan parfum yang sama
+                kepala = (f"{ditanya} belum ada di Decant Temcy kak. Yang namanya paling dekat di data Mincy adalah "
+                          f"{item['nama']}, yang jadi inspirasi {' dan '.join(produk)}")
+            elif ditanya:
+                kepala = (f"{ditanya} belum ada di Decant Temcy kak, tapi jadi inspirasi {' dan '.join(produk)}")
         else:
             if item["sumber"] == "toko":
                 asal = "yang ada di Decant Temcy"

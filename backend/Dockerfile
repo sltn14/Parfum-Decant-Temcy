@@ -10,8 +10,13 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY package.json ./
 COPY src ./src
+# Hanya skrip penyiapan akun; skrip uji beban tidak ikut ke image produksi
+COPY scripts/create_sysadmin.js scripts/create_respondent_accounts.js ./scripts/
+# Gambar produk bawaan: Docker menyalinnya ke volume uploads saat volume itu pertama kali dibuat
+COPY --chown=node:node uploads/products ./uploads/products
 # Folder unggahan gambar produk/avatar; di-mount sebagai volume agar tidak hilang saat container diganti
-RUN mkdir -p uploads/products uploads/avatars uploads/payments && chown -R node:node /app
+# Hanya folder unggahan yang perlu bisa ditulis. chown seluruh /app menyalin ulang node_modules dan sangat lambat.
+RUN mkdir -p uploads/avatars uploads/payments && chown node:node uploads uploads/avatars uploads/payments
 USER node
 EXPOSE 5000
 CMD ["node", "src/app.js"]

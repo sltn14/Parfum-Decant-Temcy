@@ -30,7 +30,7 @@ IDENTITAS = [("kamu", "siapa"), ("siapa", "kamu"), ("siapa", "namamu"), ("nama",
 
 KATA_HARGA = {"harga", "harganya", "price", "berapa", "berapaan", "brp", "hrg", "biaya"}
 KATA_STOK = {"stok", "stock", "ready", "tersedia", "sisa", "kosong", "habis", "available"}
-KATA_BUANG_NAMA = KATA_HARGA | KATA_STOK | {"ukuran", "ml", "1ml", "2ml", "3ml", "5ml", "per", "kah", "ya",
+KATA_BUANG_NAMA = KATA_HARGA | KATA_STOK | {"ukuran", "ml", "1ml", "2ml", "3ml", "5ml", "10ml", "1", "2", "3", "5", "10", "per", "kah", "ya",
                                               "apakah", "masih", "ga", "gak", "tidak", "nggak", "sih", "dong"}
 
 KATA_MURAH = {"termurah", "murah", "hemat", "irit", "terjangkau", "ekonomis", "pelajar", "mahasiswa"}
@@ -83,7 +83,7 @@ def parse_anggaran(pesan: str):
     nilai = _angka(m.group(1))
     if not nilai or nilai < 1000:
         return None, None
-    uk = re.search(r"\b([1235]) ?ml\b", t)
+    uk = re.search(r"\b(10|[1235]) ?ml\b", t)
     return nilai, (f"{uk.group(1)}ml" if uk else "5ml")
 
 

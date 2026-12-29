@@ -10,6 +10,7 @@ require('dotenv').config();
 const session = require('express-session');
 const passport = require('./config/passport');
 const sequelize = require('./config/database');
+const { clientOrigins } = require('./config/clientUrl');
 
 // Import models
 require('./modules/products/product.model');
@@ -33,7 +34,7 @@ const httpServer = http.createServer(app);
 // Setup Socket.io
 const io = new Server(httpServer, {
   cors: {
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: clientOrigins(),
     credentials: true
   }
 });
@@ -78,6 +79,7 @@ if (process.env.TRUST_PROXY && process.env.TRUST_PROXY !== 'false') {
 // frontend (port berbeda), jika tidak gambar produk akan diblokir browser.
 app.use(helmet({
   contentSecurityPolicy: false,
+  strictTransportSecurity: false, // satu sumber: deploy/nginx.prod.conf.template
   crossOriginResourcePolicy: { policy: 'cross-origin' }
 }));
 
@@ -96,7 +98,7 @@ app.get('/api/health', async (req, res) => {
 });
 
 app.use(cors({
-  origin: process.env.CLIENT_URL,
+  origin: clientOrigins(),
   credentials: true
 }));
 app.use(express.json());
@@ -106,7 +108,8 @@ app.use(cookieParser());
 app.use(session({
   secret: process.env.SESSION_SECRET || process.env.JWT_SECRET,
   resave: false,
-  saveUninitialized: false
+  saveUninitialized: false,
+  cookie: { httpOnly: true, secure: 'auto', sameSite: 'lax' }
 }));
 
 app.use(passport.initialize());

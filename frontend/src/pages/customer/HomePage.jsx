@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import LoopVideo from '../../components/common/LoopVideo'
 import LoadError from '../../components/common/LoadError'
-import { ArrowRight, ChevronRight, ChevronLeft, Heart, Droplets } from 'lucide-react'
+import { ArrowRight, ChevronRight, ChevronLeft, Heart, Droplets, Pause, Play } from 'lucide-react'
 import api from '../../api/axios'
 import toast from 'react-hot-toast'
 import useAuthStore from '../../store/authStore'
@@ -285,10 +285,13 @@ const HOME_CSS = `
     color: var(--hm-fg); background: var(--hm-nav-bg); border: 1px solid var(--hm-line); transition: background .2s ease; }
   .hc-nav:hover { background: var(--hm-line); }
   .hc-prev { left: 18px; } .hc-next { right: 18px; }
-  .hc-dots { position: absolute; left: 0; right: 0; bottom: 22px; z-index: 3; display: flex; justify-content: center; gap: 8px; }
-  .hc-dot { height: 6px; width: 6px; border-radius: 999px; border: 0; padding: 0; cursor: pointer;
-    background: var(--hm-line); transition: width .3s ease, background .3s ease; }
-  .hc-dot[aria-current="true"] { width: 28px; background: var(--hm-accent); }
+  .hc-dots { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 3; display: flex; justify-content: center; align-items: center; gap: 0; }
+  .hc-toggle { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--hm-fg2); }
+  .hc-toggle:hover { color: var(--hm-fg); }
+  /* Titik 6px dengan area sentuh 24px: garis tepi transparan ikut bisa diklik */
+  .hc-dot { box-sizing: border-box; height: 24px; width: 24px; border-radius: 999px; border: 9px solid transparent; background-clip: padding-box; padding: 0; cursor: pointer;
+    background-color: var(--hm-fg2); transition: width .3s ease, background-color .3s ease; }
+  .hc-dot[aria-current="true"] { width: 46px; background-color: var(--hm-accent); }
   .hc-skel { min-height: 540px; border-radius: 28px; background: var(--bg-card); border: 1px solid var(--border-default); }
   .hc-trio { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: 100%; }
   .hc-trio .pc { min-height: 250px; }
@@ -496,7 +499,8 @@ const ShelfItem = ({ p, rank }) => {
 const HeroCarousel = ({ slides }) => {
   const n = slides.length
   const [idx, setIdx] = useState(0)
-  const [paused, setPaused] = useState(false)
+  const [paused, setPaused] = useState(false)      // jeda sementara saat hover atau fokus
+  const [stopped, setStopped] = useState(false)    // dihentikan lewat tombol
   const [dx, setDx] = useState(0)
   const [dragging, setDragging] = useState(false)
   const drag = useRef({ x: 0, y: 0, on: false, moved: false })
@@ -507,10 +511,10 @@ const HeroCarousel = ({ slides }) => {
   const go = (k) => setIdx(((k % n) + n) % n)
 
   useEffect(() => {
-    if (paused || reduce || n < 2) return
+    if (paused || stopped || reduce || n < 2) return
     const t = setInterval(() => setIdx((v) => (v + 1) % n), 6500)
     return () => clearInterval(t)
-  }, [paused, reduce, n])
+  }, [paused, stopped, reduce, n])
 
   const onDown = (e) => {
     if (n < 2) return
@@ -558,7 +562,7 @@ const HeroCarousel = ({ slides }) => {
         {slides.map((s, k) => (
           <div key={s.key} className="hc-slide" style={{ '--g': s.glow }}
             role="group" aria-roledescription="slide" aria-label={`${k + 1} dari ${n}`}
-            aria-hidden={k !== cur}>
+            inert={k !== cur}>
             <div className="hc-text">
               <span className="hc-tag"><i />{s.tag}</span>
               <h2 className="hc-title">{s.title}</h2>
@@ -585,6 +589,12 @@ const HeroCarousel = ({ slides }) => {
             <ChevronRight size={20} />
           </button>
           <div className="hc-dots">
+            {!reduce && (
+              <button type="button" className="hc-toggle" onClick={() => setStopped(v => !v)}
+                aria-label={stopped ? 'Putar slide otomatis' : 'Hentikan slide otomatis'}>
+                {stopped ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+              </button>
+            )}
             {slides.map((s, k) => (
               <button key={s.key} type="button" className="hc-dot" aria-label={`Ke slide ${k + 1}`}
                 aria-current={k === cur} onClick={() => go(k)} />
@@ -757,7 +767,8 @@ export default function HomePage() {
 
       {/* ===== HERO CAROUSEL ===== */}
       <style>{HOME_CSS}</style>
-      <section className="hc-wrap">
+      <h1 className="sr-only">Decant Temcy, parfum decant original ukuran 1, 3, 5, dan 10 ml</h1>
+      <section className="hc-wrap" aria-label="Sorotan">
         {loading ? <div className="hc-skel" /> : loadError
           ? <LoadError what="produk" onRetry={() => { setLoading(true); fetchData() }} />
           : <HeroCarousel slides={heroSlides} />}

@@ -81,7 +81,7 @@ export default function LoginPage() {
       `}</style>
 
       {/* Left Panel */}
-      <div className="login-left-panel auth-left" style={{
+      <main className="login-left-panel auth-left" style={{
         flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: '48px 32px', position: 'relative'
       }}>
@@ -115,12 +115,12 @@ export default function LoginPage() {
 
             {/* Email */}
             <div style={{ marginBottom: 16 }}>
-              <label style={{
+              <label htmlFor="login-email" style={{
                 display: 'block', fontSize: '0.65rem', fontWeight: 800,
                 letterSpacing: '0.01em', textTransform: 'none',
                 color: 'var(--text-muted)', marginBottom: 8
               }}>Email</label>
-              <input
+              <input id="login-email"
                 type="email" name="email"
                 value={form.email} onChange={handleChange}
                 placeholder="email@example.com"
@@ -132,13 +132,13 @@ export default function LoginPage() {
 
             {/* Password */}
             <div style={{ marginBottom: 20 }}>
-              <label style={{
+              <label htmlFor="login-password" style={{
                 display: 'block', fontSize: '0.65rem', fontWeight: 800,
                 letterSpacing: '0.01em', textTransform: 'none',
                 color: 'var(--text-muted)', marginBottom: 8
               }}>Password</label>
               <div style={{ position: 'relative' }}>
-                <input
+                <input id="login-password"
                   type={showPass ? 'text' : 'password'}
                   name="password"
                   value={form.password} onChange={handleChange}
@@ -149,8 +149,9 @@ export default function LoginPage() {
                   onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                 />
                 <button type="button" onClick={() => setShowPass(!showPass)}
+                  aria-label={showPass ? 'Sembunyikan password' : 'Tampilkan password'}
                   style={{
-                    position: 'absolute', right: 14, top: '50%',
+                    position: 'absolute', right: 2, width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', top: '50%',
                     transform: 'translateY(-50%)',
                     color: 'var(--text-muted)', cursor: 'pointer',
                     background: 'none', border: 'none'
@@ -265,7 +266,7 @@ export default function LoginPage() {
 
           </form>
         </div>
-      </div>
+      </main>
 
       <div className="auth-film" aria-hidden="false">
         <LoopVideo />

@@ -70,7 +70,7 @@ export default function RegisterPage() {
         }
       `}</style>
       {/* Left - Form */}
-      <div className="register-left-panel auth-left" style={{
+      <main className="register-left-panel auth-left" style={{
         flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: '48px 32px', position: 'relative', overflowY: 'auto'
       }}>
@@ -118,8 +118,8 @@ export default function RegisterPage() {
           {step === 1 && (
             <div>
               <div style={{ marginBottom: 14 }}>
-                <label style={labelStyle}>Nama Lengkap</label>
-                <input type="text" name="full_name" value={form.full_name}
+                <label htmlFor="reg-nama" style={labelStyle}>Nama Lengkap</label>
+                <input id="reg-nama" type="text" name="full_name" value={form.full_name}
                   onChange={handleChange} placeholder="Nama lengkap kamu"
                   required style={inputStyle}
                   onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
@@ -127,8 +127,8 @@ export default function RegisterPage() {
                 />
               </div>
               <div style={{ marginBottom: 14 }}>
-                <label style={labelStyle}>Email</label>
-                <input type="email" name="email" value={form.email}
+                <label htmlFor="reg-email" style={labelStyle}>Email</label>
+                <input id="reg-email" type="email" name="email" value={form.email}
                   onChange={handleChange} placeholder="email@example.com"
                   required style={inputStyle}
                   onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
@@ -136,10 +136,10 @@ export default function RegisterPage() {
                 />
               </div>
               <div style={{ marginBottom: 14 }}>
-                <label style={labelStyle}>
+                <label htmlFor="reg-hp" style={labelStyle}>
                   No. HP <span style={{ color: 'var(--text-muted)', fontWeight: 400, textTransform: 'none' }}>(opsional)</span>
                 </label>
-                <input type="tel" name="phone" value={form.phone}
+                <input id="reg-hp" type="tel" name="phone" value={form.phone}
                   onChange={handleChange} placeholder="08xxxxxxxxxx"
                   style={inputStyle}
                   onFocus={e => e.target.style.borderColor = 'var(--accent-red)'}
@@ -147,9 +147,9 @@ export default function RegisterPage() {
                 />
               </div>
               <div style={{ marginBottom: 28 }}>
-                <label style={labelStyle}>Password</label>
+                <label htmlFor="reg-password" style={labelStyle}>Password</label>
                 <div style={{ position: 'relative' }}>
-                  <input
+                  <input id="reg-password"
                     type={showPass ? 'text' : 'password'}
                     name="password" value={form.password}
                     onChange={handleChange} placeholder="Minimal 8 karakter"
@@ -158,8 +158,9 @@ export default function RegisterPage() {
                     onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
                   />
                   <button type="button" onClick={() => setShowPass(!showPass)}
+                  aria-label={showPass ? 'Sembunyikan password' : 'Tampilkan password'}
                     style={{
-                      position: 'absolute', right: 14, top: '50%',
+                      position: 'absolute', right: 2, width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', top: '50%',
                       transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer'
                     }}>
                     {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -337,7 +338,7 @@ export default function RegisterPage() {
             </div>
           )}
         </div>
-      </div>
+      </main>
 
       <div className="auth-film" aria-hidden="false">
         <LoopVideo />

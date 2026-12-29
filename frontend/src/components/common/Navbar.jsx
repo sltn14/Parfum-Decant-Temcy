@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Search, ShoppingCart, User, LogOut, ChevronDown, LogIn, X, Heart, MapPin, Clock, Menu } from 'lucide-react'
+import { Search, Smartphone, ShoppingCart, User, LogOut, ChevronDown, LogIn, X, Heart, MapPin, Clock, Menu } from 'lucide-react'
 import useAuthStore from '../../store/authStore'
 import useCartStore from '../../store/cartStore'
 import useSearchStore from '../../store/searchStore'
@@ -8,6 +8,7 @@ import api from '../../api/axios'
 import { API_URL } from '../../config/env'
 import NotificationBell from './NotificationBell'
 import ThemeToggle from './ThemeToggle'
+import { MOBILE_APP_ENABLED, APP_PATH } from '../../config/mobileApp'
 
 export default function Navbar() {
   const { user, isAuthenticated, clearAuth } = useAuthStore()
@@ -269,7 +270,7 @@ export default function Navbar() {
               <div ref={dropdownRef} style={{ position: 'relative' }}>
                 <button
                   onClick={() => setDropdownOpen(prev => !prev)}
-                  aria-label="Menu akun" aria-expanded={dropdownOpen}
+                  aria-label={`Menu akun ${getInitials(user?.full_name)}`} aria-expanded={dropdownOpen}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 8,
                     padding: '7px 12px 7px 7px', minHeight: 44,
@@ -279,7 +280,7 @@ export default function Navbar() {
                     cursor: 'pointer', transition: 'all 0.2s ease'
                   }}>
                   {getAvatarSrc() ? (
-                    <img src={getAvatarSrc()} alt="Avatar" width={28} height={28}
+                    <img src={getAvatarSrc()} alt="" width={28} height={28}
                       style={{ width: 28, height: 28, borderRadius: '50%', objectFit: 'cover', border: '1px solid var(--accent-red)' }}
                     />
                   ) : (
@@ -320,7 +321,8 @@ export default function Navbar() {
                     {[
                       { to: '/profile', icon: <User size={13} />, label: 'Profil Saya' },
                       { to: '/orders', icon: <ShoppingCart size={13} />, label: 'Pesanan Saya' },
-                      { to: '/favorites', icon: <Heart size={13} />, label: 'Favorit Saya' }
+                      { to: '/favorites', icon: <Heart size={13} />, label: 'Favorit Saya' },
+                      ...(MOBILE_APP_ENABLED ? [{ to: APP_PATH, icon: <Smartphone size={13} />, label: 'Aplikasi Android' }] : [])
                     ].map(({ to, icon, label }) => (
                       <Link key={to} to={to} onClick={() => setDropdownOpen(false)}
                         style={{
@@ -496,7 +498,8 @@ export default function Navbar() {
               {[
                 { to: '/', label: 'Beranda' },
                 { to: '/catalog', label: 'Katalog' },
-                { to: '/chatbot', label: 'Konsultasi' }
+                { to: '/chatbot', label: 'Konsultasi' },
+                ...(MOBILE_APP_ENABLED ? [{ to: APP_PATH, label: 'Aplikasi Android' }] : [])
               ].map(({ to, label }) => (
                 <Link key={to} to={to}
                   onClick={() => setMobileMenuOpen(false)}

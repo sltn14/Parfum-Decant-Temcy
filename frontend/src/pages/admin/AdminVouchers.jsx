@@ -212,7 +212,7 @@ export default function AdminVouchers() {
                     padding: '3px 10px', borderRadius: 'var(--radius-xs)',
                     fontSize: '0.62rem', fontWeight: 800,
                     background: v.is_active ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)',
-                    color: v.is_active ? '#22c55e' : '#ef4444'
+                    color: v.is_active ? 'var(--c-ok)' : 'var(--c-err)'
                   }}>
                     {v.is_active ? 'AKTIF' : 'Nonaktif'}
                   </span>

@@ -18,7 +18,7 @@ KOLOM_TEKS = [
 ]
 # kolom tambahan untuk product card (cost_price_per_ml sengaja TIDAK diambil: data internal)
 KOLOM_TEKS_EKSTRA = ["concentration", "inspirator", "longevity_display", "pros", "cons", "image_filename"]
-KOLOM_ANGKA_EKSTRA = ["longevity_hours", "price_1ml", "price_2ml", "price_3ml", "price_5ml", "stock_ml",
+KOLOM_ANGKA_EKSTRA = ["longevity_hours", "price_1ml", "price_2ml", "price_3ml", "price_5ml", "price_10ml", "stock_ml",
                       "sold_count"]
 KOLOM_SEMUA = KOLOM_RELEVAN + KOLOM_TEKS_EKSTRA + KOLOM_ANGKA_EKSTRA
 
@@ -45,6 +45,7 @@ ALIAS = {
     "cons": ["cons", "kekurangan"],
     "price_1ml": ["price_1ml"], "price_2ml": ["price_2ml"],
     "price_3ml": ["price_3ml"], "price_5ml": ["price_5ml"],
+    "price_10ml": ["price_10ml"],
     "stock_ml": ["stock_ml", "stok_ml", "stock", "stok"],
     "sold_count": ["sold_count", "terjual"],
     "image_filename": ["image_filename", "image", "gambar", "foto"],

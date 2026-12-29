@@ -153,7 +153,7 @@ export default function SysAdminConfig() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             {smtpResult && (
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: smtpResult.ok ? '#22c55e' : '#ef4444', display: 'flex', alignItems: 'center', gap: 4 }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: smtpResult.ok ? 'var(--c-ok)' : 'var(--c-err)', display: 'flex', alignItems: 'center', gap: 4 }}>
                 {smtpResult.ok ? <Wifi size={13} /> : <WifiOff size={13} />}
                 {smtpResult.ok ? 'ONLINE' : 'OFFLINE'}
               </span>
@@ -208,8 +208,8 @@ export default function SysAdminConfig() {
                 onFocus={e => e.target.style.borderColor = '#F02E29'}
                 onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
               />
-              <button type="button" onClick={() => toggleShowPass('SMTP_PASS')}
-                style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
+              <button type="button" onClick={() => toggleShowPass('SMTP_PASS')} aria-label={showPass.SMTP_PASS ? 'Sembunyikan nilai' : 'Tampilkan nilai'}
+                style={{ position: 'absolute', right: 2, width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
                 {showPass.SMTP_PASS ? <EyeOff size={15} /> : <Eye size={15} />}
               </button>
             </div>
@@ -248,8 +248,8 @@ export default function SysAdminConfig() {
                 onFocus={e => e.target.style.borderColor = '#F02E29'}
                 onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
               />
-              <button type="button" onClick={() => toggleShowPass('GOOGLE_CLIENT_SECRET')}
-                style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
+              <button type="button" onClick={() => toggleShowPass('GOOGLE_CLIENT_SECRET')} aria-label={showPass.GOOGLE_CLIENT_SECRET ? 'Sembunyikan nilai' : 'Tampilkan nilai'}
+                style={{ position: 'absolute', right: 2, width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
                 {showPass.GOOGLE_CLIENT_SECRET ? <EyeOff size={15} /> : <Eye size={15} />}
               </button>
             </div>
@@ -271,7 +271,7 @@ export default function SysAdminConfig() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             {aiResult && (
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: aiResult.ok ? '#22c55e' : '#ef4444', display: 'flex', alignItems: 'center', gap: 4 }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: aiResult.ok ? 'var(--c-ok)' : 'var(--c-err)', display: 'flex', alignItems: 'center', gap: 4 }}>
                 {aiResult.ok ? <Wifi size={13} /> : <WifiOff size={13} />}
                 {aiResult.ok ? 'ONLINE' : 'OFFLINE'}
               </span>
@@ -290,7 +290,7 @@ export default function SysAdminConfig() {
         </div>
 
         {aiResult && (
-          <div style={{ marginBottom: 14, fontSize: '0.78rem', fontWeight: 600, color: aiResult.ok ? '#22c55e' : '#ef4444' }}>
+          <div style={{ marginBottom: 14, fontSize: '0.78rem', fontWeight: 600, color: aiResult.ok ? 'var(--c-ok)' : 'var(--c-err)' }}>
             {aiResult.message}
           </div>
         )}
@@ -314,8 +314,8 @@ export default function SysAdminConfig() {
                 onFocus={e => e.target.style.borderColor = '#F02E29'}
                 onBlur={e => e.target.style.borderColor = 'var(--border-input)'}
               />
-              <button type="button" onClick={() => toggleShowPass('CHATBOT_API_KEY')}
-                style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
+              <button type="button" onClick={() => toggleShowPass('CHATBOT_API_KEY')} aria-label={showPass.CHATBOT_API_KEY ? 'Sembunyikan nilai' : 'Tampilkan nilai'}
+                style={{ position: 'absolute', right: 2, width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none' }}>
                 {showPass.CHATBOT_API_KEY ? <EyeOff size={15} /> : <Eye size={15} />}
               </button>
             </div>

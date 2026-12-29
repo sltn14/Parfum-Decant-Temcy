@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:18-alpine   # sama dengan server
         env:
           POSTGRES_DB: decant_temcy
           POSTGRES_USER: postgres
@@ -71,4 +71,16 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      - run: npm run lint
       - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # .env.example hanya berisi nama variabel, cukup untuk memeriksa susunan compose dan build image
+      - run: cp backend/.env.example backend/.env
+      - run: docker compose --env-file backend/.env config --quiet
+      - run: docker compose -f docker-compose.prod.yml --env-file backend/.env config --quiet
+      - run: docker compose -f docker-compose.prod.yml --env-file backend/.env build backend web
+      - run: for f in scripts/*.sh; do bash -n "$f"; done

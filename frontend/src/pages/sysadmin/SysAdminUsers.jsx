@@ -202,7 +202,7 @@ export default function SysAdminUsers() {
         .sysusers-h1 { font-weight: 900; font-size: 1.8rem; letter-spacing: -0.02em; text-transform: uppercase; margin: 0; }
         .sysusers-add-btn {
           display: flex; align-items: center; gap: 8px;
-          padding: 11px 20px; background: #F02E29; color: white;
+          padding: 11px 20px; background: var(--accent-red-solid); color: white;
           border-radius: var(--radius-sm); font-weight: 800;
           font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
           border: none; cursor: pointer; box-shadow: 0 4px 14px rgba(240,46,41,0.3);
@@ -338,7 +338,7 @@ export default function SysAdminUsers() {
                       padding: '3px 10px', borderRadius: 'var(--radius-xs)',
                       fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.01em',
                       background: user.is_active ? 'rgba(34,197,94,0.08)' : 'rgba(239,68,68,0.08)',
-                      color: user.is_active ? '#22c55e' : '#ef4444',
+                      color: user.is_active ? 'var(--c-ok)' : 'var(--c-err)',
                       border: `1px solid ${user.is_active ? 'rgba(34,197,94,0.15)' : 'rgba(239,68,68,0.15)'}`
                     }}>{user.is_active ? 'AKTIF' : 'Nonaktif'}</span>
                   </td>
@@ -390,7 +390,7 @@ export default function SysAdminUsers() {
                           background: user.is_active ? 'rgba(239,68,68,0.08)' : 'rgba(34,197,94,0.08)',
                           border: `1px solid ${user.is_active ? 'rgba(239,68,68,0.2)' : 'rgba(34,197,94,0.2)'}`,
                           borderRadius: 'var(--radius-xs)',
-                          color: user.is_active ? '#ef4444' : '#22c55e',
+                          color: user.is_active ? 'var(--c-err)' : 'var(--c-ok)',
                           cursor: isSelf ? 'not-allowed' : 'pointer', fontSize: '0.62rem', fontWeight: 800, transition: 'all 0.15s ease'
                         }}>
                         {user.is_active ? <><UserX size={10} /> NONAKTIF</> : <><UserCheck size={10} /> AKTIFKAN</>}
@@ -591,7 +591,7 @@ export default function SysAdminUsers() {
               background: toggleTarget?.is_active ? 'rgba(239,68,68,0.1)' : 'rgba(34,197,94,0.1)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               margin: '0 auto 16px', fontSize: '1.4rem',
-              color: toggleTarget?.is_active ? '#ef4444' : '#22c55e', fontWeight: 900
+              color: toggleTarget?.is_active ? 'var(--c-err)' : 'var(--c-ok)', fontWeight: 900
             }}>!</div>
             <h3 style={{ fontWeight: 900, fontSize: '0.95rem', textTransform: 'none', marginBottom: 8 }}>
               {toggleTarget?.is_active ? 'NONAKTIFKAN AKUN?' : 'AKTIFKAN AKUN?'}

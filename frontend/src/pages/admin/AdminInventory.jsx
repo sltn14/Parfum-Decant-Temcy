@@ -281,7 +281,7 @@ export default function AdminInventory() {
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ background: 'var(--bg-elevated)', borderBottom: '1px solid var(--border-default)' }}>
-              {['', 'Produk', 'HPP/ml', 'Stok', 'Status', 'Update Stok', ''].map((h, i) => (
+              {['Foto', 'Produk', 'HPP/ml', 'Stok', 'Status', 'Update stok', 'Aksi'].map((h, i) => (
                 <th key={i} style={{
                   padding: '12px 16px', textAlign: 'left',
                   fontSize: '0.65rem', fontWeight: 700,
@@ -388,7 +388,7 @@ export default function AdminInventory() {
                       const barColor = ml <= 0 ? '#ef4444' : ml <= STOCK_MIN_ML ? '#f59e0b' : '#22c55e'
                       return (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                          <div style={{ fontSize: '0.95rem', fontWeight: 800, color: ml <= 0 ? '#ef4444' : 'var(--text-primary)' }}>
+                          <div style={{ fontSize: '0.95rem', fontWeight: 800, color: ml <= 0 ? 'var(--c-err)' : 'var(--text-primary)' }}>
                             {ml} <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700 }}>ml</span>
                           </div>
                           <div style={{ height: 4, borderRadius: 2, background: 'var(--bg-elevated)', overflow: 'hidden', maxWidth: 110 }}>

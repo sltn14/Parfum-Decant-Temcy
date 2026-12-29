@@ -353,10 +353,10 @@ export default function AdminAIInsight() {
           }}>
             <Lightbulb size={28} style={{ color: 'var(--accent-red-text)' }} />
           </div>
-          <h3 style={{
+          <h2 style={{
             fontWeight: 900, fontSize: '1rem',
             textTransform: 'none', letterSpacing: '-0.01em', marginBottom: 10
-          }}>Belum ada insight</h3>
+          }}>Belum ada insight</h2>
           <p style={{
             color: 'var(--text-muted)', fontSize: '0.85rem',
             lineHeight: 1.8, marginBottom: 28, fontWeight: 400, maxWidth: 400, margin: '0 auto 28px'

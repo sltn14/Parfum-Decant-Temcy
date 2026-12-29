@@ -24,10 +24,10 @@ const StockMlBar = ({ stockMl, stockMlInitial, compact = false }) => {
   const initial = parseFloat(stockMlInitial) || parseFloat(stockMl) || 0
   const pct = initial > 0 ? Math.min(100, (current / initial) * 100) : (current > 0 ? 100 : 0)
 
-  let barColor = '#22c55e'
+  let barColor = 'var(--c-ok)'
   let label = 'AMAN'
-  if (pct <= 20) { barColor = '#ef4444'; label = 'KRITIS' }
-  else if (pct <= 40) { barColor = '#f59e0b'; label = 'MENIPIS' }
+  if (pct <= 20) { barColor = 'var(--c-err)'; label = 'KRITIS' }
+  else if (pct <= 40) { barColor = 'var(--c-warn)'; label = 'MENIPIS' }
 
   if (compact) {
     return (
@@ -54,8 +54,8 @@ const StockMlBar = ({ stockMl, stockMlInitial, compact = false }) => {
           <span className="stock-ml-full-value" style={{ color: barColor }}>{current} ml tersisa</span>
         </div>
         <span className="stock-ml-full-badge" style={{
-          background: `${barColor}18`,
-          border: `1px solid ${barColor}30`,
+          background: `color-mix(in srgb, ${barColor} 10%, transparent)`,
+          border: `1px solid color-mix(in srgb, ${barColor} 25%, transparent)`,
           color: barColor
         }}>{label}</span>
       </div>
@@ -610,7 +610,7 @@ export default function AdminProducts() {
                     padding: '3px 10px', borderRadius: 'var(--radius-xs)',
                     fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.01em',
                     background: product.is_active ? 'rgba(34,197,94,0.08)' : 'rgba(239,68,68,0.08)',
-                    color: product.is_active ? '#22c55e' : '#ef4444',
+                    color: product.is_active ? 'var(--c-ok)' : 'var(--c-err)',
                     border: `1px solid ${product.is_active ? 'rgba(34,197,94,0.15)' : 'rgba(239,68,68,0.15)'}`
                   }}>
                     {product.is_active ? 'AKTIF' : 'Nonaktif'}

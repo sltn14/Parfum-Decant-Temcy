@@ -337,7 +337,7 @@ export default function AdminDashboard() {
                         {config.label}
                       </span>
                       <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>
-                        {count} <span style={{ opacity: 0.5 }}>({pct}%)</span>
+                        {count} ({pct}%)
                       </span>
                     </div>
                     <div style={{

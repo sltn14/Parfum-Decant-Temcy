@@ -26,6 +26,7 @@ STOP_NAMA = {"de", "du", "la", "le", "les", "the", "of", "eau", "edp", "edt", "p
 FILLER_NAMA = {"ny", "nya", "sih", "nih", "kakak", "min", "mincy", "bisa", "tolong", "carikan", "cariin",
                "rekomendasi", "rekomendasikan", "wangi", "aroma", "produk", "yang", "dari", "apa", "ada"}
 
+UKURAN_JUAL = ("1ml", "3ml", "5ml", "10ml")   # 2 ml sudah tidak dijual
 BOBOT_POSISI = [1.0, 0.85, 0.7, 0.55, 0.45]   # accord pertama paling dominan
 MIN_SKOR = 0.22          # di bawah ini dianggap tidak cocok
 MIN_KOMPONEN = 0.35      # tiap karakter aroma yang diminta harus minimal terpenuhi sebesar ini
@@ -268,8 +269,8 @@ class Recommender:
 
     def info_harga(self, i: int) -> Dict:
         r = self.df.loc[i]
-        harga = {u: int(_angka(r[f"price_{u}"])) for u in ("1ml", "2ml", "3ml", "5ml")
-                 if _angka(r[f"price_{u}"]) is not None}
+        harga = {u: int(_angka(r[f"price_{u}"])) for u in UKURAN_JUAL
+                 if _angka(r[f"price_{u}"])}
         stok = self.stok[i]
         return {"nama": f"{r['product_name']} ({r['brand']})", "harga": harga, "stok": stok,
                 "kartu": self._kartu(i)}
@@ -333,8 +334,8 @@ class Recommender:
     # ------------------------------------------------------------------
     def _kartu(self, i: int, skor: Optional[float] = None, alasan: Optional[str] = None) -> Dict:
         r = self.df.loc[i]
-        harga = {u: int(_angka(r[f"price_{u}"])) for u in ("1ml", "2ml", "3ml", "5ml")
-                 if _angka(r[f"price_{u}"]) is not None}
+        harga = {u: int(_angka(r[f"price_{u}"])) for u in UKURAN_JUAL
+                 if _angka(r[f"price_{u}"])}
         foto = str(r["image_filename"]).strip()
         pid = int(r["product_id"])
         stok = self.stok[i]

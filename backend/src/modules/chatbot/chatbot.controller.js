@@ -2,7 +2,8 @@ const { GoogleGenAI } = require('@google/genai');
 const Product = require('../products/product.model');
 
 const { getConfig } = require('../../utils/systemConfig');
-const { getAiTeamConfig, callAiTeamChat, enrichRecommendations, aiTeamSessionId, resetAiTeamSession } = require('./aiTeamClient');
+const { getAiTeamConfig, callAiTeamChat, enrichRecommendations, aiTeamSessionId, resetAiTeamSession, PRODUCT_CARD_FIELDS } = require('./aiTeamClient');
+const webLookup = require('./webLookup');
 
 const MAX_MESSAGE_LENGTH = 1000;
 // AI Insight admin mengirim prompt analisis berisi data penjualan (>1000 karakter), jadi admin diberi batas lebih longgar
@@ -60,6 +61,15 @@ const interactionText = (interaction) => {
     .join('\n');
 };
 
+// Sumber dan saran pencarian dari jawaban yang memakai Google Search
+const readGrounding = (response) => {
+  const meta = response?.candidates?.[0]?.groundingMetadata;
+  return {
+    sources: (meta?.groundingChunks || []).map(c => ({ title: c.web?.title, url: c.web?.uri })).filter(s => s.url),
+    searchHtml: meta?.searchEntryPoint?.renderedContent || null
+  };
+};
+
 // Satu pintu pemanggilan Gemini untuk chatbot dan tes koneksi sysadmin.
 // Mencoba model utama, lalu model cadangan bila errornya sementara (503/429/timeout/404).
 // Error lain (mis. 400 argumen salah) langsung dilempar karena model lain pun akan menolaknya.
@@ -81,7 +91,7 @@ const generateText = async (ai, { prompt, systemInstruction, maxOutputTokens = G
             generation_config: { max_output_tokens: maxOutputTokens, thinking_level: GEMINI_THINKING_LEVEL },
             store: false
           }), timeoutMs);
-          return { text: interactionText(interaction), model };
+          return { text: interactionText(interaction), model, ...(useSearch ? { grounding: null } : {}) };
         }
         const response = await withTimeout(ai.models.generateContent({
           model,
@@ -92,7 +102,7 @@ const generateText = async (ai, { prompt, systemInstruction, maxOutputTokens = G
             maxOutputTokens
           }
         }), timeoutMs);
-        return { text: response.text || '', model };
+        return { text: response.text || '', model, ...(useSearch ? { grounding: readGrounding(response) } : {}) };
       } catch (err) {
         lastErr = err;
         if (!isRetryable(err)) throw err;
@@ -302,6 +312,28 @@ const chat = async (req, res) => {
       if (aiTeam) {
         try {
           const out = await callAiTeamChat({ ...aiTeam, sessionId: aiTeamSessionId(key), message: message.trim() });
+
+          // Parfum yang tidak dikenal Mincy: cari di web bila diaktifkan. Gagal = jawaban jujur Mincy tetap dipakai.
+          if (out.unknownPerfume && req.body.supports_web === true && webLookup.enabled()) {
+            try {
+              const { Op } = require('sequelize');
+              const catalog = (await Product.findAll({
+                where: { is_active: true, stock_ml: { [Op.gt]: 0 } },
+                attributes: PRODUCT_CARD_FIELDS, limit: 150, order: [['sold_count', 'DESC']]
+              })).map(p => p.toJSON());
+              const found = await webLookup.lookupPerfume({
+                userId: req.user.user_id, name: out.unknownPerfume, message: message.trim(), products: catalog,
+                systemInstruction: SYSTEM_INSTRUCTION + CUSTOMER_STYLE_RULE,
+                generate: async (options) => generateText(await getAI(), { ...options, mode: 'generate' })
+              });
+              if (found) {
+                return res.status(200).json({ ...found, reply: plainText(found.reply), suggestions: out.suggestions, source: 'web' });
+              }
+            } catch (webErr) {
+              console.warn(`Pencarian web gagal (${webErr?.status || webErr?.code || webErr?.message}), memakai jawaban Mincy`);
+            }
+          }
+
           let products = [];
           try {
             products = await enrichRecommendations(out.recommendations, Product);

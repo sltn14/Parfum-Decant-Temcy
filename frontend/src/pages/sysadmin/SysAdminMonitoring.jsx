@@ -62,8 +62,8 @@ export default function SysAdminMonitoring() {
   }
 
   const getStatusColor = (s) => {
-    if (s === 'online') return '#22c55e'
-    if (s === 'offline') return '#ef4444'
+    if (s === 'online') return 'var(--c-ok)'
+    if (s === 'offline') return 'var(--c-err)'
     return '#f59e0b'
   }
 

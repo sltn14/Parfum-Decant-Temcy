@@ -357,7 +357,7 @@ export default function OrdersPage() {
                       ? (config ? config.border : 'rgba(240,46,41,0.3)')
                       : 'var(--border-default)'}`,
                     color: isActive
-                      ? (config ? config.color : 'var(--accent-red)')
+                      ? (config ? config.color : 'var(--accent-red-text)')
                       : 'var(--text-muted)',
                   }}>
                   {label}

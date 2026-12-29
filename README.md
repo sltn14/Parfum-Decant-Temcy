@@ -43,7 +43,54 @@ Memakai `docker-compose.prod.yml` dan `deploy/nginx.prod.conf.template` (HTTPS L
 docker compose -f docker-compose.prod.yml --env-file backend/.env up -d --build
 ```
 
-Sertifikat diambil dulu dengan certbot di host (`certbot certonly --standalone -d DOMAIN`) sebelum stack dijalankan.
+Sertifikat pertama diambil dengan certbot di host (`certbot certonly --standalone -d DOMAIN`) sebelum stack dijalankan.
+Setelah stack jalan, lakukan sekali saja langkah berikut dari folder repo di server (ganti `DOMAIN` dan `EMAIL`).
+
+1. Pindahkan perpanjangan sertifikat ke webroot, karena port 80 sekarang dipakai Nginx:
+
+   ```bash
+   sudo certbot certonly --webroot -w /var/www/certbot -d DOMAIN --force-renewal \
+     --deploy-hook "docker compose -f $PWD/docker-compose.prod.yml --env-file $PWD/backend/.env exec -T web nginx -s reload"
+   sudo certbot renew --dry-run
+   ```
+
+2. Buat akun Administrator Sistem pertama (kata sandi diketik, tidak masuk riwayat shell):
+
+   ```bash
+   read -rsp "Kata sandi sysadmin: " SYSADMIN_PASSWORD; export SYSADMIN_PASSWORD
+   docker compose -f docker-compose.prod.yml --env-file backend/.env exec -T \
+     -e SYSADMIN_EMAIL=EMAIL -e SYSADMIN_PASSWORD backend node scripts/create_sysadmin.js
+   unset SYSADMIN_PASSWORD
+   ```
+
+3. Buat akun responden SUS (nama database harus memuat `demo` atau `test`), lalu ambil CSV kredensialnya:
+
+   ```bash
+   docker compose -f docker-compose.prod.yml --env-file backend/.env exec -T \
+     -e ALLOW_RESPONDEN_DATA=true -e RESP_CSV=/tmp/resp.csv backend node scripts/create_respondent_accounts.js
+   (umask 077; docker compose -f docker-compose.prod.yml --env-file backend/.env exec -T backend cat /tmp/resp.csv > ~/resp_kredensial.csv)
+   docker compose -f docker-compose.prod.yml --env-file backend/.env exec -T backend rm /tmp/resp.csv
+   ```
+
+   Menjalankan ulang skrip ini mengganti semua kata sandi responden.
+
+### Cadangan dan pemantauan
+
+Service `backup` mencadangkan database dan gambar unggahan ke `./backups` setiap hari pukul 02:00 WIB (14 salinan terakhir).
+Uji pemulihannya ke database sementara:
+
+```bash
+docker compose -f docker-compose.prod.yml --env-file backend/.env exec backup bash /scripts/restore_test.sh
+```
+
+Berkas cadangan masih satu disk dengan server dan berisi data pengguna, jadi salin berkala ke tempat lain yang aman.
+Untuk pemberitahuan saat situs mati, daftarkan `https://DOMAIN/api/health` di layanan pemantau uptime.
+
+### Sesi SUS
+
+Untuk sesi SUS di satu WiFi, isi `AUTH_RATE_LIMIT_MAX=100` di `backend/.env`, lalu jalankan `up -d backend`. Kosongkan lagi setelah sesi selesai.
+
+Gambar produk bawaan ikut di image backend dan disalin ke volume `uploads` hanya saat volume itu pertama kali dibuat.
 Database, backend, dan chatbot tidak dibuka ke internet.
 
 ## Variabel lingkungan
@@ -62,7 +109,7 @@ npm test
 ```
 
 CI GitHub Actions (`.github/workflows/ci.yml`) menjalankan tes yang sama dan gagal bila ada tes yang dilewati.
-Tes chatbot ada di `chatbot-api/tests/`.
+Tes chatbot ada di `chatbot-api/tests/`. Tes alur lewat browser ada di `e2e/`.
 
 ## Dokumentasi lain
 

@@ -1,11 +1,14 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import AppToaster from './components/common/AppToaster'
 import ModalBehavior from './components/common/ModalBehavior'
 import CapsLockHint from './components/common/CapsLockHint'
 import ErrorBoundary from './components/common/ErrorBoundary'
+import PageTitle from './components/common/PageTitle'
 import PrivacyPage from './pages/legal/PrivacyPage'
 import TermsPage from './pages/legal/TermsPage'
 import useAuthStore from './store/authStore'
+import { MOBILE_APP_ENABLED } from './config/mobileApp'
 
 // Auth Pages
 import LoginPage from './pages/auth/LoginPage'
@@ -53,6 +56,9 @@ import SysAdminLayout from './components/layout/SysAdminLayout'
 // Not Found
 import NotFoundPage from './pages/NotFoundPage'
 
+// Dimuat terpisah: jarang dibuka dan membawa pembuat kode QR
+const AppPage = lazy(() => import('./pages/customer/AppPage'))
+
 // Route Guards
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated } = useAuthStore()
@@ -89,6 +95,7 @@ function RouteBoundary({ children }) {
 function App() {
   return (
     <>
+    <PageTitle />
     <AppToaster />
     <ModalBehavior />
     <CapsLockHint />
@@ -106,6 +113,7 @@ function App() {
         {/* Halaman hukum: terbuka untuk semua pengunjung */}
         <Route path="terms" element={<TermsPage />} />
         <Route path="privacy" element={<PrivacyPage />} />
+        {MOBILE_APP_ENABLED && <Route path="aplikasi" element={<Suspense fallback={null}><AppPage /></Suspense>} />}
         <Route index element={<CustomerOnlyRoute><HomePage /></CustomerOnlyRoute>} />
         <Route path="catalog" element={<CustomerOnlyRoute><CatalogPage /></CustomerOnlyRoute>} />
         <Route path="product/:id" element={<CustomerOnlyRoute><ProductDetailPage /></CustomerOnlyRoute>} />

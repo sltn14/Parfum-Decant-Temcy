@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import useAuthStore from '../../store/authStore'
 import toast from 'react-hot-toast'
@@ -9,11 +9,15 @@ export default function GoogleCallbackPage() {
   const [searchParams] = useSearchParams()
   const { setAuth, clearAuth } = useAuthStore()
 
+  const started = useRef(false)
+
   useEffect(() => {
-    const token = searchParams.get('token')
+    if (started.current) return // kode hanya bisa dipakai sekali
+    started.current = true
+    const code = searchParams.get('code')
     const error = searchParams.get('error')
 
-    if (error || !token) {
+    if (error || !code) {
       toast.error('Login dengan Google gagal')
       navigate('/login')
       return
@@ -24,14 +28,18 @@ export default function GoogleCallbackPage() {
         clearAuth()
 
         const response = await fetch(
-          `${API_BASE}/auth/me`,
-          { headers: { Authorization: `Bearer ${token}` } }
+          `${API_BASE}/auth/google/exchange`,
+          {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code })
+          }
         )
 
         if (!response.ok) throw new Error('Failed')
 
-        const data = await response.json()
-        const user = data.user
+        const { user, token } = await response.json()
 
         // Google login selalu pakai remember me
         setAuth(user, token, true)
@@ -42,7 +50,7 @@ export default function GoogleCallbackPage() {
           window.location.href = user.role === 'admin' ? '/admin' : user.role === 'sysadmin' ? '/sysadmin' : '/'
         }, 300)
 
-      } catch (err) {
+      } catch {
         toast.error('Gagal login dengan Google')
         navigate('/login')
       }

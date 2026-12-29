@@ -43,4 +43,5 @@ class ChatResponse(BaseModel):
     reply: str
     recommendations: Optional[List[Recommendation]] = None
     suggestions: Optional[List[str]] = None      # opsi cepat (quick reply) untuk tombol di UI
+    unknown_perfume: Optional[str] = None        # parfum yang disebut user tetapi datanya tidak dimiliki Mincy
     preferences: Optional[Dict[str, Any]] = None  # ringkasan preferensi yang Mincy pahami

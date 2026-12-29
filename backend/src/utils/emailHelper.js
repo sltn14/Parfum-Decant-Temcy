@@ -1,5 +1,6 @@
 const nodemailer = require('nodemailer');
 const { getConfig } = require('./systemConfig');
+const { clientUrl: primaryClientUrl } = require('../config/clientUrl');
 
 const formatRupiah = (num) =>
   new Intl.NumberFormat('id-ID', {
@@ -87,7 +88,7 @@ const sendOrderEmail = async (order, status, userEmail, userName) => {
     </tr>
   `).join('') || `<tr><td colspan="2" style="padding:12px 0;color:#9ca3af;font-size:14px;">—</td></tr>`;
 
-  const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+  const clientUrl = primaryClientUrl();
   const smtpUser = await getConfig('SMTP_USER');
 
   const html = `<!DOCTYPE html>

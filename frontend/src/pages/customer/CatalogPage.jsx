@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useSearchParams, useNavigate } from 'react-router-dom'
 import { Search, X, Heart } from 'lucide-react'
 import LoadError from '../../components/common/LoadError'
-import Dropdown, { MultiSelect } from '../../components/common/Dropdown'
+import Dropdown, { MultiSelect, PriceRange } from '../../components/common/Dropdown'
 import api from '../../api/axios'
 import toast from 'react-hot-toast'
 import useSearchStore from '../../store/searchStore'
@@ -243,6 +243,7 @@ export default function CatalogPage() {
   const [filters, setFilters] = useState({
     search: searchParams.get('search') || query || '',
     gender: '', concentration: '', main_accords: searchParams.get('main_accords') || '',
+    min_price: '', max_price: '',
     sort: searchParams.get('sort') || ''
   })
   const [accords, setAccords] = useState([])
@@ -272,6 +273,8 @@ export default function CatalogPage() {
       if (filters.gender) params.set('gender', filters.gender)
       if (filters.concentration) params.set('concentration', filters.concentration)
       if (filters.main_accords) params.set('main_accords', filters.main_accords)
+      if (filters.min_price) params.set('min_price', filters.min_price)
+      if (filters.max_price) params.set('max_price', filters.max_price)
       if (filters.sort) params.set('sort', filters.sort)
       params.set('page', page)
       params.set('limit', 15)
@@ -289,11 +292,11 @@ export default function CatalogPage() {
   }
 
   const clearFilters = () => {
-    setFilters({ search: '', gender: '', concentration: '', main_accords: '', sort: '' })
+    setFilters({ search: '', gender: '', concentration: '', main_accords: '', min_price: '', max_price: '', sort: '' })
     setPage(1)
   }
 
-  const hasFilters = filters.gender || filters.concentration || filters.main_accords || filters.sort || filters.search
+  const hasFilters = filters.gender || filters.concentration || filters.main_accords || filters.min_price || filters.max_price || filters.sort || filters.search
   const selectedAccords = filters.main_accords ? filters.main_accords.split(',').map(a => a.trim()).filter(Boolean) : []
   const setSelectedAccords = (list) => handleFilterChange('main_accords', list.join(','))
   const activeFilterCount = [filters.gender, filters.concentration, filters.main_accords, filters.sort].filter(Boolean).length
@@ -307,6 +310,9 @@ export default function CatalogPage() {
           .catalog-filter-bar { gap: 8px !important; }
           .catalog-filter-bar .dd-btn { font-size: 0.78rem !important; padding: 9px 11px !important; }
           .catalog-h1 { font-size: 1.4rem !important; }
+          .catalog-pages { flex-wrap: wrap; }
+          .catalog-pages-num { order: -1; flex-basis: 100%; justify-content: center; margin-bottom: 4px; }
+          .catalog-pages button { min-width: 44px; min-height: 44px; }
           .catalog-product-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
           .catalog-product-grid .product-card-brand { font-size: 0.55rem !important; }
           .catalog-product-grid .product-card-name { font-size: 0.8rem !important; }
@@ -341,7 +347,7 @@ export default function CatalogPage() {
             }}>
               Katalog Parfum
             </h1>
-            <div style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+            <div style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }} role="status">
               <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{total}</span> produk
               {filters.search && <span> · "<span style={{ color: 'var(--accent-red-text)' }}>{filters.search}</span>"</span>}
             </div>
@@ -363,12 +369,12 @@ export default function CatalogPage() {
             padding: '11px 16px',
             transition: 'border-color 0.2s ease'
           }}
-            onFocusCapture={e => e.currentTarget.style.borderColor = 'rgba(200,16,46,0.4)'}
+            onFocusCapture={e => e.currentTarget.style.borderColor = 'var(--accent-red)'}
             onBlurCapture={e => e.currentTarget.style.borderColor = 'var(--border-default)'}
           >
             <Search size={16} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
             <input
-              type="text" placeholder="Cari parfum, brand, aroma..."
+              type="text" placeholder="Cari parfum, brand, aroma..." aria-label="Cari parfum"
               value={filters.search}
               onChange={e => handleFilterChange('search', e.target.value)}
               style={{
@@ -378,7 +384,7 @@ export default function CatalogPage() {
               }}
             />
             {filters.search && (
-              <button onClick={() => handleFilterChange('search', '')}
+              <button type="button" aria-label="Hapus pencarian" onClick={() => handleFilterChange('search', '')}
                 style={{ color: 'var(--text-muted)', flexShrink: 0 }}>
                 <X size={14} />
               </button>
@@ -402,6 +408,9 @@ export default function CatalogPage() {
             <MultiSelect label="Aroma" options={accords} values={selectedAccords}
               onChange={setSelectedAccords} searchPlaceholder="Cari aroma..." />
           )}
+          <PriceRange label="Harga" align="right" min={filters.min_price} max={filters.max_price}
+            note="Berdasarkan harga ukuran 1 ml."
+            onApply={({ min, max }) => { setFilters(prev => ({ ...prev, min_price: min, max_price: max })); setPage(1) }} />
           <Dropdown label="Urutkan" align="right" value={filters.sort} onChange={v => handleFilterChange('sort', v)} options={[
             { value: '', label: 'Terbaru' },
             { value: 'terlaris', label: 'Terlaris' },
@@ -473,7 +482,7 @@ export default function CatalogPage() {
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div style={{
+          <nav className="catalog-pages" aria-label="Halaman katalog" style={{
             display: 'flex', justifyContent: 'center',
             alignItems: 'center', gap: 8, marginTop: 64
           }}>
@@ -488,11 +497,12 @@ export default function CatalogPage() {
                 fontSize: '0.85rem', fontWeight: 500
               }}>Sebelumnya</button>
 
-            <div style={{ display: 'flex', gap: 6 }}>
+            <div className="catalog-pages-num" style={{ display: 'flex', gap: 6 }}>
               {[...Array(Math.min(totalPages, 5))].map((_, i) => {
-                const pageNum = i + 1
+                const pageNum = Math.max(1, Math.min(page - 2, totalPages - 4)) + i
                 return (
-                  <button key={i} onClick={() => setPage(pageNum)}
+                  <button key={pageNum} onClick={() => setPage(pageNum)}
+                    aria-label={`Halaman ${pageNum}`} aria-current={page === pageNum ? 'page' : undefined}
                     style={{
                       width: 40, height: 40,
                       background: page === pageNum
@@ -521,7 +531,7 @@ export default function CatalogPage() {
                 cursor: page === totalPages ? 'not-allowed' : 'pointer',
                 fontSize: '0.85rem', fontWeight: 500
               }}>Berikutnya</button>
-          </div>
+          </nav>
         )}
       </div>
     </div>

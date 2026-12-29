@@ -161,7 +161,7 @@ export default function AdminStores() {
                 </div>
                 <span className="st-badge" style={{
                   background: store.is_active ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)',
-                  color: store.is_active ? '#22c55e' : '#ef4444'
+                  color: store.is_active ? 'var(--c-ok)' : 'var(--c-err)'
                 }}>{store.is_active ? 'AKTIF' : 'Nonaktif'}</span>
               </div>
 
@@ -190,7 +190,7 @@ export default function AdminStores() {
                 <button className="st-btn" onClick={() => handleToggle(store)} style={{
                   background: store.is_active ? 'rgba(239,68,68,0.1)' : 'rgba(34,197,94,0.1)',
                   border: `1px solid ${store.is_active ? 'rgba(239,68,68,0.2)' : 'rgba(34,197,94,0.2)'}`,
-                  color: store.is_active ? '#ef4444' : '#22c55e'
+                  color: store.is_active ? 'var(--c-err)' : 'var(--c-ok)'
                 }}><Power size={12} /> {store.is_active ? 'Nonaktifkan' : 'Aktifkan'}</button>
               </div>
             </div>

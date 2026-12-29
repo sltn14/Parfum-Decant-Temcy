@@ -24,7 +24,7 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div style={{
+    <div role="main" style={{
       minHeight: '100vh', display: 'flex',
       alignItems: 'center', justifyContent: 'center',
       background: 'var(--bg-primary)', padding: 24, position: 'relative'
@@ -66,12 +66,12 @@ export default function ForgotPasswordPage() {
 
             <form onSubmit={handleSubmit}>
               <div style={{ marginBottom: 24 }}>
-                <label style={{
+                <label htmlFor="lupa-email" style={{
                   display: 'block', fontSize: '0.65rem', fontWeight: 800,
                   letterSpacing: '0.04em', textTransform: 'uppercase',
                   color: 'var(--text-muted)', marginBottom: 8
                 }}>Email</label>
-                <input
+                <input id="lupa-email"
                   type="email" value={email}
                   onChange={e => setEmail(e.target.value)}
                   placeholder="email@example.com"

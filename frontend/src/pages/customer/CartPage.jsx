@@ -236,7 +236,7 @@ export default function CartPage() {
           border-radius: var(--radius-sm);
           background: rgba(239,68,68,0.08);
           border: 1px solid rgba(239,68,68,0.15);
-          color: #ef4444;
+          color: var(--c-err);
           cursor: pointer;
           display: flex;
           align-items: center;
@@ -423,12 +423,12 @@ export default function CartPage() {
             order: 3 !important;
           }
           .cart-ctrl-btn {
-            width: 28px !important;
-            height: 28px !important;
+            width: 44px !important;
+            height: 44px !important;
           }
           .cart-ctrl-qty {
             width: 32px !important;
-            height: 28px !important;
+            height: 44px !important;
             font-size: 0.78rem !important;
           }
           .cart-item-subtotal {
@@ -444,8 +444,8 @@ export default function CartPage() {
           }
           .cart-item-delete {
             order: 2 !important;
-            width: 28px !important;
-            height: 28px !important;
+            width: 44px !important;
+            height: 44px !important;
           }
           .cart-section-title {
             font-size: 0.6rem !important;
@@ -517,7 +517,7 @@ export default function CartPage() {
                   className="cart-item-row"
                   style={{ animation: `fadeInUp 0.4s ease ${i * 0.06}s both` }}
                 >
-                  <Link to={`/product/${item.product_id}`} style={{ flexShrink: 0, textDecoration: 'none' }}>
+                  <Link to={`/product/${item.product_id}`} aria-label={item.product?.product_name} style={{ flexShrink: 0, textDecoration: 'none' }}>
                     <div className="cart-item-img">
                       {item.product?.image_filename && item.product.image_filename !== 'default.png' ? (
                         <img
@@ -542,12 +542,12 @@ export default function CartPage() {
                   </div>
 
                   <div className="cart-item-controls">
-                    <button className="cart-ctrl-btn"
+                    <button className="cart-ctrl-btn" aria-label={`Kurangi jumlah ${item.product?.product_name}`}
                       onClick={() => handleUpdateQuantity(item.cart_item_id, item.quantity - 1)}>
                       <Minus size={12} />
                     </button>
                     <div className="cart-ctrl-qty">{item.quantity}</div>
-                    <button className="cart-ctrl-btn"
+                    <button className="cart-ctrl-btn" aria-label={`Tambah jumlah ${item.product?.product_name}`}
                       onClick={() => handleUpdateQuantity(item.cart_item_id, item.quantity + 1)}>
                       <Plus size={12} />
                     </button>
@@ -560,7 +560,7 @@ export default function CartPage() {
                     </div>
                   </div>
 
-                  <button className="cart-item-delete" onClick={() => handleRemove(item.cart_item_id)}>
+                  <button className="cart-item-delete" aria-label={`Hapus ${item.product?.product_name} dari keranjang`} onClick={() => handleRemove(item.cart_item_id)}>
                     <Trash2 size={13} />
                   </button>
                 </div>

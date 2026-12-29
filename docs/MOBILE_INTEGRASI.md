@@ -49,6 +49,22 @@ hanya jalan dengan `--profile mobile`, jadi deploy Website biasa tidak berubah.
    docker compose -f docker-compose.prod.yml --env-file backend/.env --profile mobile up -d
    ```
 
+## Menerbitkan APK di website
+1. Minta APK **release** yang sudah ditandatangani dari tim mobile. Kunci tanda tangannya harus selalu sama, kalau tidak pengguna harus menghapus aplikasi dulu sebelum memperbarui.
+2. Salin APK ke server, lalu dari folder repo:
+   ```bash
+   bash scripts/publish_apk.sh ~/app-release.apk 1.0.0
+   ```
+   Skrip menyalin APK ke `downloads/` dan menulis `app.json` (versi, ukuran, tanggal, SHA-256) yang dibaca halaman `/aplikasi`.
+3. Isi `VITE_MOBILE_APP=true` di `backend/.env`, lalu build ulang `web`. Cukup sekali; versi berikutnya hanya perlu langkah 2.
+
+Biarkan `VITE_MOBILE_APP=false` selama sesi SUS.
+
+## Chatbot Mincy dan pencarian web
+Parfum yang tidak ada di data Mincy bisa dicari lewat Gemini dengan Google Search. Bawaannya nonaktif.
+- Isi `GEMINI_API_KEY` (paket berbayar) dan `GEMINI_SEARCH=true` di `backend/.env`, lalu restart `backend`. Biaya per pencarian; batasnya `GEMINI_SEARCH_DAILY_LIMIT` dan `GEMINI_SEARCH_USER_LIMIT`.
+- Google mewajibkan jawaban tampil bersama sumber dan saran pencariannya. Karena itu pencarian hanya jalan bila klien mengirim `supports_web: true`. Aplikasi mobile boleh mengirimnya setelah bisa menampilkan `web.sources` dan `web.search_html` dari balasan `/chatbot`.
+
 ## Uji (urut)
 ```bash
 docker compose -f docker-compose.prod.yml --profile mobile ps        # mobile-backend dan comvis: healthy

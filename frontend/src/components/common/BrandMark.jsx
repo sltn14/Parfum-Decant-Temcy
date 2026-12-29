@@ -7,7 +7,7 @@ export default function BrandMark({ size = 40, showName = true, nameSize = '0.85
         width: size, height: size, overflow: 'hidden', flexShrink: 0,
         display: 'flex', alignItems: 'center', justifyContent: 'center'
       }}>
-        <img src="/logo.png" alt="Decant Temcy" style={{
+        <img src="/logo.png" alt={showName ? '' : 'Decant Temcy'} style={{
           width: size * 3, height: size * 3, objectFit: 'contain',
           filter: 'brightness(0) invert(1)', transform: 'scale(2.2)', transformOrigin: 'center'
         }} />

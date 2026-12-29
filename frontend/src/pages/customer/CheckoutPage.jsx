@@ -1045,7 +1045,7 @@ export default function CheckoutPage() {
                   </div>
                   <div className="checkout-summary-row">
                     <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>Ongkos Kirim</span>
-                    <span style={{ fontWeight: 700, color: shippingCost === 0 ? '#22c55e' : 'var(--text-primary)' }}>
+                    <span style={{ fontWeight: 700, color: shippingCost === 0 ? 'var(--c-ok)' : 'var(--text-primary)' }}>
                       {shippingCost === 0 ? 'GRATIS' : formatRupiah(shippingCost)}
                     </span>
                   </div>
@@ -1195,7 +1195,7 @@ export default function CheckoutPage() {
                               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 5 }}>
                                 <span style={{
                                   fontSize: '0.88rem', fontWeight: 900,
-                                  color: canUse ? (isSelected ? '#22c55e' : 'var(--accent-red-text)') : 'var(--text-muted)',
+                                  color: canUse ? (isSelected ? 'var(--c-ok)' : 'var(--accent-red-text)') : 'var(--text-muted)',
                                   letterSpacing: '0.06em'
                                 }}>{v.code}</span>
                                 {v.expired_at && (

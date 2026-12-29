@@ -510,7 +510,7 @@ export default function AdminOrders() {
                             }}>{label}</span>
                             <span style={{
                               fontWeight: bold ? 900 : 600,
-                              color: green ? '#22c55e' : bold ? 'var(--accent-red-text)' : 'var(--text-primary)'
+                              color: green ? 'var(--c-ok)' : bold ? 'var(--accent-red-text)' : 'var(--text-primary)'
                             }}>{value}</span>
                           </div>
                         ))}

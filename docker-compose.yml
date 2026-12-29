@@ -62,6 +62,7 @@ services:
       args:
         VITE_API_URL: ${VITE_API_URL}
         VITE_MIDTRANS_CLIENT_KEY: ${VITE_MIDTRANS_CLIENT_KEY}
+        VITE_MOBILE_APP: ${VITE_MOBILE_APP:-false}
     restart: unless-stopped
     depends_on:
       - backend

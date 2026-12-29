@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa'
-import { Mail } from 'lucide-react'
+import { MOBILE_APP_ENABLED, APP_PATH } from '../../config/mobileApp'
 
 export default function Footer() {
   return (
@@ -110,11 +110,9 @@ export default function Footer() {
             <div style={{ display: 'flex', gap: 12 }}>
               {[
                 { icon: <FaInstagram size={16} />, label: 'Instagram', href: 'https://www.instagram.com/decant.temcy' },
-                { icon: <FaWhatsapp size={16} />, label: 'WhatsApp', href: 'https://wa.me/6285128061012' },
-                { icon: <Mail size={16} />, label: 'Email', href: null }
+                { icon: <FaWhatsapp size={16} />, label: 'WhatsApp', href: 'https://wa.me/6285128061012' }
               ].map(({ icon, label, href }) => (
-                href ? (
-                  <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                  <a key={label} href={href} aria-label={label} target="_blank" rel="noopener noreferrer"
                     style={{
                       width: 44, height: 44, borderRadius: 'var(--radius-sm)',
                       background: 'var(--bg-elevated)', border: '1px solid var(--border-default)',
@@ -134,18 +132,6 @@ export default function Footer() {
                     }}>
                     {icon}
                   </a>
-                ) : (
-                  <div key={label} title="Segera hadir"
-                    style={{
-                      width: 44, height: 44, borderRadius: 'var(--radius-sm)',
-                      background: 'var(--bg-elevated)', border: '1px solid var(--border-default)',
-                      color: 'var(--text-muted)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      opacity: 0.4, cursor: 'not-allowed'
-                    }}>
-                    {icon}
-                  </div>
-                )
               ))}
             </div>
           </div>
@@ -208,7 +194,8 @@ export default function Footer() {
             {[
               { to: '/catalog', label: 'Cari Parfum' },
               { to: '/chatbot', label: 'Konsultasi Parfum' },
-              { to: '/register', label: 'Bergabung' }
+              { to: '/register', label: 'Bergabung' },
+              ...(MOBILE_APP_ENABLED ? [{ to: APP_PATH, label: 'Aplikasi Android' }] : [])
             ].map(({ to, label }) => (
               <Link key={to} to={to} className="footer-col-link" style={{
                 display: 'block', color: 'var(--text-muted)',

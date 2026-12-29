@@ -45,6 +45,9 @@ Respons:
 memberi rekomendasi, selain itu `null`. Gunakan `session_id` yang sama untuk satu
 percakapan (bot bertanya dulu soal top/middle/base notes, lalu merekomendasikan).
 
+`unknown_perfume` berisi nama parfum yang ditanyakan tetapi datanya tidak dimiliki Mincy (selain itu `null`).
+Backend memakainya untuk pencarian web bila `GEMINI_SEARCH=true`.
+
 **POST /api/reload** - muat ulang data parfum setelah database berubah.
 **GET /health** - cek server hidup (tanpa API key).
 
@@ -54,3 +57,12 @@ Kode error: 401 API key salah, 422 format request salah.
 - Panggil API ini dari **server backend**, jangan dari browser (API key akan terlihat).
 - Sesi disimpan di memori (1 worker). Untuk banyak worker/server, pindahkan ke Redis/database.
 - Pasang HTTPS (Nginx/reverse proxy) di depan saat produksi.
+
+## Tes
+```bash
+python -m tests.uji_nama     # parfum yang disebut namanya: detail, banding, inspirasi, tidak dikenal
+python -m tests.uji_andal    # gender, harga, urutan, topik
+python -m tests.pengujian    # 60 kasus fungsional
+```
+Sejak nama parfum luar dikenali lewat kolom `inspirator`, empat kasus kategori 4 di `pengujian` (Dior Sauvage,
+Creed Aventus, Chanel, Baccarat Rouge 540) menampilkan produk yang terinspirasi, padahal kriterianya masih "tidak ditemukan".

@@ -129,7 +129,7 @@ export default function AdminReviews() {
                   </div>
                   <div style={{
                     fontSize: '0.62rem', fontWeight: 800, marginTop: 2,
-                    color: review.rating >= 4 ? '#22c55e' : review.rating >= 3 ? '#f59e0b' : '#ef4444'
+                    color: review.rating >= 4 ? 'var(--c-ok)' : review.rating >= 3 ? 'var(--c-warn)' : 'var(--c-err)'
                   }}>{review.rating}/5</div>
                 </td>
                 <td style={{ padding: '12px 16px', maxWidth: 280 }}>

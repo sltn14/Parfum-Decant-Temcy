@@ -1,0 +1,2 @@
+# Skrip bash dijalankan di container Linux: harus LF walau di-checkout di Windows
+*.sh text eol=lf

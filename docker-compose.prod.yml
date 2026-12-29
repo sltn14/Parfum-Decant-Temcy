@@ -13,8 +13,14 @@
 #   DB_NAME, DB_USER, DB_PASSWORD, CHATBOT_API_KEY, DOMAIN, VITE_API_URL,
 #   VITE_MIDTRANS_CLIENT_KEY, VITE_MIDTRANS_SNAP_URL (opsional)
 
+# Batas log: tanpa ini berkas log container tumbuh terus sampai disk penuh (5 berkas x 10 MB per service)
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "5" }
+
 services:
   db:
+    logging: *logging
     image: postgres:18-alpine
     restart: unless-stopped
     environment:
@@ -32,6 +38,7 @@ services:
     # Tanpa "ports": database hanya bisa diakses dari jaringan compose
 
   backend:
+    logging: *logging
     build: ./backend
     init: true
     restart: unless-stopped
@@ -59,6 +66,7 @@ services:
       start_period: 30s
 
   chatbot:
+    logging: *logging
     build: ./chatbot-api
     restart: unless-stopped
     depends_on:
@@ -72,14 +80,22 @@ services:
       RELOAD_MINUTES: "5"
     expose:
       - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).status==200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 
   web:
+    logging: *logging
     build:
       context: ./frontend
       args:
         VITE_API_URL: ${VITE_API_URL}
         VITE_MIDTRANS_CLIENT_KEY: ${VITE_MIDTRANS_CLIENT_KEY}
         VITE_MIDTRANS_SNAP_URL: ${VITE_MIDTRANS_SNAP_URL:-}
+        VITE_MOBILE_APP: ${VITE_MOBILE_APP:-false}
     restart: unless-stopped
     depends_on:
       - backend
@@ -92,7 +108,46 @@ services:
       # Template: image nginx mengganti ${DOMAIN} lalu menulisnya ke /etc/nginx/conf.d/default.conf
       - ./deploy/nginx.prod.conf.template:/etc/nginx/templates/default.conf.template:ro
       - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www/certbot:/var/www/certbot:ro   # berkas validasi perpanjangan sertifikat
       - ./downloads:/usr/share/nginx/downloads:ro   # APK dsb (folder dibuat: mkdir -p downloads)
+    healthcheck:
+      test: ["CMD", "curl", "-fsSk", "-o", "/dev/null", "https://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # Cadangan harian (02:00 WIB) ke ./backups di server: database + gambar unggahan, disimpan 14 salinan.
+  # Uji pemulihan: docker compose -f docker-compose.prod.yml --env-file backend/.env exec backup bash /scripts/restore_test.sh
+  backup:
+    image: postgres:18-alpine
+    logging: *logging
+    init: true
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      BACKUP_DIR: /backups
+      UPLOADS_DIR: /uploads
+      KEEP: "14"
+    entrypoint: ["bash", "/scripts/backup_loop.sh"]
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./backups:/backups
+      - uploads:/uploads:ro
+    healthcheck:
+      # Sehat bila ada dump yang umurnya di bawah 26 jam
+      test: ["CMD-SHELL", "find /backups -name 'decant_temcy_*.dump' -mmin -1560 | grep -q ."]
+      interval: 5m
+      timeout: 10s
+      retries: 2
+      start_period: 2m
 
   # ------------------------------------------------------------------
   # Layanan aplikasi mobile. Hanya jalan bila memakai: --profile mobile
@@ -102,6 +157,7 @@ services:
   # ------------------------------------------------------------------
   mobile-backend:
     profiles: ["mobile"]
+    logging: *logging
     build: ./mobile-services/backend
     init: true
     restart: unless-stopped
@@ -135,6 +191,7 @@ services:
 
   comvis:
     profiles: ["mobile"]
+    logging: *logging
     build: ./mobile-services/parfum-cv
     restart: unless-stopped
     depends_on:
@@ -149,7 +206,7 @@ services:
       # Model EasyOCR diunduh SEKALI sebelum start (jaringan cv tertutup). Lihat docs/MOBILE_INTEGRASI.md
       - comvis_easyocr_models:/models/easyocr
     networks: [cv]
-    mem_limit: 2g
+    mem_limit: 3g   # puncak terukur 1,7 GB untuk satu pemindaian
     expose:
       - "8001"
     healthcheck:

@@ -42,7 +42,7 @@ export default function ResetPasswordPage() {
   }
 
   if (!token) return (
-    <div style={{
+    <div role="main" style={{
       minHeight: '100vh', display: 'flex',
       alignItems: 'center', justifyContent: 'center',
       background: 'var(--bg-primary)'
@@ -60,7 +60,7 @@ export default function ResetPasswordPage() {
   )
 
   return (
-    <div style={{
+    <div role="main" style={{
       minHeight: '100vh', display: 'flex',
       alignItems: 'center', justifyContent: 'center',
       background: 'var(--bg-primary)', padding: 24, position: 'relative'
@@ -104,9 +104,9 @@ export default function ResetPasswordPage() {
             { key: 'confirm', name: 'confirm_password', label: 'Konfirmasi Password' }
           ].map(({ key, name, label }) => (
             <div key={key} style={{ marginBottom: 16 }}>
-              <label style={labelStyle}>{label}</label>
+              <label htmlFor={`sandi-${key}`} style={labelStyle}>{label}</label>
               <div style={{ position: 'relative' }}>
-                <input
+                <input id={`sandi-${key}`}
                   type={showPass[key] ? 'text' : 'password'}
                   value={form[name]}
                   onChange={e => setForm({ ...form, [name]: e.target.value })}
@@ -125,8 +125,9 @@ export default function ResetPasswordPage() {
                 />
                 <button type="button"
                   onClick={() => setShowPass({ ...showPass, [key]: !showPass[key] })}
+                        aria-label={`${showPass[key] ? 'Sembunyikan' : 'Tampilkan'} ${label.toLowerCase()}`}
                   style={{
-                    position: 'absolute', right: 14, top: '50%',
+                    position: 'absolute', right: 2, width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', top: '50%',
                     transform: 'translateY(-50%)', color: 'var(--text-muted)', cursor: 'pointer'
                   }}>
                   {showPass[key] ? <EyeOff size={16} /> : <Eye size={16} />}

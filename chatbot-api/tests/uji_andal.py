@@ -44,7 +44,8 @@ KASUS = [
     ("budget + aroma", ["parfum woody di bawah 25rb"], harga_ok(25000)),
     ("budget susulan", ["cariin parfum fresh", "yang di bawah 27rb"], harga_ok(27000)),
     ("budget terlalu kecil", ["budget 20rb"], teks("belum ada", "25.000")),
-    ("brand belum ada", ["ada parfum Chanel?"], teks("belum ada")),
+    ("brand belum ada", ["ada parfum Versace?"], lambda h: "belum ada" in h[-1]["reply"].lower()
+     and all("versace" in str(DF.loc[DF["product_id"] == k["product_id"], "inspirator"].iloc[0]).lower() for k in recs(h[-1]))),
     ("wangi asing", ["wangi durian ada?"], teks("belum nemu")),
     ("identitas", ["kamu siapa?"], teks("mincy", "parfum")),
     ("curhat", ["aku lagi sedih nih"], teks("parfum")),

@@ -174,7 +174,7 @@ export default function AdminCouriers() {
               </div>
               <span className="kr-badge" style={{
                 background: c.is_active ? 'rgba(34,197,94,0.12)' : 'rgba(148,163,184,0.15)',
-                color: c.is_active ? '#22c55e' : 'var(--text-muted)'
+                color: c.is_active ? 'var(--c-ok)' : 'var(--text-muted)'
               }}>
                 {c.is_active ? 'AKTIF' : 'Nonaktif'}
               </span>

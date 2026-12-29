@@ -429,17 +429,17 @@ export default function ProductDetailPage() {
                         flexShrink: 0
                       }}>
                       {ml}ml
-                      <div style={{ fontSize: '0.62rem', fontWeight: 600, opacity: 0.85, marginTop: 2 }}>
+                      <div style={{ fontSize: '0.62rem', fontWeight: 600, marginTop: 2 }}>
                         {noPrice ? '-' : formatRupiah(product[key])}
                       </div>
                       <div style={{
                         fontSize: '0.58rem', fontWeight: 700, marginTop: 3,
                         color: isHabis
-                          ? '#ef4444'
+                          ? 'var(--c-err)'
                           : isSelected
-                            ? 'rgba(255,255,255,0.75)'
+                            ? 'white'
                             : stock <= 5
-                              ? '#f59e0b'
+                              ? 'var(--c-warn)'
                               : 'var(--text-muted)'
                       }}>
                         {noPrice ? 'Belum tersedia' : isHabis ? 'Habis' : `Maks. ${stock} pcs`}

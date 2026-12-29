@@ -42,7 +42,10 @@ const callAiTeamChat = async ({ url, apiKey, sessionId, message, timeoutMs = AI_
       // opsi cepat (quick reply) dari chatbot, maksimal 6 teks pendek
       suggestions: Array.isArray(data.suggestions)
         ? data.suggestions.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim().slice(0, 40)).slice(0, 6)
-        : []
+        : [],
+      // nama parfum yang ditanyakan tetapi tidak ada di data chatbot (dipakai untuk pencarian web)
+      ...(typeof data.unknown_perfume === 'string' && data.unknown_perfume.trim()
+        ? { unknownPerfume: data.unknown_perfume.trim().slice(0, 80) } : {})
     };
   } catch (err) {
     if (err?.name === 'AbortError') throw Object.assign(new Error('Chatbot API timeout'), { code: 'AI_TEAM_TIMEOUT' });
@@ -56,7 +59,7 @@ const callAiTeamChat = async ({ url, apiKey, sessionId, message, timeoutMs = AI_
 const PRODUCT_CARD_FIELDS = [
   'product_id', 'brand', 'product_name', 'concentration', 'gender',
   'top_notes', 'middle_notes', 'base_notes', 'main_accords', 'characteristic', 'longevity_display',
-  'price_1ml', 'price_2ml', 'price_3ml', 'price_5ml', 'image_filename'
+  'price_1ml', 'price_2ml', 'price_3ml', 'price_5ml', 'price_10ml', 'image_filename'
 ];
 
 // Ubah rekomendasi API (product_id + skor) menjadi data kartu lengkap dari database.
@@ -77,7 +80,8 @@ const enrichRecommendations = async (recommendations, ProductModel) => {
   return recs.map(r => {
     const p = byId.get(Number(r.product_id));
     if (!p) return null;
-    const percent = Number(r.match_percent);
+    // null berarti tanpa skor (detail produk, perbandingan), bukan 0%
+    const percent = r.match_percent == null ? NaN : Number(r.match_percent);
     return {
       ...p,
       match_percent: Number.isFinite(percent) ? Math.round(percent) : null,

@@ -14,9 +14,11 @@ if (process.env.ALLOW_RESPONDEN_DATA !== 'true') { console.error('Dibatalkan: se
 if (!/demo|test/i.test(dbName)) { console.error(`Dibatalkan: DB_NAME "${dbName}" tidak memuat "demo" atau "test".`); process.exit(1); }
 if (/loadtest/i.test(dbName)) { console.error('Dibatalkan: jangan pakai database uji beban.'); process.exit(1); }
 
-const repoRoot = path.resolve(__dirname, '..', '..');
+// Di dalam container tidak ada .git dan dua tingkat di atas adalah "/", jadi yang dijaga cukup folder aplikasi
+const gitRoot = path.resolve(__dirname, '..', '..');
+const repoRoot = fs.existsSync(path.join(gitRoot, '.git')) ? gitRoot : path.resolve(__dirname, '..');
 const outCsv = path.resolve(process.env.RESP_CSV || path.join(os.homedir(), 'demo_db', 'resp_kredensial.csv'));
-if (outCsv.toLowerCase().startsWith(repoRoot.toLowerCase())) { console.error('Dibatalkan: berkas kredensial harus di luar repositori git.'); process.exit(1); }
+if (outCsv.toLowerCase().startsWith((repoRoot + path.sep).toLowerCase())) { console.error('Dibatalkan: berkas kredensial harus di luar repositori git.'); process.exit(1); }
 
 const bcrypt = require('bcryptjs');
 const sequelize = require('../src/config/database');
