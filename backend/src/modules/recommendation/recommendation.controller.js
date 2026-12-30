@@ -8,6 +8,7 @@ const sequelize = require('../../config/database');
 const getPopular = async (req, res) => {
   try {
     const products = await Product.findAll({
+      attributes: Product.PUBLIC_ATTRIBUTES,
       where: { is_active: true },
       order: [['sold_count', 'DESC']],
       limit: 8
@@ -29,6 +30,7 @@ const getByGender = async (req, res) => {
     }
 
     const products = await Product.findAll({
+      attributes: Product.PUBLIC_ATTRIBUTES,
       where: {
         is_active: true,
         gender: { [Op.in]: [gender, 'Unisex'] }
@@ -53,6 +55,7 @@ const getSimilar = async (req, res) => {
     const mainAccord = product.main_accords?.split(',')[0]?.trim();
 
     const similar = await Product.findAll({
+      attributes: Product.PUBLIC_ATTRIBUTES,
       where: {
         is_active: true,
         product_id: { [Op.ne]: product.product_id },
@@ -92,6 +95,7 @@ const getPersonalized = async (req, res) => {
 
     const popularFallback = async () => {
       const popular = await Product.findAll({
+        attributes: Product.PUBLIC_ATTRIBUTES,
         where: { is_active: true },
         order: [['sold_count', 'DESC']],
         limit: 8
@@ -115,6 +119,7 @@ const getPersonalized = async (req, res) => {
     if (boughtIds.length > 0) where.product_id = { [Op.notIn]: boughtIds };
 
     const candidates = await Product.findAll({
+      attributes: Product.PUBLIC_ATTRIBUTES,
       where,
       order: [['sold_count', 'DESC']],
       limit: 300
@@ -169,6 +174,7 @@ const getByConcentration = async (req, res) => {
     const { concentration } = req.params;
 
     const products = await Product.findAll({
+      attributes: Product.PUBLIC_ATTRIBUTES,
       where: { is_active: true, concentration },
       order: [['sold_count', 'DESC']],
       limit: 8

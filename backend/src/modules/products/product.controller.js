@@ -56,7 +56,7 @@ const getProducts = async (req, res) => {
 
     const offset = (parseInt(page) - 1) * parseInt(limit);
     const { count, rows } = await Product.findAndCountAll({
-      where, order, limit: parseInt(limit), offset
+      where, order, limit: parseInt(limit), offset, attributes: Product.PUBLIC_ATTRIBUTES
     });
 
     return res.status(200).json({
@@ -114,7 +114,8 @@ const getBrands = async (req, res) => {
 const getProduct = async (req, res) => {
   try {
     const product = await Product.findOne({
-      where: { product_id: req.params.id, is_active: true }
+      where: { product_id: req.params.id, is_active: true },
+      attributes: Product.PUBLIC_ATTRIBUTES
     });
     if (!product) return res.status(404).json({ message: 'Produk tidak ditemukan' });
     return res.status(200).json({ product });

@@ -39,7 +39,7 @@ const getCart = async (req, res) => {
   try {
     let cart = await Cart.findOne({
       where: { user_id: req.user.user_id },
-      include: [{ model: CartItem, as: 'items', include: [{ model: Product, as: 'product' }] }]
+      include: [{ model: CartItem, as: 'items', include: [{ model: Product, as: 'product', attributes: Product.PUBLIC_ATTRIBUTES }] }]
     });
     if (!cart) cart = await Cart.create({ user_id: req.user.user_id });
     return res.status(200).json({ cart });

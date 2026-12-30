@@ -45,4 +45,7 @@ const Product = sequelize.define('Product', {
   timestamps: true
 });
 
+// Pakai di setiap endpoint yang dibaca pelanggan: harga modal hanya untuk admin
+Product.PUBLIC_ATTRIBUTES = { exclude: ['cost_price_per_ml'] };
+
 module.exports = Product;

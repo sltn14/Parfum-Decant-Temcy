@@ -5,7 +5,7 @@ const getFavorites = async (req, res) => {
   try {
     const favorites = await Favorite.findAll({
       where: { user_id: req.user.user_id },
-      include: [{ model: Product, as: 'product' }],
+      include: [{ model: Product, as: 'product', attributes: Product.PUBLIC_ATTRIBUTES }],
       order: [['createdAt', 'DESC']]
     });
     return res.status(200).json({ favorites });
